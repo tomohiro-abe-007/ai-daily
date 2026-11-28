@@ -68,12 +68,15 @@
 - 英語の曜日・月の略語(Mon/Tue、Jan/Feb、Sept)とカレンダー・予約画面の読み方── 11-26の日付の続編
 
 - スペイン語の語尾脱落グループの総まとめ(buen/mal/algún/ningún/gran/cien/san)── 11-25のprimer/tercerの発展
-- 英語で待ち合わせ・遅刻の連絡(I'm running late / I'll be there in 10 minutes / Let's meet at ~)── 11-27の時刻の続編
+- 英語の予定変更・キャンセルの伝え方(Can we reschedule? / Something came up / I have to cancel)── 11-29の待ち合わせの続編
+- 英語の未来の言い方3つの総整理(will / be going to / 現在進行形 / 時刻表の現在形)── 11-29で触れた予定の-ingの深掘り
 - 英語の序数の読み書き(first〜twentieth、21st/22nd/23rd、-th の発音)と分数 one third── 11-25の逆向きブリッジ
 - スペイン語の一日の過ごし方と時間帯のあいさつ(Buenos días/Buenas tardes/Buenas noches の切り替え、desayuno/comida/cena の時間)── 11-28の時間帯の続編
 - スペイン語で待ち合わせ・遅刻の連絡(¿Quedamos a las…? / Llego tarde / en diez minutos)── 11-28の時刻の続編
 
 ## 解説済みテーマ
+
+- 2026-11-29: 英語の待ち合わせ・遅刻の連絡(Are you free on~?/How about 7?/Let's meet at~、約束済みの予定は現在進行形 I'm meeting~、時刻表は現在形、I'm running late/I'll be there in 10 minutes(in=〜後、within=以内)/I'm on my way/held up、I'm here/Sorry I'm late/Thanks for waiting、スペイン語Llego tarde(Estoy tardeは×)/Estoy de camino/¿Quedamos a las…?)── 11-27・11-28の時刻の続編
 
 - 2026-11-28: スペイン語の時刻の言い方(Es la una/Son las、y/menos、cuarto/media/en punto、de la mañana/tarde/noche/madrugada と por la tarde の違い、mediodía/medianoche、a las、24時間表記の読み方と veintiuna、中南米の un cuarto para)── 11-27の英語の時刻の逆向きブリッジ
 
