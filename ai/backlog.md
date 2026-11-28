@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-11-29: Google TPU 8tx / TPU 8i Max（Constellation Research記事は2026年11月9日付・8txは8tと同じ半導体で機密推論向け・レイテンシ最大2分の1はGoogle主張と報道・8i Maxは8i×2でHBM 384GB・第8世代は2026年4月22日Cloud Nextで発表・料金/提供日は未確認・公式で要確認）（出典：Constellation Research / DatacenterDynamics / Data Center Knowledge / Google公式ブログ）
 - 2026-11-28: Gemini Omni 1.2 Flash（2026年11月5日公開と報道・動画最大15秒・720p APIは1秒$0.07・1.1比約30%値下げ・Google Vidsで追加料金なしと報道・12/3以降1.1も1.2料金との記載・二次情報のみ・公式で要確認）（出典：tech noisy / eesel AI / braindetox）
 - 2026-11-27: NVIDIA GR00T 2（CoRL 2026・報道では2026年11月9日・Cosmos基盤のワールドアクションモデル・約20億パラメータ（報道）・71%/40%はNVIDIA側の別条件の数字・Isaac Lab 3.0は2026年10月20日一般提供と報道・Nexuni/Foxconn/Siemensはテスト・評価段階・ライセンス等は公式で要確認）
 - 2026-11-26: Claude Code Code Review（Anthropic公式ブログ2026年3月9日付・複数エージェントがPRを並行チェック・社内数字16%→54%/誤り1%未満は自社値・平均約20分/$15〜25・承認は人間・のちに一般提供と追記・直近の新ニュースが検索で取れずバックログ扱い・公式で要確認）
@@ -220,3 +221,4 @@
 - Gemini 4 Hydrogen（Flash級の開発コード名・リーク/追跡サイト情報のみで公式未発表・2026年11月中旬・要検証）
 - 候補: Liquid AI d1.2（2026年11月16日・分類/ルーティング/抽出向けの小型モデル・自社ベンチのみ・要一次確認）
 - 候補: Liquid AI LFM2.5-230M（最小モデル・データ抽出向け・VentureBeat報道・発売日未確認・ライセンスに年商$10M以上は有償の制限と報道・要一次確認）／ LFM2.5-Encoder-350M-Prompt-Router（Hugging Face）
+- 候補: Anthropic FlashProve（AIの推論過程を暗号学的に証明する技術と報道・要一次確認）／ Google TPU 8tx・8i Max は2027年提供予定との報道あり（要確認）
