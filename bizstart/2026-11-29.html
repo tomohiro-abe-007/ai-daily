@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-11-29</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #1e7a5a 0%, #0f4a36 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+</style>
+<style>
+  .tl { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:14px 0; align-items:stretch; }
+  .tl .tc { background:white; border-radius:10px; padding:12px 6px; text-align:center; box-shadow:2px 3px 8px rgba(0,0,0,0.09); font-size:0.78rem; line-height:1.5; color:#555; position:relative; }
+  .tl .tc b { display:block; font-size:0.95rem; color:#2a4d7a; margin:2px 0; }
+  .tl .tc.key { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .tl .tc.key b { color:#c8884a; }
+  .tl .tc .ic { font-size:1.3rem; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width:540px){ .split{ grid-template-columns:1fr; } }
+  .term { background:#f5efe2; border-radius:8px; padding:2px 7px; font-size:0.82rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-11-29(日)・社会保険と老後資金 × iDeCo（10/4記事からのアップデート：施行直前の手続き編）</div>
+  <h1>🐷 1人法人スタート 最新トピック 2026-11-29<br>iDeCoは12月1日から上限「月6.2万円」へ ── 1人社長が自分でやる3つのこと</h1>
+  <div class="desc">10/4の記事で「予定」として紹介したiDeCoの掛金上限の引き上げが、<b>2026年12月1日</b>にいよいよ始まります。ただし<b>上限が上がっても、掛金は自動では増えません</b>。1人社長はどの枠になるのか、いつの掛金から反映されるのか、税金はどう軽くなるのかを、手続きの順番に整理しました。</div>
+  <div style="margin-top:12px;">
+    <span class="htag">iDeCo</span><span class="htag">老後資金</span><span class="htag">小規模企業共済等掛金控除</span><span class="htag">2026年12月施行</span><span class="htag">生成AI</span>
+  </div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔢 ① 12月1日から変わる「4つの数字」</div>
+  <p><span class="term">iDeCo</span>（イデコ＝個人型確定拠出年金。自分で掛金を出して自分で運用する、じぶん専用の年金）の主な変更点です。</p>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">施行日</div><div class="sv">12月1日</div><div class="su">2026年（令和8年）</div></div>
+    <div class="stat now"><div class="sl">会社員・役員<br>（企業年金なし）</div><div class="sv">月6.2万円</div><div class="su">現行 月2.3万円</div></div>
+    <div class="stat"><div class="sl">自営業など第1号<br>（国民年金基金等と合算）</div><div class="sv">月7.5万円</div><div class="su">現行 月6.8万円</div></div>
+    <div class="stat"><div class="sl">加入できる年齢</div><div class="sv">70歳未満</div><div class="su">現行 原則65歳未満</div></div>
+  </div>
+  <div class="bignum">
+    <div class="bl">企業年金のない1人社長が1年間に掛けられる上限</div>
+    <div class="bv">62,000円 × 12か月 ＝ 744,000円</div>
+    <div class="bs">現行（23,000円 × 12 ＝ 276,000円）の<b>約2.7倍</b>の枠に</div>
+  </div>
+  <div class="info">💡 70歳未満までの加入は、60歳以上の場合「老齢基礎年金やiDeCoの老齢給付金をまだ受け取っていない」などの条件があります。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🧭 ② 1人社長はどの枠？ 30秒で判定</div>
+  <p>役員報酬をもらって<b>厚生年金</b>に入っている社長は、会社員と同じ<span class="term">第2号被保険者</span>（＝会社で厚生年金に入っている人）です。自営業者の「月7.5万円」枠ではない点に注意しましょう。</p>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text">会社で<b>厚生年金に加入</b>している？ → はい（役員報酬あり）なら<b>第2号</b></div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text">会社に<b>企業型DC・確定給付企業年金</b>などの企業年金がある？</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🅰 企業年金なし（多くの1人会社）</div><div class="mb">iDeCoの上限は<b>月62,000円</b>。<br>現行の23,000円から一気に広がります。</div></div>
+    <div class="mx t"><div class="mh">🅱 企業年金あり</div><div class="mb">企業年金の掛金と<b>合わせて月62,000円</b>の枠で考える形に統一され、iDeCoだけの「月2万円」上限はなくなります。自分の枠は金融機関の案内で確認を。</div></div>
+  </div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📅 ③ いつの掛金から？ ── 「12月分＝1月引き落とし」から</div>
+  <div class="tl">
+    <div class="tc"><span class="ic">🗓️</span>12月1日<b>制度が施行</b>上限が新しい<br>金額になる</div>
+    <div class="tc key"><span class="ic">📝</span>12月中<b>自分で掛金変更</b>金融機関で<br>増額の手続き</div>
+    <div class="tc"><span class="ic">🏦</span>2027年1月<b>12月分を引き落とし</b>新しい上限が<br>使える最初の回</div>
+  </div>
+  <div class="warn">⚠️ <b>増額は自動ではありません。</b>手続きは2026年12月1日以降に、iDeCoを申し込んだ金融機関（運営管理機関）で行います。受付期間や「何月引き落とし分から反映されるか」は金融機関ごとに締切が違うので、<b>自分の金融機関のお知らせを今週中に確認</b>するのが確実です。</div>
+  <div class="info">💡 掛金の変更は、原則として<b>年1回</b>までです。勢いで上限まで上げるより、「1年続けられる額」を決めてから手続きしましょう。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">💴 ④ 税金はどう軽くなる？ ── 掛金は全額「所得から差し引ける」</div>
+  <p>iDeCoの掛金は、社長個人の<span class="term">小規模企業共済等掛金控除</span>（＝共済やiDeCoに払ったお金を、全額、所得から差し引ける控除）の対象です。所得税と住民税の両方が軽くなります。小規模企業共済とは<b>別枠で併用</b>できます。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>iDeCo</th><th>小規模企業共済</th></tr></thead>
+    <tbody>
+      <tr><th>掛金の上限</th><td class="hi">月62,000円<br>（企業年金なし・12月〜）</td><td>月70,000円</td></tr>
+      <tr><th>受け取れる時期</th><td>原則60歳以降</td><td>廃業・退任のときなど</td></tr>
+      <tr><th>増え方</th><td>自分で選んだ商品の運用しだい<br>（元本割れもありうる）</td><td>あらかじめ決まった方法で計算</td></tr>
+      <tr><th>税金</th><td colspan="2" style="text-align:center;">どちらも掛金の<b>全額</b>が「小規模企業共済等掛金控除」の対象</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="info">🔗 <b>昨日の年末調整とつながります。</b>個人の口座からiDeCoの掛金を払っている場合、届く「払込証明書」の金額を、社長自身の年末調整の<b>保険料控除申告書</b>に書きます。12月に増額した分も、その年に実際に払った額が対象です。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑤ 社長のマインド：「会社の現金」が先、「自分の老後」は次</div>
+  <p>iDeCoは<span class="hlo">原則60歳まで引き出せません</span>。会社の資金繰りが苦しくなっても、掛けたお金は使えないということです。</p>
+  <ul class="check-list">
+    <li><span class="ck">✔</span>会社の預金に<b>固定費の3か月分</b>くらいの余裕があるか、先に確認（目安は会社の状況で変わります）</li>
+    <li><span class="ck">✔</span>自分の生活費の予備資金も、手元に残してから増額する</li>
+    <li><span class="ck">✔</span>小規模企業共済・経営セーフティ共済など、ほかの積立との<b>合計額</b>で考える</li>
+    <li><span class="ck-bad">✖</span>「節税になるから上限まで」と、手取りを削りすぎる</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑥ 生成AIで「いくら増やすか」を比較する</div>
+  <p>金額の候補を並べて比べる作業はAIが得意です。最終的な判断は自分で行い、マイナンバーや口座番号などの個人情報は入力しないでください。</p>
+  <div class="prompt-box">
+    <div class="ph">📋 コピーして使うお願い文</div>
+    私は1人会社の社長で、役員報酬は月<span class="fill">○万円</span>、会社に企業年金はありません。iDeCoの掛金は今は月<span class="fill">23,000円</span>です。2026年12月から上限が月62,000円になります。<br>
+    毎月の生活費は<span class="fill">○万円</span>、小規模企業共済は月<span class="fill">○万円</span>払っています。<br>
+    掛金を「据え置き／4万円／6.2万円」にした3パターンで、①毎月の手取りへの影響 ②年間の掛金合計 ③60歳まで引き出せないリスク を表にしてください。税額の計算は概算でよく、前提を必ず書いてください。最後に、税理士や金融機関に確認すべき質問を3つ挙げてください。
+  </div>
+  <div class="warn">⚠️ AIの税額計算はまちがうことがあります。数字は「たたき台」として使い、控除額などは公式情報で確かめましょう。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📝 まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span>2026年12月1日から、企業年金のない社長のiDeCo上限は<b>月2.3万円→6.2万円</b></li>
+    <li><span class="n">2.</span>役員報酬で厚生年金に入っている社長は<b>第2号</b>。自営業の7.5万円枠ではない</li>
+    <li><span class="n">3.</span>増額は<b>自動ではない</b>。12月以降に金融機関で手続き、まずは締切の確認から</li>
+    <li><span class="n">4.</span>掛金は全額が<b>小規模企業共済等掛金控除</b>の対象。小規模企業共済と併用できる</li>
+    <li><span class="n">5.</span>原則60歳まで引き出せない。<b>会社と生活の現金を確保してから</b>増やす</li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月1日施行の改正内容／2026年11月29日時点で確認）<br>
+    ・厚生労働省 Webマガジン「2026年12月からiDeCoがパワーアップ！ 制度改正の3つのポイント」<a href="https://www.mhlw.go.jp/web_magazine/column/20261020.html">https://www.mhlw.go.jp/web_magazine/column/20261020.html</a><br>
+    ・厚生労働省「私的年金制度改正の概要」<a href="https://www.mhlw.go.jp/content/10600000/001690086.pdf">https://www.mhlw.go.jp/content/10600000/001690086.pdf</a><br>
+    ・日本年金機構 研修資料（2026年度）<a href="https://www.nenkin.go.jp/service/riyoushabetsu/nenkiniin/kenshu/7.files/shiryou02_2026.pdf">https://www.nenkin.go.jp/service/riyoushabetsu/nenkiniin/kenshu/7.files/shiryou02_2026.pdf</a><br>
+    ・国税庁 タックスアンサー No.1135 小規模企業共済等掛金控除 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1135.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1135.htm</a><br>
+    ・ゆうちょ銀行「2026年12月のiDeCo制度改正および拠出限度額の引き上げ手続きのご案内」（手続き面の参考）<a href="https://www.jp-bank.japanpost.jp/kojin/shisanunyou/kakutei/news/kj_suy_kt_ns_d0004.html">https://www.jp-bank.japanpost.jp/kojin/shisanunyou/kakutei/news/kj_suy_kt_ns_d0004.html</a><br>
+    ※ 本日の作業環境では官公庁サイトの本文を直接開けず、公式ページの検索結果で内容を確認しています。手続き前に公式ページと金融機関の案内をご確認ください。
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務・年金の個別アドバイスではありません。会社や個人の状況（企業年金の有無、所得、家族構成など）によって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家や、iDeCoの運営管理機関にご相談ください。記載した制度・金額は2026年12月1日施行の改正内容（2026年11月29日時点の情報）にもとづきます。iDeCoは元本が保証されない商品を含み、特定の金融商品をすすめるものではありません。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
