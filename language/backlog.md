@@ -72,9 +72,11 @@
 - 英語の未来の言い方3つの総整理(will / be going to / 現在進行形 / 時刻表の現在形)── 11-29で触れた予定の-ingの深掘り
 - 英語の序数の読み書き(first〜twentieth、21st/22nd/23rd、-th の発音)と分数 one third── 11-25の逆向きブリッジ
 - スペイン語の一日の過ごし方と時間帯のあいさつ(Buenos días/Buenas tardes/Buenas noches の切り替え、desayuno/comida/cena の時間)── 11-28の時間帯の続編
-- スペイン語で待ち合わせ・遅刻の連絡(¿Quedamos a las…? / Llego tarde / en diez minutos)── 11-28の時刻の続編
+- スペイン語の予定変更・キャンセルの伝え方(¿Lo dejamos para otro día? / Me ha surgido algo / Tengo que cancelar)── 11-30の待ち合わせの続編、11-29系の英語版と対になる
+- 英語の -ing → スペイン語は現在形になるパターンのまとめ(予定 I'm meeting→quedo、着用 I'm wearing→llevo など)── 11-30で見えた対応の総整理
 
 ## 解説済みテーマ
+- 2026-11-30: スペイン語の待ち合わせ・遅刻の連絡(¿Quedamos el sábado?/¿Te viene bien a las siete?/¿Dónde quedamos?、quedar con+人・quedar en+場所/原形・quedarse との区別(quedarse con alguien=からかう)、予定は現在形 Mañana quedo con Ana(estoy quedando は×)、Llego tarde/Voy con retraso/Voy a llegar tarde/Llego en diez minutos/Ya voy、Ya estoy aquí/No te veo/Llevo una chaqueta roja/Perdón por el retraso)── 11-29の英語版の逆向きブリッジ
 
 - 2026-11-29: 英語の待ち合わせ・遅刻の連絡(Are you free on~?/How about 7?/Let's meet at~、約束済みの予定は現在進行形 I'm meeting~、時刻表は現在形、I'm running late/I'll be there in 10 minutes(in=〜後、within=以内)/I'm on my way/held up、I'm here/Sorry I'm late/Thanks for waiting、スペイン語Llego tarde(Estoy tardeは×)/Estoy de camino/¿Quedamos a las…?)── 11-27・11-28の時刻の続編
 
