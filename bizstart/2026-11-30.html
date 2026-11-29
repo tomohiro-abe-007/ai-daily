@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-11-30</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #5a3e8a 0%, #33215a 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+</style>
+<style>
+  .bars { margin:14px 0; }
+  .bar-row { display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:center; margin-bottom:8px; }
+  @media (max-width:540px){ .bar-row{ grid-template-columns:1fr; gap:3px; } }
+  .bar-lbl { font-size:0.8rem; line-height:1.4; color:#444; }
+  .bar-lbl b { color:#5a3e8a; }
+  .bar { display:flex; height:30px; border-radius:6px; overflow:hidden; box-shadow:2px 3px 8px rgba(0,0,0,0.08); font-size:0.74rem; font-weight:700; color:white; }
+  .bar .ls { background:#1e7a5a; display:flex; align-items:center; justify-content:center; white-space:nowrap; }
+  .bar .as { background:#c8884a; display:flex; align-items:center; justify-content:center; white-space:nowrap; }
+  .bar .qs { background:#999; display:flex; align-items:center; justify-content:center; white-space:nowrap; }
+  .legend { font-size:0.76rem; color:#666; margin-top:4px; }
+  .legend span { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin:0 4px 0 10px; }
+  .tl4 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:14px 0; }
+  @media (max-width:540px){ .tl4{ grid-template-columns:1fr; } }
+  .tl4 .tc { background:white; border-radius:10px; padding:12px 8px; text-align:center; box-shadow:2px 3px 8px rgba(0,0,0,0.09); font-size:0.78rem; line-height:1.55; color:#555; }
+  .tl4 .tc b { display:block; font-size:0.92rem; color:#5a3e8a; margin:3px 0; }
+  .tl4 .tc .ic { font-size:1.3rem; }
+  .loop { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:6px; align-items:center; margin:14px 0; }
+  @media (max-width:540px){ .loop{ grid-template-columns:1fr; } .loop .ar{ transform:rotate(90deg); } }
+  .loop .lc { background:white; border-radius:10px; padding:12px 8px; text-align:center; font-size:0.8rem; line-height:1.55; box-shadow:2px 3px 8px rgba(0,0,0,0.09); }
+  .loop .lc b { display:block; font-size:0.92rem; color:#5a3e8a; }
+  .loop .lc.bad { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .loop .ar { text-align:center; color:#5a3e8a; font-size:1.2rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-11-30(月)・税務の基礎 × 経費（11/26「短期前払費用」の関連トピック）</div>
+  <h1>🛡️ 1人法人スタート 最新トピック 2026-11-30<br>会社で入る生命保険、保険料は全部経費？ ── 「戻ってくる割合」で決まる4つの区分</h1>
+  <div class="desc">決算が近づくと「保険に入れば節税になりますよ」という話を聞くことがあります。でも会社が払う保険料は、<b>保険の種類</b>と<b>途中でやめたときに戻るお金の割合</b>によって、経費にできる金額が変わります。さらに、戻ってきたお金には税金がかかります。基本のルールを図でつかみましょう。</div>
+  <div style="margin-top:12px;">
+    <span class="htag">法人税</span><span class="htag">損金算入</span><span class="htag">定期保険</span><span class="htag">最高解約返戻率</span><span class="htag">2019年改正通達</span><span class="htag">生成AI</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📖 ① まず言葉をそろえよう</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">💸 損金（そんきん）</div><div class="mb">税金の計算で「経費」として引けるもの。損金が増えると、その年の法人税が減ります。</div></div>
+    <div class="mx t"><div class="mh">🐖 資産計上（しさんけいじょう）</div><div class="mb">払ったお金を経費にせず、「会社の貯金のようなもの」として帳簿に残すこと。その年の税金は減りません。</div></div>
+    <div class="mx m"><div class="mh">↩️ 解約返戻金（かいやくへんれいきん）</div><div class="mb">保険を途中でやめたときに戻ってくるお金。</div></div>
+    <div class="mx p"><div class="mh">📈 最高解約返戻率（さいこう かいやくへんれいりつ）</div><div class="mb">契約期間の中で「払った保険料の合計に対して、いちばん多く戻る時期の戻る割合」。保険会社の設計書に書かれています。</div></div>
+  </div>
+  <div class="bignum">
+    <div class="bl">定期保険・医療保険などで、経費の扱いが変わる最初の境目</div>
+    <div class="bv">最高解約返戻率 50%</div>
+    <div class="bs">50%以下なら原則、払った期間に応じて全額が損金。<br>50%を超えると、一部を「資産」として残すルールになります。</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗂️ ② 保険の種類で、まず大きく3つに分かれる</div>
+  <p>ここでは「会社が契約者で、社長（役員）を被保険者（ひほけんしゃ＝その人に何かあったら保険金が出る人）にする」ケースを前提にします。</p>
+  <div class="tl4">
+    <div class="tc"><div class="ic">☂️</div><b>掛け捨ての定期保険</b>戻るお金がない・少ない<br>→ 期間に応じて<br><span class="hlg">原則 損金</span></div>
+    <div class="tc"><div class="ic">📊</div><b>戻るお金がある<br>定期保険・医療保険など</b>（第三分野保険＝医療・がん保険など）<br>→ <span class="hlo">最高解約返戻率で区分</span>（③へ）</div>
+    <div class="tc"><div class="ic">🏦</div><b>養老保険</b>（満期にお金が出る保険）<br>保険金の受取人が会社なら<br>→ <span class="hl">原則 資産計上</span>（積立と同じ扱い）</div>
+  </div>
+  <div class="info">💡 終身保険も、会社が受取人なら原則は資産計上です。種類の判断に迷ったら、保険会社の「経理処理のご案内」と顧問税理士で確認しましょう。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📏 ③ 最高解約返戻率による4つの区分（定期保険・第三分野保険）</div>
+  <p>対象は<b>保険期間3年以上</b>で、<b>2019年（令和元年）7月8日以後</b>に契約したもの（解約返戻金のない短期払いのものは10月8日以後の契約）。それより前の契約は、改正前の扱いが続きます。下の図は「保険期間の最初の40%の期間」の扱いです。</p>
+  <div class="bars">
+    <div class="bar-row"><div class="bar-lbl"><b>50%以下</b></div><div class="bar"><div class="ls" style="width:100%">損金 100%</div></div></div>
+    <div class="bar-row"><div class="bar-lbl"><b>50%超〜70%以下</b></div><div class="bar"><div class="ls" style="width:60%">損金 60%</div><div class="as" style="width:40%">資産 40%</div></div></div>
+    <div class="bar-row"><div class="bar-lbl"><b>70%超〜85%以下</b></div><div class="bar"><div class="ls" style="width:40%">損金 40%</div><div class="as" style="width:60%">資産 60%</div></div></div>
+    <div class="bar-row"><div class="bar-lbl"><b>85%超</b></div><div class="bar"><div class="qs" style="width:100%">資産の割合がさらに大きい（個別計算）</div></div></div>
+  </div>
+  <div class="legend"><span style="background:#1e7a5a"></span>その年の損金 <span style="background:#c8884a"></span>資産として残す <span style="background:#999"></span>専用の計算ルール</div>
+  <div class="warn">⚠️ <b>30万円の例外</b>：最高解約返戻率が<b>70%以下</b>で、年換算の保険料が<b>被保険者1人あたり30万円以下</b>（複数の保険は合計）なら、50%超でも資産計上せず、期間に応じて損金にできます。</div>
+  <div class="info">💡 85%超の区分は、資産にする割合も期間も「最高解約返戻率」をもとに計算する別ルールです。数字は設計書と税理士で確認しましょう。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧮 ④ 例で見る：返戻率60%・保険期間20年・年100万円</div>
+  <p>50%超〜70%以下の区分の、単純化した例です（年払い・期首加入とした概算）。</p>
+  <div class="tl4">
+    <div class="tc"><div class="ic">1️⃣</div><b>1〜8年目</b>（期間の40%）<br>損金 60万円<br>資産 40万円 ×8年<br>＝資産 <b>320万円</b>たまる</div>
+    <div class="tc"><div class="ic">2️⃣</div><b>9〜15年目</b>（〜期間の75%）<br>払った100万円が<br><b>全額 損金</b></div>
+    <div class="tc"><div class="ic">3️⃣</div><b>16〜20年目</b>（残り25%）<br>100万円 ＋ 資産の取り崩し<br>320万÷5年＝<b>64万円</b><br>→ 毎年164万円が損金</div>
+  </div>
+  <div class="bignum">
+    <div class="bl">20年間の合計で見ると</div>
+    <div class="bv">払った2,000万円 ＝ 損金2,000万円</div>
+    <div class="bs">損金になる「時期」が後ろにずれるだけ。<b>総額が増えるわけではありません。</b></div>
+  </div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🔁 ⑤ 「保険で節税」の落とし穴 ── 税金は“先送り”になるだけ</div>
+  <div class="loop">
+    <div class="lc"><b>💴 保険料を払う</b>一部が損金<br>今年の税金が減る</div>
+    <div class="ar">▶</div>
+    <div class="lc"><b>↩️ 解約して戻る</b>解約返戻金は<br>会社の収入（益金）</div>
+    <div class="ar">▶</div>
+    <div class="lc bad"><b>🧾 その年に課税</b>戻った年の利益が増え<br>税金がかかる</div>
+  </div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✖</span>払ったお金は会社から出ていく。手元資金が減り、資金繰りが苦しくなることも</li>
+    <li><span class="ck-bad">✖</span>解約返戻率は100%未満のことが多く、戻るのは「払った額より少ない」場合がある</li>
+    <li><span class="ck-bad">✖</span>保険金の受取人を家族にして、社長など役員だけを対象にすると、保険料が<b>社長への給与</b>として扱われ、経費にできないことがある</li>
+  </ul>
+  <div class="info">💡 合法な使い方の典型は、「解約返戻金が戻る年に、退職金など大きな経費をぶつける」設計。ただし時期と金額の計画が必要なので、税理士と一緒に考えましょう。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑥ 社長のマインド ── 「税金」より「何に備えるか」から考える</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text">社長が倒れたら困るお金を書き出す（<b>借入の残り</b>・家賃などの固定費×数か月・取引先への対応）</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text">その金額を<b>必要な保障額</b>の目安にする。掛け捨てで足りるなら、まず掛け捨てで</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num opt">3</div><div class="f-text">「貯める」目的もあるなら、<b>解約返戻金が増えるピーク時期</b>と、会社でお金が必要になる時期を合わせて検討</div></div>
+  <div class="warn">⚠️「絶対お得」「全額経費」とだけ言う勧誘には注意。最高解約返戻率と経理処理の説明資料を必ずもらいましょう。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIで「設計書」を読み解く</div>
+  <div class="prompt-box">
+    <div class="ph">▶ AIに貼るプロンプト例</div>
+    私は社員なしの1人法人の代表です。会社契約・被保険者は私の保険を検討しています。設計書の数字は次のとおりです（氏名・生年月日は伏せています）。<br>
+    保険の種類：<span class="fill">定期保険</span>／保険期間：<span class="fill">20年</span>／年間保険料：<span class="fill">100万円</span>／最高解約返戻率：<span class="fill">60%（12年目）</span><br>
+    ①日本の法人税基本通達9-3-5の2のどの区分になりそうか、②1年目・10年目・18年目の仕訳案、③解約した年に起きる税金への影響を、表で整理してください。判断に自信がない点は「税理士に確認」と書いてください。
+  </div>
+  <div class="warn">⚠️ AIは計算や制度の細部を間違えることがあります。答えは保険会社の経理資料・国税庁の原文・顧問税理士で必ず確認を。個人情報は貼らないでください。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">✅ ⑧ 加入前のチェックリスト</div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span>保険の種類（定期・第三分野・養老・終身）を確認した</li>
+    <li><span class="ck">✔</span>設計書で「最高解約返戻率」と、そのピークの時期を確認した</li>
+    <li><span class="ck">✔</span>年換算保険料が被保険者1人30万円以下か（70%以下の場合の例外）を確認した</li>
+    <li><span class="ck">✔</span>保険金・解約返戻金の受取人が会社か家族かを確認した</li>
+    <li><span class="ck">✔</span>保険料を払っても3か月先の資金繰りが回るか確認した</li>
+    <li><span class="ck-bad">✖</span>「全額経費だから得」とだけ聞いて決める</li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1</span>会社の保険料が経費になるかは、保険の種類と「最高解約返戻率」で決まる</li>
+    <li><span class="n">2</span>定期・第三分野は50%以下なら原則損金、50%超70%以下は最初の40%期間に4割、70%超85%以下は6割を資産に（2019年7月8日以後の契約）</li>
+    <li><span class="n">3</span>返戻率70%以下で1人年30万円以下なら、資産計上しない例外あり</li>
+    <li><span class="n">4</span>解約返戻金は収入になる。保険は「節税」ではなく「税金の先送り」と考え、備えたいリスクから選ぶ</li>
+  </ul>
+  <div class="source">
+    📚 出典（基準：法人税基本通達9-3-4〜9-3-5の2〈令和元年6月28日改正、2019年7月8日以後の契約に適用〉、国税庁タックスアンサーは令和7年4月1日現在法令等、2026年11月30日時点で確認）：<br>
+    ・国税庁 タックスアンサー No.5364-2（最高解約返戻率が50%を超える定期保険・第三分野保険の保険料、30万円以下の例外）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5364-2.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5364-2.htm</a><br>
+    ・国税庁 タックスアンサー No.5364（定期保険・第三分野保険の保険料）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5364.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5364.htm</a><br>
+    ・国税庁「定期保険及び第三分野保険に係る保険料の取扱いに関するFAQ」（適用時期：令和元年7月8日以後／短期払いは10月8日以後の契約）：<a href="https://www.nta.go.jp/law/joho-zeikaishaku/hojin/teikihoken_FAQ/index.htm">https://www.nta.go.jp/law/joho-zeikaishaku/hojin/teikihoken_FAQ/index.htm</a><br>
+    ・国税庁「法人税基本通達等の一部改正について（法令解釈通達）」（令和元年6月）：<a href="https://www.nta.go.jp/law/tsutatsu/kihon/hojin/kaisei/190613/pdf/01.pdf">https://www.nta.go.jp/law/tsutatsu/kihon/hojin/kaisei/190613/pdf/01.pdf</a><br>
+    ※本日は国税庁サイトへ直接接続できず、検索結果に表示された上記ページの記載をもとにまとめています。85%超の区分の計算や取り崩しの細部は原文をご確認ください。④の例は理解のための単純化した概算です。<br>
+    ・関連記事：<a href="2026-11-26.html">短期前払費用の基礎（11/26）</a>、<a href="2026-10-23.html">決算2か月前の着地見込み（10/23）</a>、<a href="2026-11-01.html">3か月先の資金繰り（11/1）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の状況（保険の契約内容、受取人、決算期、資金繰りなど）によって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。記載した制度・割合は法人税基本通達（2019年〈令和元年〉改正後）と2026年11月30日時点で確認できた国税庁の公表情報にもとづきます。特定の保険商品をすすめるものではありません。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
