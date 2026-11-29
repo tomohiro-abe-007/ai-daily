@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-11-30: Claude Personal Finance（Anthropic公式ブログ・報道では2026年11月5日ベータ開始・米国Pro/Max/Ultra向け・Plaid経由で口座接続・読み取り専用・会話は学習に使わないと説明・投資アドバイス/広告なし・提供範囲/料金は公式で要確認）（出典：Anthropic公式ブログ / TestingCatalog / Let's Data Science）
 - 2026-11-29: Google TPU 8tx / TPU 8i Max（Constellation Research記事は2026年11月9日付・8txは8tと同じ半導体で機密推論向け・レイテンシ最大2分の1はGoogle主張と報道・8i Maxは8i×2でHBM 384GB・第8世代は2026年4月22日Cloud Nextで発表・料金/提供日は未確認・公式で要確認）（出典：Constellation Research / DatacenterDynamics / Data Center Knowledge / Google公式ブログ）
 - 2026-11-28: Gemini Omni 1.2 Flash（2026年11月5日公開と報道・動画最大15秒・720p APIは1秒$0.07・1.1比約30%値下げ・Google Vidsで追加料金なしと報道・12/3以降1.1も1.2料金との記載・二次情報のみ・公式で要確認）（出典：tech noisy / eesel AI / braindetox）
 - 2026-11-27: NVIDIA GR00T 2（CoRL 2026・報道では2026年11月9日・Cosmos基盤のワールドアクションモデル・約20億パラメータ（報道）・71%/40%はNVIDIA側の別条件の数字・Isaac Lab 3.0は2026年10月20日一般提供と報道・Nexuni/Foxconn/Siemensはテスト・評価段階・ライセンス等は公式で要確認）
@@ -212,7 +213,8 @@
 - ~~米国の州AI法の動向~~ ← 2026-11-22 解説済み（コロラド州法の現状・連邦による州法の先取り（EO 14365）は未着手）
 - ~~AMD×OpenAI 6GW提携~~ ← 2026-11-19 解説済み
 - ~~Gemini Omni 1.2 Flash~~ ← 2026-11-28 解説済み
-- 候補: Claude Personal Finance（2026年11月5日・米国ベータ）／ ChatGPT Wallet（11月12〜13日ごろ・Pro向け）／ ChatGPT Advanced Voice 廃止→GPT-Live一本化（12月11日と報道）／ Microsoft Ignite 2026 Copilot従量課金（要一次確認）
+- ~~Claude Personal Finance~~ ← 2026-11-30 解説済み
+- 候補: ChatGPT Wallet（11月12〜13日ごろ・Pro向け）／ ChatGPT Advanced Voice 廃止→GPT-Live一本化（12月11日と報道）／ Microsoft Ignite 2026 Copilot従量課金（要一次確認）
 - Meta による Conductor 買収（2026年11月6日・ダイジェスト情報・要検証）
 - ~~ChatGPT検索量がGoogleの約5分の1~~ ← 2026-11-11 解説済み
 - 候補: ChatGPTユーザー数が10億→12億に（OpenAI幹部が同インタビューで言及と報道・要一次確認）
@@ -222,3 +224,4 @@
 - 候補: Liquid AI d1.2（2026年11月16日・分類/ルーティング/抽出向けの小型モデル・自社ベンチのみ・要一次確認）
 - 候補: Liquid AI LFM2.5-230M（最小モデル・データ抽出向け・VentureBeat報道・発売日未確認・ライセンスに年商$10M以上は有償の制限と報道・要一次確認）／ LFM2.5-Encoder-350M-Prompt-Router（Hugging Face）
 - 候補: Anthropic FlashProve（AIの推論過程を暗号学的に証明する技術と報道・要一次確認）／ Google TPU 8tx・8i Max は2027年提供予定との報道あり（要確認）
+- 候補: Isaac Lab 3.0、Liquid AI d1.2 など上記候補に加え、AI Overviews の「根拠なし主張が約11%」とする調査（MarketingProfs 2026年11月13日週の要約・一次確認未）
