@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-01: Gemini API Tool Retrieval（Interactions APIでプレビュー・報道では2026年11月19日・defer_loading/tool_search・Gemini 3.6以降対応と報道・別料金なしと報道・200ツール例のトークン試算は第三者・公式ブログは接続不可のため二次情報・公式で要確認）（出典：Google公式ブログ(検索結果) / ai-tldr.dev / AlphaSignal）
 - 2026-11-30: Claude Personal Finance（Anthropic公式ブログ・報道では2026年11月5日ベータ開始・米国Pro/Max/Ultra向け・Plaid経由で口座接続・読み取り専用・会話は学習に使わないと説明・投資アドバイス/広告なし・提供範囲/料金は公式で要確認）（出典：Anthropic公式ブログ / TestingCatalog / Let's Data Science）
 - 2026-11-29: Google TPU 8tx / TPU 8i Max（Constellation Research記事は2026年11月9日付・8txは8tと同じ半導体で機密推論向け・レイテンシ最大2分の1はGoogle主張と報道・8i Maxは8i×2でHBM 384GB・第8世代は2026年4月22日Cloud Nextで発表・料金/提供日は未確認・公式で要確認）（出典：Constellation Research / DatacenterDynamics / Data Center Knowledge / Google公式ブログ）
 - 2026-11-28: Gemini Omni 1.2 Flash（2026年11月5日公開と報道・動画最大15秒・720p APIは1秒$0.07・1.1比約30%値下げ・Google Vidsで追加料金なしと報道・12/3以降1.1も1.2料金との記載・二次情報のみ・公式で要確認）（出典：tech noisy / eesel AI / braindetox）
