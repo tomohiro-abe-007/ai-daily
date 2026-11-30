@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-01</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "🎯";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 4px;font-size:.78rem;color:#fff;line-height:34px;text-align:center}
+  .stack div{white-space:nowrap;overflow:hidden}
+  .hbar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.84rem}
+  .hbar-row .lbl{min-width:120px}
+  .hbar-track{flex:1;background:#f0ece3;border-radius:6px;height:24px;position:relative}
+  .hbar-fill{height:100%;border-radius:6px;color:#fff;font-size:.78rem;line-height:24px;padding-left:8px;white-space:nowrap}
+  @media (max-width:540px){.hbar-row .lbl{min-width:84px;font-size:.78rem}}
+</style>
+<style>
+  .dotplot{position:relative;height:46px;background:#f0ece3;border-radius:8px;margin:6px 0 2px}
+  .dotplot .zero{position:absolute;top:0;bottom:0;width:2px;background:#999}
+  .dotplot .d{position:absolute;top:14px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);opacity:.85}
+  .dp-label{font-size:.8rem;margin-top:8px}
+  .dp-axis{display:flex;justify-content:space-between;font-size:.7rem;color:#888}
+  .eq-box{background:#efe8fb;border:2px dashed #7a5abf;border-radius:10px;padding:14px 16px;text-align:center;font-size:.95rem;margin:14px 0}
+  .eq-box .eq{font-size:1.25rem;font-weight:700;color:#5a3a9a;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 基礎回:研究の読み方 × 精密栄養学</div>
+  <h1>健康・栄養 最新トピック 2026-12-01 ── 「効く人・効かない人」は本当にいる? 反応の個人差と「測定のぶれ」を見分ける</h1>
+  <div class="subtitle">「同じ運動をしても、伸びる人と伸びない人がいる」「このサプリは私には効かなかった」。個人差に合わせる精密栄養学の出発点となる考え方ですが、実は<strong>ただの測定のぶれ</strong>でも同じように見えてしまいます。本当の個人差をどう確かめるのかを、図で整理します。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>試験のあとに「よく変わった人/変わらなかった人」を並べると、<strong>全員に同じ効果があっても</strong>個人差があるように見えてしまう。</li>
+    <li>本当の個人差かどうかは、<strong>何もしなかったグループ(対照群)の変化のばらつき</strong>と比べて初めてわかる。</li>
+    <li>専門家の間でも「個人差は大きい」派と「思われているより小さい」派に分かれる。<strong>テーマごとにデータで確かめる</strong>のが大事。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る今日のテーマ</h2>
+  <div class="num-row">
+    <div class="num-card blue-bg"><div class="big">1,002<span class="unit">人</span></div><div class="desc">食後の血糖・脂質反応を調べた英国の研究 PREDICT 1(双子を含む)の主な参加者数</div></div>
+    <div class="num-card"><div class="big">481<span class="unit">人</span></div><div class="desc">運動トレーニングへの反応の「家族ごとの似かた」を調べた HERITAGE 研究の解析対象(99家族)</div></div>
+    <div class="num-card purple-bg"><div class="big">2<span class="unit">つ</span></div><div class="desc">本当の個人差を見るために比べる「ばらつき」。介入した群と、しなかった群(対照群)</div></div>
+  </div>
+  <p style="font-size:.8rem;color:#666">※出典は下の「出典」欄。人数は論文の書誌情報・要旨に基づく(基準日 2026年12月)。</p>
+</div>
+
+<div class="card orange">
+  <h2>🤔 なぜ「全員同じ効果」でも個人差に見えるの?</h2>
+  <p>体重・血圧・血糖・体力などを測ると、その日の体調や測り方で数字は毎回少しずつ変わります。これを<strong>測定のぶれ(個人内変動=同じ人の中でのゆれ)</strong>と呼びます。試験の前後で測った「変化量」には、いろいろなものが混ざっています。</p>
+  <div class="flow">
+    <div class="flow-step">✅ 本当の効果<br><small>介入そのもの</small></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step alt">📏 測定のぶれ<br><small>機械・測り方</small></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step alt">🌤️ 日々のゆらぎ<br><small>睡眠・食事・季節</small></div>
+    <div class="flow-arrow">＋</div>
+    <div class="flow-step purp">↩️ 平均への回帰<br><small>11/22回で解説</small></div>
+    <div class="flow-arrow">＝</div>
+    <div class="flow-step warn2">📊 見えている「変化量」</div>
+  </div>
+  <p>英国の研究者 Atkinson さんと Batterham さんは2015年の論文で、<strong>全員の本当の効果がまったく同じになるよう作った模擬データ(血圧)</strong>でも、グラフや解析のしかたによっては「大きな個人差がある」ように見えてしまうことを示しました。</p>
+  <div class="warn"><strong>⚠️ ワナ:</strong>「変化が大きかった人=レスポンダー(反応する人)」「変化がなかった人=ノンレスポンダー(反応しない人)」と分けても、それは<strong>たまたまぶれが大きかった人</strong>かもしれません。</div>
+</div>
+
+<div class="card purple">
+  <h2>⚖️ 見分け方:対照群の「ばらつき」と比べる</h2>
+  <p>ポイントは、<strong>平均</strong>ではなく<strong>ばらつき(標準偏差=SD、散らばりの大きさ)</strong>を比べることです。下は考え方を示すための<strong>架空の数値例</strong>です(実在の研究ではありません)。</p>
+
+  <div class="dp-label">🟢 介入群(サプリを飲んだ):変化量の平均 −5、ばらつき(SD)5</div>
+  <div class="dotplot">
+    <div class="zero" style="left:62.5%"></div>
+    <div class="d" style="left:20%;background:#1a7a5a"></div><div class="d" style="left:30%;background:#1a7a5a"></div><div class="d" style="left:36%;background:#1a7a5a"></div><div class="d" style="left:41%;background:#1a7a5a"></div><div class="d" style="left:47%;background:#1a7a5a"></div><div class="d" style="left:52%;background:#1a7a5a"></div><div class="d" style="left:58%;background:#1a7a5a"></div><div class="d" style="left:66%;background:#1a7a5a"></div><div class="d" style="left:72%;background:#1a7a5a"></div>
+  </div>
+  <div class="dp-label">⚪ 対照群(偽の薬=プラセボ):変化量の平均 0、ばらつき(SD)4</div>
+  <div class="dotplot">
+    <div class="zero" style="left:62.5%"></div>
+    <div class="d" style="left:40%;background:#888"></div><div class="d" style="left:48%;background:#888"></div><div class="d" style="left:54%;background:#888"></div><div class="d" style="left:59%;background:#888"></div><div class="d" style="left:63%;background:#888"></div><div class="d" style="left:67%;background:#888"></div><div class="d" style="left:72%;background:#888"></div><div class="d" style="left:78%;background:#888"></div><div class="d" style="left:85%;background:#888"></div>
+  </div>
+  <div class="dp-axis"><span>← 大きく下がった</span><span>0(変化なし)</span><span>上がった →</span></div>
+
+  <p style="margin-top:12px">対照群は何もしていないのに、変化量がばらばらです。これが「ぶれ」の大きさの目安になります。介入群のばらつきが<strong>それより大きい分だけ</strong>が、本当の個人差の候補です。</p>
+  <div class="eq-box">
+    よく使われる計算のしかた(考え方)
+    <div class="eq">本当の個人差 ≈ √(介入群SD² − 対照群SD²)</div>
+    架空例では √(5² − 4²) = √9 = <strong>3</strong> ── 見かけの「5」の大部分は、ぶれだった
+  </div>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">介入群のばらつき ＞ 対照群</div>本当の個人差がある可能性。次は「誰に効くのか」を別の試験で確かめる段階へ。</div>
+    <div class="mx-cell ng"><div class="mx-head">介入群のばらつき ≒ 対照群</div>個人差は重要なほど大きくない可能性。「効く人だけ探す」解析を進める根拠は弱い。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🔬 実際の研究では? 「個人差は大きい」派と「小さい」派</h2>
+  <table class="ev-table">
+    <tr><th>研究</th><th>種類・対象</th><th>わかったこと</th></tr>
+    <tr><td>HERITAGE 研究<br><small>Bouchard ら 1999</small></td><td><span class="ev-badge ev-mid">介入研究(対照群なし)</span><br>運動不足の99家族・481人に20週間の持久力トレーニング</td><td>最大酸素摂取量(体力の指標)の伸びに<strong>家族ごとの似かた</strong>が見られ、遺伝や家庭環境の関与が示唆された</td></tr>
+    <tr><td>PREDICT 1<br><small>Berry ら 2020</small></td><td><span class="ev-badge ev-mid">介入研究(同じ食事を繰り返す設計を含む)</span><br>英国の健康な成人1,002人(双子を含む)+米国100人</td><td>同じ食事への食後の血糖・脂質の反応に<strong>大きな個人差</strong>があると報告。食事を繰り返して個人内のぶれも評価した</td></tr>
+    <tr><td>Williamson ら 2017<br><small>批判的レビュー</small></td><td><span class="ev-badge ev-mid">既存研究の再解析</span><br>運動と最大酸素摂取量の研究</td><td>多くの研究に対照群がなく、本当の個人差を測れない。対照群のある研究では、<strong>個人差はぶれより大きくなかった</strong>と結論</td></tr>
+    <tr><td>Senn 2016<br><small>統計学の論文</small></td><td><span class="ev-badge ev-low">方法論の論文</span><br>医療全般の個別化医療</td><td>「治療への反応に強い個人差がある」という広い思い込みは、<strong>しっかりした統計的根拠に基づいていない</strong>と指摘</td></tr>
+  </table>
+  <div class="quote-box">どちらが正しい、ではなく「テーマごとに、ぶれを差し引いても個人差が残るか」を確かめる必要がある、というのが両者に共通する教訓です。食後血糖のように個人差を支持するデータがある分野もあれば、運動と体力のように慎重な見方が出ている分野もあります。</div>
+  <p style="font-size:.82rem;color:#666">※HERITAGE は全員がトレーニングを受ける設計で、ばらつきを比べる対照群はありません。家族ごとの似かたは「遺伝だけ」の証拠ではなく、家庭の環境の影響も含みます。PREDICT 1 は「個人差がある」ことを示した研究で、個人に合わせた食事で健康結果が良くなるかは別の試験で確かめる必要があります。</p>
+</div>
+
+<div class="card blue">
+  <h2>🧭 本当の個人差を確かめる4つの方法</h2>
+  <ol class="step-list">
+    <li><div><strong>対照群のあるランダム化比較試験(RCT)</strong> ── くじ引きで分けた2つの群の「変化量のばらつき」を比べる。平均だけでなくSDも報告されているかがチェックポイント。</div></li>
+    <li><div><strong>測定を何回も行う</strong> ── 1回だけの測定はぶれやすい。試験の前後で複数回測り、平均をとるとぶれが小さくなる。</div></li>
+    <li><div><strong>同じ人に繰り返し試す(クロスオーバー試験)</strong> ── 同じ人が介入とプラセボの両方を受ける。同じ人で毎回同じ方向に反応するなら、個人差の証拠が強くなる。</div></li>
+    <li><div><strong>1人のための試験(N-of-1試験)</strong> ── 11/29回で紹介。1人に何回も切り替えて試し、その人に合うかを確かめる。</div></li>
+  </ol>
+</div>
+
+<div class="card orange">
+  <h2>🏠 ニュースや体験談を読むときのヒント</h2>
+  <div class="compare4">
+    <div class="c3-col red"><h3>🚩 要注意の言い方</h3><ul><li>「◯割の人がレスポンダーだった」(対照群との比較なし)</li><li>「遺伝子タイプで効く人がわかる」(1つの研究だけ)</li><li>「私には効かなかった」(1回の測定)</li></ul></div>
+    <div class="c3-col green"><h3>✅ 信頼しやすい書き方</h3><ul><li>対照群の変化のばらつきと比べている</li><li>同じ人で繰り返し確かめている</li><li>別の集団でも同じ結果が再現されている</li></ul></div>
+  </div>
+  <p>家庭で体重や血圧を測るときも、<strong>1回の数字で一喜一憂せず、同じ条件で何回か測って平均を見る</strong>ほうが、変化を正しくつかみやすくなります。薬やサプリが「自分に効いているか」を判断したいときは、自己判断でやめたり増やしたりせず、医師・薬剤師に相談しましょう。</p>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Atkinson G, Batterham AM. True and false interindividual differences in the physiological response to an intervention. <em>Exp Physiol.</em> 2015;100(6):577-588.(模擬血圧データで見かけの個人差を示し、介入群と対照群の変化量SDの比較を提案)<a href="https://research.tees.ac.uk/en/publications/true-and-false-interindividual-differences-in-the-physiological-r-3/">https://research.tees.ac.uk/en/publications/true-and-false-interindividual-differences-in-the-physiological-r-3/</a></li>
+    <li>Williamson PJ, Atkinson G, Batterham AM. Inter-individual responses of maximal oxygen uptake to exercise training: a critical review. <em>Sports Med.</em> 2017;47(8):1501-1513. DOI: 10.1007/s40279-017-0680-8 <a href="https://link.springer.com/10.1007/s40279-017-0680-8">https://link.springer.com/10.1007/s40279-017-0680-8</a></li>
+    <li>Senn S. Mastering variation: variance components and personalised medicine. <em>Stat Med.</em> 2016;35(7):966-977. DOI: 10.1002/sim.6739 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5054923">https://pmc.ncbi.nlm.nih.gov/articles/PMC5054923</a></li>
+    <li>Bouchard C, et al. Familial aggregation of VO2max response to exercise training: results from the HERITAGE Family Study. <em>J Appl Physiol.</em> 1999;87(3):1003-1008. 研究デザイン:<a href="https://pubmed.ncbi.nlm.nih.gov/7674877/">https://pubmed.ncbi.nlm.nih.gov/7674877/</a> ／ 登録情報:<a href="https://clinicaltrials.gov/study/NCT00005137">https://clinicaltrials.gov/study/NCT00005137</a></li>
+    <li>Berry SE, et al. Human postprandial responses to food and potential for precision nutrition. <em>Nat Med.</em> 2020;26(6):964-973. DOI: 10.1038/s41591-020-0934-0(NCT03479866、2020年10月に出版社による訂正あり)<a href="https://www.nature.com/articles/s41591-020-0934-0">https://www.nature.com/articles/s41591-020-0934-0</a></li>
+  </ul>
+  <p style="margin-top:8px">※「架空の数値例」と「計算のしかた」は考え方を説明するための例示で、特定の研究のデータではありません。一部の論文は要旨・書誌情報の確認にとどまり、本文の細かな数値は未確認です。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。食事内容の変更、運動の開始、サプリや薬の使用・中止などを考えるときは、かかりつけ医・管理栄養士・薬剤師などの専門家に相談してください。特定の食事制限・サプリ・断食などを安易に始めないでください。
+</div>
+
+</div>
+</body>
+</html>
