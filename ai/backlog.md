@@ -3,6 +3,7 @@
 ## 解説済みトピック（重複を避けるための記録）
 
 - 2026-12-01: Gemini API Tool Retrieval（Interactions APIでプレビュー・報道では2026年11月19日・defer_loading/tool_search・Gemini 3.6以降対応と報道・別料金なしと報道・200ツール例のトークン試算は第三者・公式ブログは接続不可のため二次情報・公式で要確認）（出典：Google公式ブログ(検索結果) / ai-tldr.dev / AlphaSignal）
+- 2026-12-02: ChatGPT Advanced/Standard Voice 終了とGPT-Live一本化（2026年12月11日終了とOpenAIヘルプで案内・履歴は残る・ビデオ/画面共有は当面旧モードと報道・カスタムGPTの扱いは報道で差・公式で要確認）（出典：OpenAIヘルプセンター / TechRepublic / Android Authority）
 - 2026-11-30: Claude Personal Finance（Anthropic公式ブログ・報道では2026年11月5日ベータ開始・米国Pro/Max/Ultra向け・Plaid経由で口座接続・読み取り専用・会話は学習に使わないと説明・投資アドバイス/広告なし・提供範囲/料金は公式で要確認）（出典：Anthropic公式ブログ / TestingCatalog / Let's Data Science）
 - 2026-11-29: Google TPU 8tx / TPU 8i Max（Constellation Research記事は2026年11月9日付・8txは8tと同じ半導体で機密推論向け・レイテンシ最大2分の1はGoogle主張と報道・8i Maxは8i×2でHBM 384GB・第8世代は2026年4月22日Cloud Nextで発表・料金/提供日は未確認・公式で要確認）（出典：Constellation Research / DatacenterDynamics / Data Center Knowledge / Google公式ブログ）
 - 2026-11-28: Gemini Omni 1.2 Flash（2026年11月5日公開と報道・動画最大15秒・720p APIは1秒$0.07・1.1比約30%値下げ・Google Vidsで追加料金なしと報道・12/3以降1.1も1.2料金との記載・二次情報のみ・公式で要確認）（出典：tech noisy / eesel AI / braindetox）
@@ -215,7 +216,8 @@
 - ~~AMD×OpenAI 6GW提携~~ ← 2026-11-19 解説済み
 - ~~Gemini Omni 1.2 Flash~~ ← 2026-11-28 解説済み
 - ~~Claude Personal Finance~~ ← 2026-11-30 解説済み
-- 候補: ChatGPT Wallet（11月12〜13日ごろ・Pro向け）／ ChatGPT Advanced Voice 廃止→GPT-Live一本化（12月11日と報道）／ Microsoft Ignite 2026 Copilot従量課金（要一次確認）
+- ~~ChatGPT Advanced/Standard Voice 廃止→GPT-Live一本化~~ ← 2026-12-02 解説済み（カスタムGPT音声の扱い・GPT-Liveの詳細は未着手）
+- 候補: ChatGPT Wallet（11月12〜13日ごろ・Pro向け）／ Microsoft Ignite 2026 Copilot従量課金（要一次確認）
 - Meta による Conductor 買収（2026年11月6日・ダイジェスト情報・要検証）
 - ~~ChatGPT検索量がGoogleの約5分の1~~ ← 2026-11-11 解説済み
 - 候補: ChatGPTユーザー数が10億→12億に（OpenAI幹部が同インタビューで言及と報道・要一次確認）
