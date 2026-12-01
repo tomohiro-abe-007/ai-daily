@@ -1,5 +1,11 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-02)
+
+- (12-02に「低FODMAP食とは何か」基礎回として使用:Halmos ら Gastroenterology 2014 DOI 10.1053/j.gastro.2013.09.046・Black ら Gut 2022 PMID 34376515・Cuffe ら Lancet Gastroenterol Hepatol 2025;10:520-536・ACG 2021 PMID 33315591・BSG 2021 PMID 33903147・Halmos ら Gut 2015 PMID 25016597)の続報候補 ── 「でんぷん・砂糖を減らす食事(starch- and sucrose-reduced diet)」とIBSのRCT(Cuffe 2025で上位。一次試験の著者・人数の確認が必要)、低FODMAP食の「偽の食事(sham diet)」対照試験、再導入期・個別化期の長期追跡研究。pubmed・monashfodmap.com はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした
+- 「グルテンフリー食はIBSには推奨されない」(BSG 2021で弱い推奨)── セリアック病・小麦アレルギー・非セリアック小麦過敏の違いを整理する基礎回候補。一次文献の確認が必要
+- 健康な成人での低FODMAP食と腸内細菌・ガス産生のRCT(PLoS One 2018、検索要約のみ)── 書誌・人数の確認が必要
+
 ## 未使用テーマ(追記:2026-12-01)
 
 - (12-01に「レスポンダーと測定のぶれ」基礎回として使用:Atkinson & Batterham Exp Physiol 2015;100:577-588・Williamson ら Sports Med 2017 DOI 10.1007/s40279-017-0680-8・Senn Stat Med 2016 DOI 10.1002/sim.6739・HERITAGE Bouchard ら J Appl Physiol 1999・PREDICT 1 Berry ら Nat Med 2020 DOI 10.1038/s41591-020-0934-0)の続報候補 ── PREDICT 1 の繰り返し食事での個人内相関の具体値、双子解析での遺伝の寄与の大きさ、Williamson 2017 の各研究のSD比較の数値。pmc・pubmed・eurekalert はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした
@@ -27,7 +33,6 @@
 ## 未使用テーマ(追記:2026-11-27)
 
 - (11-27に「ノセボ効果」基礎回として使用:de Graaf ら Lancet Gastroenterol Hepatol 2024;9(2):110-123 DOI 10.1016/S2468-1253(23)00317-5・Biesiekierski ら Gastroenterology 2013 PMID 23648697・Howard ら JACC 2021;78:1210-1222・Haas ら JAMA Netw Open 2022 DOI 10.1001/jamanetworkopen.2021.43955)の続報候補 ── de Graaf本文の各群の症状スコア・効果量、SAMSONの症状スコア(薬・偽薬・無服薬の月別)と完了人数。whiterose・nejm はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報を確認できる研究を見つけられず基礎回とした
-- 「低FODMAP食とは何か」── 過敏性腸症候群での位置づけ、長期で続ける問題点、管理栄養士の指導の必要性(エバーグリーン)。一次文献の確認が必要
 - 「食物アレルギー・セリアック病・不耐症のちがい」の基礎回 ── 公的機関・学会の一次情報の確認が必要
 
 ## 未使用テーマ(追記:2026-11-26)
