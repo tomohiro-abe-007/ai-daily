@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-02</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #3a5a8a 0%, #1f3557 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+</style>
+
+<style>
+  .two { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:stretch; margin:14px 0; }
+  @media (max-width:540px){ .two{ grid-template-columns:1fr; } .two .ar{ transform:rotate(90deg); } }
+  .two .side { background:white; border-radius:10px; padding:14px 14px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); font-size:0.84rem; line-height:1.65; color:#444; }
+  .two .side .sh { font-weight:700; font-size:0.95rem; color:#2f6b4f; margin-bottom:6px; }
+  .two .ar { display:flex; align-items:center; justify-content:center; color:#2f6b4f; font-size:1.3rem; }
+  .formula { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; margin:14px 0; }
+  .formula .fx { background:white; border-radius:10px; padding:10px 12px; text-align:center; box-shadow:2px 3px 8px rgba(0,0,0,0.09); font-size:0.8rem; line-height:1.5; color:#555; }
+  .formula .fx b { display:block; font-size:0.95rem; color:#2f6b4f; }
+  .formula .op { font-size:1.2rem; font-weight:700; color:#c8884a; }
+</style>
+<style>
+  .flow { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; margin:14px 0; }
+  .flow .fb { background:white; border-radius:10px; padding:10px 10px; text-align:center; box-shadow:2px 3px 8px rgba(0,0,0,0.09); font-size:0.78rem; line-height:1.5; color:#555; min-width:96px; flex:1 1 96px; max-width:150px; }
+  .flow .fb .ic { font-size:1.3rem; }
+  .flow .fb b { display:block; font-size:0.86rem; color:#3a5a8a; }
+  .flow .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .flow .fb.me b { color:#c8884a; }
+  .flow .fa { color:#c8884a; font-weight:700; font-size:1.1rem; }
+  .cal { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin:14px 0; }
+  @media (max-width:540px){ .cal{ grid-template-columns:repeat(3,1fr); } }
+  .cal .m { background:white; border-radius:8px; padding:8px 4px; text-align:center; font-size:0.72rem; line-height:1.45; color:#666; box-shadow:2px 3px 8px rgba(0,0,0,0.08); }
+  .cal .m b { display:block; font-size:0.9rem; color:#3a5a8a; }
+  .cal .m.on { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cal .m.on b { color:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-02(水)・税と給与の年末年始スケジュール（11/28「社長の年末調整」・11/15「源泉徴収票のみなし提出」の関連トピック）</div>
+  <h1>📮 1人法人スタート 最新トピック 2026-12-02<br>社長1人の会社も出す「給与支払報告書」 ── 令和9年は2月1日(月)までに市区町村へ</h1>
+  <div class="desc">年末調整が終わったら、次にやるのが<b>給与支払報告書</b>の提出です。社員がいなくても、<b>社長本人に役員報酬を払っていれば対象</b>になります。この書類をもとに、来年6月からの社長の<b>住民税</b>が決まります。「どこへ・いつまでに・何を」を図でつかみましょう。</div>
+  <div style="margin-top:12px;">
+    <span class="htag">給与支払報告書</span><span class="htag">総括表</span><span class="htag">個人別明細書</span><span class="htag">特別徴収</span><span class="htag">eLTAX</span><span class="htag">みなし提出</span><span class="htag">生成AI</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📖 ① まず言葉をそろえよう</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">📮 給与支払報告書（きゅうよしはらい ほうこくしょ）</div><div class="mb">「この人に1年でいくら給与を払いました」と<b>市区町村</b>に知らせる書類。住民税を計算するもとになります。</div></div>
+    <div class="mx t"><div class="mh">📋 総括表（そうかつひょう）</div><div class="mb">会社の名前・住所・提出人数などを書く<b>表紙</b>の1枚。提出先の市区町村ごとに1枚つけます。</div></div>
+    <div class="mx m"><div class="mh">🧾 個人別明細書（こじんべつ めいさいしょ）</div><div class="mb">1人ごとの支払額や控除を書く<b>中身</b>。書く内容は源泉徴収票とほぼ同じです。</div></div>
+    <div class="mx p"><div class="mh">💴 特別徴収（とくべつ ちょうしゅう）</div><div class="mb">住民税を会社が<b>給与から天引き</b>して、本人のかわりに市区町村へ納める方法。</div></div>
+  </div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📅 ② 今回の期限と、ルールを数字で見る</div>
+  <div class="bignum">
+    <div class="bl">令和8年分（2026年に払った給与）の提出期限</div>
+    <div class="bv">2027年2月1日(月)</div>
+    <div class="bs">原則は「毎年1月31日」。2027年1月31日は日曜日のため、国税庁の手引き（令和8年分）では2月1日と案内されています</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">🏠 出す先</div><div class="sv">1月1日の住所地</div><div class="su">会社の所在地ではなく<br>本人が住む市区町村</div></div>
+    <div class="stat"><div class="sl">👥 在職中の人</div><div class="sv">全員</div><div class="su">支払額が少なくても<br>提出が必要</div></div>
+    <div class="stat"><div class="sl">🚪 年の途中で退職</div><div class="sv">30万円以下</div><div class="su">なら省略できる<br>（自治体により提出依頼あり）</div></div>
+    <div class="stat"><div class="sl">💻 電子提出の義務</div><div class="sv">30枚以上</div><div class="su">前々年の源泉徴収票の枚数<br>（令和9年1月から）</div></div>
+  </div>
+  <div class="info">💡 社長1人だけの会社なら、多くの場合<b>「総括表1枚＋個人別明細書1枚」を、社長が住む市区町村へ</b>出せばOK。電子提出の義務（30枚以上）にもふつうは当たらないので、紙でも電子（eLTAX）でも選べます。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🔄 ③ 1年の流れ：出した書類が「住民税の天引き」になって戻ってくる</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">🧮</div><b>12月</b>年末調整で<br>1年分の税額を確定</div>
+    <div class="fa">→</div>
+    <div class="fb me"><div class="ic">📮</div><b>〜2/1</b>給与支払報告書を<br>市区町村へ提出</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">🏛️</div><b>〜5/31</b>市区町村から<br>税額決定通知が届く</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">✂️</div><b>6月〜翌5月</b>12回に分けて<br>給与から天引き</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">🏦</div><b>翌月10日</b>までに<br>市区町村へ納付</div>
+  </div>
+  <p>住民税は「前の年の所得」にかかる税金です。だから<b>1月に出した報告書の数字が、6月から1年間の天引き額</b>になります。</p>
+  <div class="cal">
+    <div class="m"><b>1月</b>報告書を<br>作る</div>
+    <div class="m on"><b>2/1</b>提出期限<br>（令和9年）</div>
+    <div class="m"><b>5月</b>通知書が<br>届く</div>
+    <div class="m on"><b>6月</b>天引き<br>スタート</div>
+    <div class="m"><b>12/10</b>特例なら<br>6〜11月分</div>
+    <div class="m"><b>6/10</b>特例なら<br>12〜5月分</div>
+  </div>
+  <div class="info">💡 <b>納期の特例</b>：給与を受ける人が常時10人未満の事業所は、市区町村の承認を受けると、納付を<b>年2回（12月10日・6月10日）</b>にまとめられます。申請先は市区町村で、税務署の「源泉所得税の納期の特例」（<a href="2026-10-10.html">10/10記事</a>）とは<b>別の手続き</b>です。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">⚖️ ④ 税務署あて・市区町村あて、どこが違う？</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>🏢 税務署へ</th><th>🏛️ 市区町村へ</th></tr></thead>
+    <tbody>
+      <tr><th>書類</th><td>給与所得の源泉徴収票（法定調書）</td><td class="hi">給与支払報告書</td></tr>
+      <tr><th>使い道</th><td>所得税のチェック</td><td>住民税の計算</td></tr>
+      <tr><th>令和9年1月から</th><td>給与支払報告書を市区町村に出せば、<b>税務署に出したものとみなされる</b>（みなし提出）</td><td>これまでどおり提出が必要</td></tr>
+      <tr><th>本人への交付</th><td colspan="2">源泉徴収票は<b>引き続き本人（社長）に交付が必要</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">⚠️ みなし提出で楽になるのは「給与の源泉徴収票を税務署へ出す」部分だけです。税理士やデザイナーへの<b>報酬の支払調書</b>などは、これまでどおり税務署へ（<a href="2026-11-16.html">11/16記事</a>）。詳しくは<a href="2026-11-15.html">11/15記事「源泉徴収票のみなし提出」</a>へ。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💻 ⑤ 出し方は2つ：紙とeLTAX</div>
+  <div class="two">
+    <div class="side"><div class="sh">📄 紙で出す</div>市区町村の様式（総括表・個人別明細書）に記入して郵送または窓口へ。<br>👍 1人分なら手早い<br>👎 毎年手書き・郵送の手間</div>
+    <div class="ar">⇄</div>
+    <div class="side"><div class="sh">💻 eLTAX（エルタックス）で出す</div>地方税の手続きをネットで行う全国共通の仕組み。給与ソフトや会計ソフトからデータを作って送れるものもあります。<br>👍 複数の市区町村へ一度に送れる<br>👎 最初の利用登録が必要</div>
+  </div>
+  <div class="info">💡 前々年に税務署へ出すべき給与の源泉徴収票が<b>30枚以上</b>なら電子提出が義務（令和9年1月以後の提出から。令和9年の判定は令和7年分の枚数）。1人社長の会社は当てはまらないことが多いですが、従業員が増えてきたら要チェックです。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🧭 ⑥ 1人社長がつまずきやすい3つのポイント</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>「社員がいないから関係ない」と思い込む</b> → 社長への役員報酬も給与です。年の途中で就任した場合も含め、報酬を払った人は報告の対象になります。</div></div>
+  <div class="f-step"><div class="f-num now">2</div><div class="f-text"><b>会社の所在地の市区町村に出してしまう</b> → 出す先は<span class="hlo">社長が2027年1月1日に住んでいる市区町村</span>。年末に引っ越した人は特に注意。</div></div>
+  <div class="f-step"><div class="f-num now">3</div><div class="f-text"><b>「普通徴収」のつもりで何も書かない</b> → 原則は特別徴収（会社が天引き）。普通徴収（本人が自分で納める）にできるのは決められた理由に当たる場合だけで、明細書の摘要欄に理由の符号（普A〜普Fなど）を書く方式が一般的です。</div></div>
+  <div class="info">💡 1人法人では「天引きする会社」と「天引きされる社長」が同じ人。特別徴収にしておけば、毎月の給与計算と一緒に住民税も払えるので、<b>納め忘れを防げる</b>のがメリットです。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIで「1月〜6月の住民税スケジュール」を作る</div>
+  <div class="prompt-box">
+    <div class="ph">▶ AIに貼るプロンプト例</div>
+    私は従業員なしの1人法人の代表で、自分に毎月役員報酬を払っています。日本の個人住民税の特別徴収について、次の前提で<span class="fill">2027年1月〜2027年12月</span>のやることリストを月ごとの表にしてください。<br>
+    前提：給与支払報告書の提出期限は<span class="fill">2027年2月1日</span>／提出先は<span class="fill">私の住む市区町村1か所</span>／住民税の納付は<span class="fill">毎月（翌月10日）または納期の特例（年2回）</span>の2パターン<br>
+    各月に「やること」「必要な書類」「確認先（市区町村・税務署・税理士など）」の列を作り、制度の細部に自信がない点は「要確認」と書いてください。
+  </div>
+  <div class="warn">⚠️ AIは期限や様式を間違えることがあります。最終的には市区町村の手引きと国税庁の資料で確認してください。マイナンバーや住所など個人情報はAIに貼らないこと。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">✅ ⑧ チェックリスト</div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span>2026年に役員報酬・給与を払った人を全員書き出した（社長本人を含む）</li>
+    <li><span class="ck">✔</span>それぞれの「2027年1月1日の住所」の市区町村を確認した</li>
+    <li><span class="ck">✔</span>年末調整の結果（源泉徴収票の数字）と明細書の数字を一致させた</li>
+    <li><span class="ck">✔</span>紙かeLTAXか、提出方法を決めた（給与ソフトの対応も確認）</li>
+    <li><span class="ck">✔</span>提出期限 2027年2月1日(月) をカレンダーに入れた</li>
+    <li><span class="ck">✔</span>源泉徴収票を社長本人にも交付（保管）した</li>
+    <li><span class="ck-bad">✖</span>会社の所在地の役所にまとめて出す</li>
+    <li><span class="ck-bad">✖</span>「みなし提出だから何も出さなくていい」と思い込む</li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1</span>給与支払報告書は、給与を払った人を市区町村に知らせる書類。社長1人の会社でも役員報酬を払っていれば対象</li>
+    <li><span class="n">2</span>出す先は本人の1月1日の住所地の市区町村。令和8年分の期限は2027年2月1日(月)（原則1月31日）</li>
+    <li><span class="n">3</span>在職者は金額にかかわらず提出。退職者は30万円以下なら省略可だが、提出を求める自治体もある</li>
+    <li><span class="n">4</span>令和9年1月から、出せば税務署への源泉徴収票の提出とみなされる。本人への源泉徴収票の交付は引き続き必要</li>
+    <li><span class="n">5</span>報告書の数字が6月からの住民税の天引き額になる。10人未満なら納期の特例（年2回）も選べる</li>
+  </ul>
+  <div class="source">
+    📚 出典（基準：国税庁「令和8年分 給与所得の源泉徴収票等の法定調書の作成と提出の手引」、各自治体の令和9年度（令和8年分）給与支払報告書の案内。2026年12月2日時点で確認）：<br>
+    ・国税庁 法定調書の手引（令和8年分）給与支払報告書の提出（提出期限・退職者30万円以下の省略）：<a href="https://www.nta.go.jp/publication/pamph/hotei/tebikihtml/2-2.htm">https://www.nta.go.jp/publication/pamph/hotei/tebikihtml/2-2.htm</a><br>
+    ・国税庁 源泉徴収票のみなし提出（令和9年1月1日以後）：<a href="https://www.nta.go.jp/users/gensen/hotei/index/minashi.htm">https://www.nta.go.jp/users/gensen/hotei/index/minashi.htm</a><br>
+    ・国税庁 法定調書の手引（令和8年分）eLTAX等による提出義務（基準年の枚数30枚以上）：<a href="https://www.nta.go.jp/publication/pamph/hotei/tebiki2026/PDF/14.pdf">https://www.nta.go.jp/publication/pamph/hotei/tebiki2026/PDF/14.pdf</a><br>
+    ・東京都主税局 個人住民税の特別徴収推進ステーション（提出期限・5月31日までの決定通知・普通徴収の符号）：<a href="https://www.tax.metro.tokyo.lg.jp/kazei/tokubetsu/tetsuzuki.html">https://www.tax.metro.tokyo.lg.jp/kazei/tokubetsu/tetsuzuki.html</a><br>
+    ・浜松市 給与支払報告書（退職者30万円以下も提出を依頼している例）：<a href="https://www.city.hamamatsu.shizuoka.jp/shiminze/zei/siminze/kyuho.html">https://www.city.hamamatsu.shizuoka.jp/shiminze/zei/siminze/kyuho.html</a><br>
+    ・横浜市 特別徴収税額の納期の特例（常時10人未満・12月10日/6月10日）：<a href="https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/tebiki/noukinotokurei.html">https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/tebiki/noukinotokurei.html</a><br>
+    ・文京区 特別徴収義務者の方へ（電子提出義務 100枚→30枚以上への引き下げ）：<a href="https://www.city.bunkyo.lg.jp/b008/p000351/index.html">https://www.city.bunkyo.lg.jp/b008/p000351/index.html</a><br>
+    ※本日は国税庁・自治体サイトへ直接接続できず、検索結果に表示された上記ページの記載をもとにまとめています。様式や細かな運用（退職者の扱い・普通徴収の符号など）は市区町村ごとに違うため、提出先の手引きを必ずご確認ください。<br>
+    ・関連記事：<a href="2026-11-28.html">社長の年末調整（11/28）</a>、<a href="2026-11-15.html">源泉徴収票のみなし提出（11/15）</a>、<a href="2026-10-10.html">源泉所得税の納期の特例（10/10）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の状況（従業員や役員の人数、住所、退職者の有無、使っている給与ソフトなど）によって必要な手続きは変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または提出先の市区町村にご相談ください。記載した期限・基準は、国税庁「令和8年分 法定調書の作成と提出の手引」と各自治体の令和9年度（令和8年分）の案内にもとづき、2026年12月2日時点で確認できた情報です。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
