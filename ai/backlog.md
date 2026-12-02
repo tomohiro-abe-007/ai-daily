@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-03: Amazon Ergo（AWS re:Invent・CNBC報道2026年12月1日付・オープンウェイト・約1.1兆パラメータMoE/約550億アクティブ・Bedrock入力$1/出力$3（100万トークン）・ライセンス/性能は未確認・検索要約のみ・公式で要確認）（出典：CNBC / ITPro）
 - 2026-12-01: Gemini API Tool Retrieval（Interactions APIでプレビュー・報道では2026年11月19日・defer_loading/tool_search・Gemini 3.6以降対応と報道・別料金なしと報道・200ツール例のトークン試算は第三者・公式ブログは接続不可のため二次情報・公式で要確認）（出典：Google公式ブログ(検索結果) / ai-tldr.dev / AlphaSignal）
 - 2026-12-02: ChatGPT Advanced/Standard Voice 終了とGPT-Live一本化（2026年12月11日終了とOpenAIヘルプで案内・履歴は残る・ビデオ/画面共有は当面旧モードと報道・カスタムGPTの扱いは報道で差・公式で要確認）（出典：OpenAIヘルプセンター / TechRepublic / Android Authority）
 - 2026-11-30: Claude Personal Finance（Anthropic公式ブログ・報道では2026年11月5日ベータ開始・米国Pro/Max/Ultra向け・Plaid経由で口座接続・読み取り専用・会話は学習に使わないと説明・投資アドバイス/広告なし・提供範囲/料金は公式で要確認）（出典：Anthropic公式ブログ / TestingCatalog / Let's Data Science）
@@ -217,6 +218,7 @@
 - ~~Gemini Omni 1.2 Flash~~ ← 2026-11-28 解説済み
 - ~~Claude Personal Finance~~ ← 2026-11-30 解説済み
 - ~~ChatGPT Advanced/Standard Voice 廃止→GPT-Live一本化~~ ← 2026-12-02 解説済み（カスタムGPT音声の扱い・GPT-Liveの詳細は未着手）
+- 候補: Subquadratic Savant（400万トークン文脈・2026年12月2日と報道）／ Google Gemini 4 Live（公開間近と報道・要一次確認）／ Nvidia Nemotron 4（GTC DC・要一次確認）／ AWS re:Invent 2026 その他発表
 - 候補: ChatGPT Wallet（11月12〜13日ごろ・Pro向け）／ Microsoft Ignite 2026 Copilot従量課金（要一次確認）
 - Meta による Conductor 買収（2026年11月6日・ダイジェスト情報・要検証）
 - ~~ChatGPT検索量がGoogleの約5分の1~~ ← 2026-11-11 解説済み
