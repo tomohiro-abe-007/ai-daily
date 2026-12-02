@@ -73,13 +73,16 @@
 - スペイン語の一日の過ごし方と時間帯のあいさつ(Buenos días/Buenas tardes/Buenas noches の切り替え、desayuno/comida/cena の時間)── 11-28の時間帯の続編
 - 英語の -ing → スペイン語は現在形になるパターンのまとめ(予定 I'm meeting→quedo、着用 I'm wearing→llevo など)── 11-30で見えた対応の総整理
 
-- 英語の断り方・ていねいな No のバリエーション(I'd love to, but... / I'm afraid I can't / Thanks, but I'll pass)── 12-01の rain check の続編
 - 英語の句動詞 come 一家(come up / come over / come across / come back)── 12-01の Something came up の発展
 - スペイン語の suspender の2つの意味(行事の中止/試験に落ちる)と学校・試験の語彙(aprobar/suspender/nota)── 12-02の続編
 - スペイン語の「me + 動詞」型(surgir/apetecer/venir bien/quedar bien など、モノが主語で人が me になる動詞)のまとめ ── 12-02の Me ha surgido の発展
 - スペイン語の断り方・ていねいな No(Me encantaría, pero... / Lo siento, no puedo / Otro día será)── 12-02、英語の断り方回と対になる
 
+- 英語の「遠回しな No」を聞き取る(I'll think about it / That's an interesting idea / I'm not sure... など英米の婉曲表現)── 12-03の続編
+- 英語の I'm good / I'm fine / No thanks の使い分け(すすめを断る・おかわり・お店での返事)── 12-03で触れた I'm good の深掘り
+
 ## 解説済みテーマ
+- 2026-12-03: 英語のていねいな断り方(No/No thanks/I'd love to, but/I'm afraid I won't be able to の段階、3ステップ Thanks for asking! I'd love to → but I can't/I have plans → Maybe next time?、場面別 I wish I could/I'm good, thanks/I'll pass/Thank you for thinking of me、やわらかい No の聞き取り I'll think about it、スペイン語 Me encantaría, pero.../Lo siento, no puedo/Otro día será)── 12-01の rain check の続編
 - 2026-12-02: スペイン語の予定変更・キャンセルの伝え方(cambiar/aplazar・posponer/cancelar・anular、4ステップ Lo siento → Me ha surgido algo/un imprevisto → ¿Lo dejamos para otro día? → ¿Te viene bien…?、用事が主語+me の発想、返事 No pasa nada/Tranquilo/Ya me dices/Otro día será、usted形 ¿Sería posible cambiar la cita?)── 12-01の英語版の逆向きブリッジ
 - 2026-12-01: 英語の予定変更・キャンセルの伝え方(reschedule/put off/call off、Something came up、rain check)
 - 2026-11-30: スペイン語の待ち合わせ・遅刻の連絡(¿Quedamos el sábado?/¿Te viene bien a las siete?/¿Dónde quedamos?、quedar con+人・quedar en+場所/原形・quedarse との区別(quedarse con alguien=からかう)、予定は現在形 Mañana quedo con Ana(estoy quedando は×)、Llego tarde/Voy con retraso/Voy a llegar tarde/Llego en diez minutos/Ya voy、Ya estoy aquí/No te veo/Llevo una chaqueta roja/Perdón por el retraso)── 11-29の英語版の逆向きブリッジ
