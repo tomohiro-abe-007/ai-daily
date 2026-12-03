@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-04</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "🧮";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 論文の読み方:シミュレーション研究 × 生活習慣と脳・心臓</div>
+  <h1>健康・栄養 最新トピック 2026-12-04 ── 「生活習慣プログラムで認知症が827人減り、お金も浮く」? 実際に数えたのではなく“計算した”数字の読み方</h1>
+  <div class="subtitle">スウェーデンのカロリンスカ研究所が2026年12月1日にプレスリリースで紹介した研究では、「食事・運動・脳トレなどを組み合わせたプログラムで、認知症も心臓病も減り、医療費も節約できる」と見積もっています。ただしこの数字は、人を何十年も追いかけて<strong>数えた結果ではなく、コンピューターで計算した予測</strong>です。どこまで本当でどこからが仮定なのか、図で整理します。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>もとになったのは、フィンランドの<strong>FINGER試験</strong>(60〜77歳・1,260人・2年間のランダム化比較試験)。確かめたのは<strong>認知機能テストの点数</strong>で、点数の低下が少し抑えられた。</li>
+    <li>今回の研究は、その結果を使って<strong>10万人が長い年月を過ごしたらどうなるか</strong>を計算した「医療経済モデル(シミュレーション)」。認知症827人・心血管イベント4,981件・脳卒中5,310件を防げると予測。</li>
+    <li>予測は<strong>「効果が何年続くか」などの仮定</strong>で大きく変わる。また、別の大規模試験(preDIVA)では認知症そのものは減らなかった。<strong>「期待できるが、まだ確定ではない」</strong>と読むのが正確。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🧩 多領域介入(マルチドメイン)</div>食事・運動・脳トレ・血圧などの管理を<strong>まとめて</strong>行うプログラム。1つだけでなく、いくつも同時に取り組む。</div>
+    <div class="def-item"><div class="dterm">🎲 ランダム化比較試験(RCT)</div>くじ引きでグループを分けて比べる試験。「やった・やらない」以外の条件がそろうので、<strong>原因と結果</strong>を調べるのに強い。</div>
+    <div class="def-item"><div class="dterm">🧮 医療経済モデル</div>試験の結果や統計データをもとに、「この先何十年でどうなるか」「費用はいくらか」を<strong>コンピューターで計算</strong>する研究。実際の人を数えてはいない。</div>
+    <div class="def-item"><div class="dterm">⏳ QALY(クオリー=質調整生存年)</div>「健康な状態で過ごす1年=1」として、生きる長さと生活の質をまとめて数える物差し。0.11 QALY ≒ 健康な日が<strong>約40日</strong>増えるイメージ。</div>
+    <div class="def-item"><div class="dterm">🏆 ドミナント(優位)</div>「健康効果が増えて、しかも費用は減る」という、医療経済で一番よい判定。</div>
+    <div class="def-item"><div class="dterm">❤️ 心血管イベント</div>心筋梗塞(心臓の血管が詰まる)など、心臓や血管の大きな病気が起きること。</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る今回の予測</h2>
+  <p style="font-size:.85rem">「もし60〜70代の10万人がFINGERのようなプログラムを受けたら」という<strong>仮想の集団</strong>での計算結果です。</p>
+  <div class="num-row">
+    <div class="num-card purple-bg"><div class="big">827<span class="unit">人</span></div><div class="desc">防げると予測された認知症<br>(10万人あたり)</div></div>
+    <div class="num-card red-bg"><div class="big">4,981<span class="unit">件</span></div><div class="desc">防げると予測された心血管イベント</div></div>
+    <div class="num-card orange-bg"><div class="big">5,310<span class="unit">件</span></div><div class="desc">防げると予測された脳卒中</div></div>
+    <div class="num-card"><div class="big">+0.11</div><div class="desc">1人あたり増えるQALY<br>(健康な日 約40日分)</div></div>
+    <div class="num-card blue-bg"><div class="big">6.9<span class="unit">万</span></div><div class="desc">1人あたり節約できると予測された費用<br>(スウェーデン・クローナ、69,083 SEK)</div></div>
+  </div>
+  <div class="warn"><strong>🔍 見かたのコツ:</strong>「827人」は大きく見えますが、10万人あたりなので<strong>約0.8%(およそ120人に1人)</strong>。社会全体では大きな数でも、1人ひとりにとっての変化は小さめ ── これは2023年の前回のFINGERモデル研究の著者たち自身も「個人レベルでは控えめだが、対象者が多いので社会的な効果は大きくなりうる」と述べている点です。</div>
+  <p style="font-size:.8rem;color:#666">※数値は論文要旨・研究機関発表の情報に基づく(基準日 2026年12月)。プログラム費用は1人あたり6,364 SEKとして計算、判定の基準は「1 QALYあたり60万SEKまでなら払う価値あり」。</p>
+</div>
+
+<div class="card">
+  <h2>🪜 数字ができるまで ── 「測った部分」と「計算した部分」</h2>
+  <div class="flow">
+    <div class="flow-step">① FINGER試験<br><small>1,260人・2年間<br>✅ 実際に測った</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step alt">② 仮定を置く<br><small>効果が何年続くか<br>病気の起こりやすさ など</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step purp">③ 10万人で計算<br><small>長い年月を<br>コンピューターで再現</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step warn2">④ 827人減・費用減<br><small>🧮 予測された数字</small></div>
+  </div>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">✅ 試験で確かめられたこと</div>2年間で、認知機能テストの総合点の変化に<strong>小さいが統計的に意味のある差</strong>が出た(年あたりの差 0.022、95%信頼区間 0.002〜0.042)。</div>
+    <div class="mx-cell ng"><div class="mx-head">🧮 計算で補っていること</div>「テストの点数の差が、何年も先の<strong>認知症の診断</strong>や心臓病の減少につながる」「効果が長く続く」といった部分。ここは<strong>まだ人で直接確かめられていない</strong>。</div>
+  </div>
+  <p style="font-size:.85rem">報道でも「推定値は、プログラムの効果がどれだけ長く続くかに左右される」と注意されています。実際、2023年に発表された同じFINGERを使った前回のモデル(心臓への効果は入れていない)では、1人あたりのQALY増加は<strong>0.043</strong>でした。<strong>何を計算に入れるか・どんな仮定を置くかで、答えは2倍以上変わりうる</strong>のです。</p>
+</div>
+
+<div class="card">
+  <h2>🔬 根拠になっている研究と、その強さ</h2>
+  <table class="ev-table">
+    <tr><th>研究</th><th>種類・対象</th><th>わかったこと・注意点</th></tr>
+    <tr><td>FINGER試験<br><small>Ngandu ら Lancet 2015</small></td><td><span class="ev-badge ev-high">RCT</span><br>フィンランド、認知症のリスクが高めの60〜77歳 1,260人、2年間</td><td>食事指導・運動・脳トレ・血管リスク管理で、認知機能テストの点数低下が抑えられた。<br><small>注意:主な評価は「テストの点数」で、認知症の発症は数えていない。プログラム群では筋肉や関節の痛みなどの有害事象が多かった(7% vs 1%)</small></td></tr>
+    <tr><td>今回のモデル研究<br><small>Li ら Alzheimer's &amp; Dementia 2026</small></td><td><span class="ev-badge ev-mid">医療経済モデル(シミュレーション)</span><br>仮想の10万人</td><td>認知症と心血管病の両方を防ぐ効果を入れて計算すると、費用対効果は「ドミナント」。著者らは、心血管への長期的な効果まで含めた初めての評価だとしている。<br><small>注意:予測値。効果の持続などの仮定に左右される</small></td></tr>
+    <tr><td>preDIVA試験<br><small>Moll van Charante ら Lancet 2016</small></td><td><span class="ev-badge ev-high">クラスターRCT</span><br>オランダの70〜78歳 3,526人、約6年</td><td>看護師による血管リスク管理中心のプログラムでは、<strong>認知症の発症は減らなかった</strong>。研究者は「差を見るには人数が足りなかった可能性」も指摘</td></tr>
+    <tr><td>費用対効果研究のまとめ<br><small>スコーピングレビュー</small></td><td><span class="ev-badge ev-low">研究数が少ない</span><br>多領域介入の研究は7件</td><td>「費用対効果がよい可能性がある」が、研究の数自体がまだ少ない</td></tr>
+  </table>
+</div>
+
+<div class="card orange">
+  <h2>⚖️ 2つの見方を並べると</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>👍 期待できる理由</h3><ul><li>もとの試験はRCTで、効果の方向ははっきりしている</li><li>食事・運動・血圧管理は、心臓や血管にもよいことが多くの研究で知られている</li><li>日本のJ-MINT試験を使った分析(事後のサブグループ解析)でも「費用対効果がよい」という結果が出ている</li></ul></div>
+    <div class="c3-col red"><h3>🤔 慎重になる理由</h3><ul><li>認知症の発症そのものを減らしたRCTの証拠はまだ限られる(preDIVAは差なし)</li><li>2年間の効果が何十年も続くかはわからない</li><li>プログラムを続けられる人ばかりではない(試験は参加意欲の高い人が多い)</li><li>スウェーデンの費用・医療制度での計算で、日本にそのまま当てはまるとは限らない</li></ul></div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>🧭 シミュレーション研究のニュースを見たら ── 4つのチェック</h2>
+  <ol class="step-list">
+    <li><div><strong>実際に数えた? 計算した?</strong> 「〜と予測」「モデルによると」「推定」という言葉が出てきたら、計算による数字。</div></li>
+    <li><div><strong>土台の試験は何を測った?</strong> 今回なら「テストの点数」。「認知症の発症」とは別物。</div></li>
+    <li><div><strong>一番大きな仮定は何?</strong> 「効果が何年続くと仮定したか」で結果が大きく変わる。仮定を変えた計算(感度分析)も見る。</div></li>
+    <li><div><strong>「○万人あたり」を1人あたりに直す</strong>:827人/10万人=約0.8%。社会と個人では見え方が違う。</div></li>
+  </ol>
+  <div class="quote-box">精密栄養学の視点では、こうした「平均の予測」が<strong>あなた1人にどれだけ当てはまるか</strong>は、年齢・持病・今の生活習慣で変わります。もともと運動や食事が整っている人と、血圧が高く運動不足の人とでは、同じプログラムでも得られる変化は違うはずです。</div>
+</div>
+
+<div class="card">
+  <h2>✅ まとめ</h2>
+  <ul>
+    <li>「認知症827人減・費用も節約」は、<strong>RCTの結果をもとにコンピューターで計算した予測</strong>。実際に数えた数ではない。</li>
+    <li>土台のFINGER試験で示されたのは、<strong>2年間の認知機能テストの小さな改善</strong>。認知症の発症を減らすかは、まだ確定していない。</li>
+    <li>それでも、食事・運動・血圧などを<strong>まとめて整える</strong>ことは脳と心臓の両方に役立つ可能性があり、研究が続いている分野。始めるときは、自分の体の状態に合ったやり方を専門家と相談しよう。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Li Y, et al. Cost-effectiveness of multidomain lifestyle intervention for dementia prevention with cardiovascular benefits: A health economic evaluation of the FINGER project. <em>Alzheimer's &amp; Dementia.</em> 2026. DOI: 10.1002/alz.71958 <a href="https://doi.org/10.1002/alz.71958">https://doi.org/10.1002/alz.71958</a></li>
+    <li>カロリンスカ研究所 プレスリリース「Livsstilsprogram kan stärka hjärn- och hjärthälsa och minska vårdkostnader」(2026年12月1日、スウェーデン語)<a href="https://via.tt.se/pressmeddelande/4664955/livsstilsprogram-kan-starka-hjarn-och-hjarthalsa-och-minska-vardkostnader?publisherId=3236920">https://via.tt.se/pressmeddelande/4664955/livsstilsprogram-kan-starka-hjarn-och-hjarthalsa-och-minska-vardkostnader</a></li>
+    <li>Ngandu T, Lehtisalo J, Solomon A, et al. A 2 year multidomain intervention of diet, exercise, cognitive training, and vascular risk monitoring versus control to prevent cognitive decline in at-risk elderly people (FINGER): a randomised controlled trial. <em>Lancet.</em> 2015;385(9984):2255-2263. PMID: 25771249 <a href="https://pubmed.ncbi.nlm.nih.gov/25771249/">https://pubmed.ncbi.nlm.nih.gov/25771249/</a></li>
+    <li>Wimo A, Handels R, Antikainen R, et al. Dementia prevention: The potential long-term cost-effectiveness of the FINGER prevention program. <em>Alzheimer's &amp; Dementia.</em> 2023. PMID: 35841619 <a href="https://pubmed.ncbi.nlm.nih.gov/35841619/">https://pubmed.ncbi.nlm.nih.gov/35841619/</a></li>
+    <li>Moll van Charante EP, Richard E, Eurelings LS, et al. Effectiveness of a 6-year multidomain vascular care intervention to prevent dementia (preDIVA): a cluster-randomised controlled trial. <em>Lancet.</em> 2016;388(10046):797-805. <a href="https://pure.amsterdamumc.nl/en/publications/effectiveness-of-a-6-year-multidomain-vascular-care-intervention-/">https://pure.amsterdamumc.nl/en/publications/effectiveness-of-a-6-year-multidomain-vascular-care-intervention-/</a></li>
+    <li>J-MINT試験の費用対効果分析(Alzheimer's &amp; Dementia: TRCI 掲載、事後サブグループ解析)<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11715836/">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11715836/</a></li>
+    <li>FINGERを基にした多領域介入の世界展開に関するレビュー(ScienceDirect、2025年)<a href="https://sciencedirect.com/science/article/pii/S2666245025000091">https://sciencedirect.com/science/article/pii/S2666245025000091</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回のモデル研究は、論文要旨・研究機関の発表・報道の情報の確認にとどまり、本文(モデルの構造、計算期間、感度分析の詳細)は未確認です。数値は要旨・発表に記載されたものを用いています。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。もの忘れが気になるとき、運動や食事を大きく変えたいときは、かかりつけ医・管理栄養士・薬剤師などの専門家に相談してください。特定の食事制限・サプリ・断食などを安易に始めないでください。持病のある方が新しく運動を始める場合は、事前に医師に確認してください。
+</div>
+
+</div>
+</body>
+</html>
