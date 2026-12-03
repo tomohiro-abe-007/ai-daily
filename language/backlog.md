@@ -75,13 +75,16 @@
 
 - 英語の句動詞 come 一家(come up / come over / come across / come back)── 12-01の Something came up の発展
 - スペイン語の suspender の2つの意味(行事の中止/試験に落ちる)と学校・試験の語彙(aprobar/suspender/nota)── 12-02の続編
-- スペイン語の「me + 動詞」型(surgir/apetecer/venir bien/quedar bien など、モノが主語で人が me になる動詞)のまとめ ── 12-02の Me ha surgido の発展
 - スペイン語の断り方・ていねいな No(Me encantaría, pero... / Lo siento, no puedo / Otro día será)── 12-02、英語の断り方回と対になる
 
 - 英語の「遠回しな No」を聞き取る(I'll think about it / That's an interesting idea / I'm not sure... など英米の婉曲表現)── 12-03の続編
 - 英語の I'm good / I'm fine / No thanks の使い分け(すすめを断る・おかわり・お店での返事)── 12-03で触れた I'm good の深掘り
+- スペイン語の caer bien / caer mal(人を「好き・苦手」と言う、Me cae bien tu hermano)── 12-04の me + 動詞の続編
+- スペイン語の体の痛み・病院で症状を伝える(Me duele.../Tengo fiebre/Estoy resfriado、farmacia で薬を頼む)── 12-04の doler の発展
+- スペイン語の parecer(Me parece bien/¿Qué te parece?、意見を聞く・言う)── 12-04の me + 動詞の続編
 
 ## 解説済みテーマ
+- 2026-12-04: スペイン語の「me + 動詞」型(主語はモノ・人は me、encantar/apetecer/interesar/importar/doler/faltar/venir bien/quedar bien、動詞の数はモノに合わせる apetece/apetecen、Me duele la cabeza(mi にしない)、A mí で強調、¿Te apetece...?/¿Te viene bien...? で誘う、英語 It hurts/It suits me/It works for me との対応)── 06-29の gustar・12-02の Me ha surgido の発展
 - 2026-12-03: 英語のていねいな断り方(No/No thanks/I'd love to, but/I'm afraid I won't be able to の段階、3ステップ Thanks for asking! I'd love to → but I can't/I have plans → Maybe next time?、場面別 I wish I could/I'm good, thanks/I'll pass/Thank you for thinking of me、やわらかい No の聞き取り I'll think about it、スペイン語 Me encantaría, pero.../Lo siento, no puedo/Otro día será)── 12-01の rain check の続編
 - 2026-12-02: スペイン語の予定変更・キャンセルの伝え方(cambiar/aplazar・posponer/cancelar・anular、4ステップ Lo siento → Me ha surgido algo/un imprevisto → ¿Lo dejamos para otro día? → ¿Te viene bien…?、用事が主語+me の発想、返事 No pasa nada/Tranquilo/Ya me dices/Otro día será、usted形 ¿Sería posible cambiar la cita?)── 12-01の英語版の逆向きブリッジ
 - 2026-12-01: 英語の予定変更・キャンセルの伝え方(reschedule/put off/call off、Something came up、rain check)
