@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-05: Oxford「2026年の言葉」slopaganda（12月1日付報道・AI生成の低品質な宣伝・使用が約1,300%増と報道・他辞書はCambridge「human」/Collins「mogging」・The Next Web/Gizmodo/Mental Floss検索要約のみ・公式で要確認）
 - 2026-12-04: Subquadratic SubQ（SSA・研究版12Mトークン/製品API1M・92.1%は自社主張で未検証・発表日未確認・The New Stack/DataCamp/DEV Community検索要約のみ・公式で要確認）
 - 2026-12-03: Amazon Ergo（AWS re:Invent・CNBC報道2026年12月1日付・オープンウェイト・約1.1兆パラメータMoE/約550億アクティブ・Bedrock入力$1/出力$3（100万トークン）・ライセンス/性能は未確認・検索要約のみ・公式で要確認）（出典：CNBC / ITPro）
 - 2026-12-01: Gemini API Tool Retrieval（Interactions APIでプレビュー・報道では2026年11月19日・defer_loading/tool_search・Gemini 3.6以降対応と報道・別料金なしと報道・200ツール例のトークン試算は第三者・公式ブログは接続不可のため二次情報・公式で要確認）（出典：Google公式ブログ(検索結果) / ai-tldr.dev / AlphaSignal）
@@ -231,3 +232,4 @@
 - 候補: Liquid AI LFM2.5-230M（最小モデル・データ抽出向け・VentureBeat報道・発売日未確認・ライセンスに年商$10M以上は有償の制限と報道・要一次確認）／ LFM2.5-Encoder-350M-Prompt-Router（Hugging Face）
 - 候補: Anthropic FlashProve（AIの推論過程を暗号学的に証明する技術と報道・要一次確認）／ Google TPU 8tx・8i Max は2027年提供予定との報道あり（要確認）
 - 候補: Isaac Lab 3.0、Liquid AI d1.2 など上記候補に加え、AI Overviews の「根拠なし主張が約11%」とする調査（MarketingProfs 2026年11月13日週の要約・一次確認未）
+- 候補: NeurIPS 2026（シドニー・12月6〜12日と報道・要一次確認）／ EU AI Act の非同意の性的画像等の禁止（2026年12月2日ごろ適用と報道・要確認）
