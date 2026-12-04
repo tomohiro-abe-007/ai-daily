@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-05</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 論文の読み方:訂正・懸念の表明・撤回</div>
+  <h1>健康・栄養 最新トピック 2026-12-05 ── その論文、あとで「取り消し」になっていない? 訂正・懸念の表明・撤回の読み方</h1>
+  <div class="subtitle">論文は、雑誌に載ったら「完成・確定」ではありません。あとから誤りや問題が見つかると、<strong>訂正</strong>されたり、<strong>「この論文は信頼できないかもしれない」と注意書き</strong>がついたり、<strong>撤回(取り消し)</strong>されたりします。ところが、撤回された数字がその後も記事やネットで使われ続けることがあります。栄養学の実例3つで、仕組みと見分け方を整理します。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>論文には「<strong>訂正 → 懸念の表明 → 撤回</strong>」という“注意の段階”がある。撤回されても論文自体は消えず、「RETRACTED(撤回)」の印がついて残る。</li>
+    <li>撤回の理由は<strong>不正だけではない</strong>。2012年の分析(撤回論文2,047本)では約2/3が不正関連、約2割は<strong>正直な誤り</strong>だった。自分から誤りを申し出るのは、むしろ科学がうまく働いているサイン。</li>
+    <li>有名な数字ほど、<strong>あとで撤回されても使われ続けやすい</strong>。ニュースで見た研究は、論文ページに「撤回」「懸念の表明」の表示がないか確かめるクセをつけよう。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">✏️ 訂正(コレクション/エラータ)</div>数字の書き間違いなど、<strong>結論は変わらない</strong>部分的な誤りを直すお知らせ。</div>
+    <div class="def-item"><div class="dterm">⚠️ 懸念の表明(Expression of Concern)</div>雑誌の編集部が「<strong>この論文には問題があるかもしれない。調査中</strong>」と読者に知らせる注意書き。まだ結論は出ていない段階。</div>
+    <div class="def-item"><div class="dterm">🚫 撤回(リトラクション)</div>「<strong>この論文の結果は信頼できない</strong>」として取り消すこと。論文は削除されず、撤回の印つきで残る。</div>
+    <div class="def-item"><div class="dterm">🔁 撤回と再掲載</div>誤りを直して分析し直した版を、<strong>あらためて掲載</strong>すること。まれなやり方。</div>
+    <div class="def-item"><div class="dterm">🕵️ 研究不正</div>データを作る(<strong>捏造</strong>=ねつぞう)、都合よく変える(<strong>改ざん</strong>)、他人の文章などを盗む(<strong>盗用</strong>)こと。</div>
+    <div class="def-item"><div class="dterm">📊 メタ分析</div>同じテーマの研究をたくさん集めて、まとめて計算する研究。<strong>材料の研究</strong>に問題があると、まとめ全体がゆがむ。</div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>🪜 注意の“段階”を図で見る</h2>
+  <div class="flow">
+    <div class="flow-step">✏️ <strong>訂正</strong><br>部分的な誤り<br>結論はそのまま</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">⚠️ <strong>懸念の表明</strong><br>問題の疑い<br>調査中</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">🚫 <strong>撤回</strong><br>結果は信頼できない<br>印つきで残る</div>
+  </div>
+  <p style="font-size:.85rem">いつもこの順に進むわけではありません。懸念の表明のあと調査で問題なしとなることも、いきなり撤回されることもあります。<strong>右へ行くほど「その論文の数字を使ってはいけない」度合いが強い</strong>と考えてください。</p>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る「撤回」</h2>
+  <p style="font-size:.85rem">医学・生命科学の撤回論文を調べた研究(Fang ら、PNAS 2012。2012年5月時点でPubMedに「撤回」として登録されていた全論文)と、撤回データベースの規模です。</p>
+  <div class="num-row">
+    <div class="num-card blue-bg"><div class="big">2,047<span class="unit">本</span></div><div class="desc">分析した撤回論文<br>(2012年5月時点)</div></div>
+    <div class="num-card red-bg"><div class="big">67.4<span class="unit">%</span></div><div class="desc">不正が関わっていた割合<br>(不正・不正の疑い43.4%、二重投稿14.2%、盗用など)</div></div>
+    <div class="num-card gray-bg"><div class="big">21.3<span class="unit">%</span></div><div class="desc">正直な誤りによる撤回</div></div>
+    <div class="num-card purple-bg"><div class="big">約5<span class="unit">万件</span></div><div class="desc">2023年に公開されたデータベースの撤回登録の規模(Crossref発表、重複除く概算)</div></div>
+  </div>
+  <div class="warn"><strong>🔍 見かたのコツ:</strong>「撤回が多い=科学がダメ」ではありません。世界の論文は毎年数百万本出ており、撤回はその中のごく一部です。大事なのは、<strong>自分が頼りにしている1本がその一部に入っていないか</strong>を確かめること。</div>
+</div>
+
+<div class="card orange">
+  <h2>🗂️ 栄養・健康の実例3つを比べる</h2>
+  <div class="compare4">
+    <div class="c3-col green">
+      <h3>🫒 PREDIMED(地中海食)<br>撤回 → 再掲載</h3>
+      <ul>
+        <li>2013年のスペインのRCT(くじ引きで分ける試験)。地中海食で心臓・血管の病気が約3割少なかった。</li>
+        <li>のちに<strong>くじ引きの手順の誤り</strong>が判明(家族を同じグループに入れた、一部の施設で人単位でなく診療所単位で割り振った等)。7,447人中<strong>1,588人(約21%)</strong>が該当。</li>
+        <li>2018年6月に撤回し、分析し直した版を再掲載。<strong>結論はほぼ同じ(約3割減)</strong>。</li>
+      </ul>
+    </div>
+    <div class="c3-col orange">
+      <h3>🥛 乳糖の吸収不良「世界の68%」<br>懸念の表明 → 撤回</h3>
+      <ul>
+        <li>2017年のメタ分析。「世界の大人の約68%が乳糖(牛乳の糖)をうまく吸収できない」と推定し、広く引用された。</li>
+        <li>2024年9月に掲載誌が<strong>懸念の表明</strong>。その後<strong>撤回</strong>(索引上の日付は2024年12月)。撤回通知では「結果は信頼できない」とされた。</li>
+        <li>撤回後も、この数字が解説記事などで使われ続けている例がある。</li>
+      </ul>
+    </div>
+    <div class="c3-col red">
+      <h3>💉 ワクチンと自閉症の論文<br>12年後に撤回</h3>
+      <ul>
+        <li>1998年に英国の医学誌に載った、12人の子どもについての報告。</li>
+        <li>2010年2月に撤回。その間に<strong>ワクチンへの不安が広がり</strong>、撤回後も誤解が残った。</li>
+        <li>「撤回されるまで時間がかかる」「撤回されても広まった話は消えにくい」代表例。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote-box">同じ「撤回」でも中身は大きく違います。PREDIMEDは<strong>手順の誤りを直しても結論が残った</strong>例、乳糖の推定は<strong>数字そのものが使えなくなった</strong>例です。「撤回=全部うそ」とも「撤回されても大丈夫」とも決めつけず、<strong>何が理由で、何が使えなくなったのか</strong>を見ることが大切です。</div>
+</div>
+
+<div class="card purple">
+  <h2>🔗 1本の問題がメタ分析にも広がる</h2>
+  <div class="flow">
+    <div class="flow-step warn2">🧪 問題のある<br>臨床試験</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">📊 それを含む<br>メタ分析・総説</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">📘 診療の指針・<br>健康記事</div>
+  </div>
+  <p>2016年、ニュージーランドと英国の研究者が、日本の骨の研究グループによる<strong>33本のRCT</strong>を統計的に調べ、「結果が現実離れしてそろいすぎており、<strong>少なくとも一部は信頼できない</strong>」と報告しました(Neurology誌)。その後、これらの試験を材料にしたメタ分析も撤回されました。ビタミンDと骨折・転倒を扱った試験も含まれていました。</p>
+  <p style="font-size:.85rem">メタ分析は「エビデンスの強さ」の上位に置かれますが、<strong>材料が傷んでいれば、まとめも傷む</strong>ことを覚えておきましょう。</p>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 見方が分かれる点もある</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">👍 PREDIMEDの対応を評価する見方</div>誤りを認めて公開し、問題のある人を除いて分析し直しても<strong>結果がほぼ変わらなかった</strong>。透明性のある直し方だった。</div>
+    <div class="mx-cell ng"><div class="mx-head">🤔 慎重な見方</div>撤回して再掲載するのは<strong>異例</strong>。再分析の計画(プロトコル)が事前に示されておらず、同じデータを使った<strong>関連論文</strong>の扱いも課題として残った、という指摘がある。</div>
+  </div>
+  <p style="font-size:.85rem">どちらの見方でも、「1本の試験だけで食事法の効果を決めつけない」「ほかの研究と合わせて判断する」という結論は共通です。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 ニュースの研究を見たら ── 自分でできる5つのチェック</h2>
+  <ol class="step-list">
+    <li><div><strong>論文のページを開く</strong>:タイトルの近くに「RETRACTED」「Expression of Concern」「Correction」の表示がないか見る。</div></li>
+    <li><div><strong>PubMed(医学論文の検索サイト)で調べる</strong>:撤回された論文には「Retracted Publication」などの表示がつく。</div></li>
+    <li><div><strong>撤回データベースで確かめる</strong>:Retraction Watch Database(2023年からCrossrefが無料公開)で論文名を検索できる。</div></li>
+    <li><div><strong>「古くて有名な数字」ほど要注意</strong>:何年も引用されている数字は、元の論文がその後どうなったかを確認。</div></li>
+    <li><div><strong>1本に頼らない</strong>:公的機関のガイドラインや、複数の研究をまとめた評価と照らし合わせる。</div></li>
+  </ol>
+  <div class="quote-box">精密栄養学の視点では、「自分に合う食事」を考える材料そのものが正しいことが前提です。<strong>個人差を語る前に、まず元の研究が今も有効かどうか</strong>を確かめましょう。</div>
+</div>
+
+<div class="card">
+  <h2>✅ まとめ</h2>
+  <ul>
+    <li>論文には<strong>訂正・懸念の表明・撤回</strong>という段階があり、撤回されても印つきで残る。</li>
+    <li>撤回の理由は不正だけでなく<strong>正直な誤り</strong>もある。誤りを直すのは科学の大切な仕組み。</li>
+    <li>撤回された数字が出回り続けることがある。<strong>論文ページの表示とデータベース</strong>で確かめ、1本の研究で決めつけないことが身を守るコツ。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Fang FC, Steen RG, Casadevall A. Misconduct accounts for the majority of retracted scientific publications. <em>Proc Natl Acad Sci USA.</em> 2012;109(42):17028-17033.(のちに表の訂正あり)DOI: 10.1073/pnas.1212247109 <a href="https://doi.org/10.1073/pnas.1212247109">https://doi.org/10.1073/pnas.1212247109</a></li>
+    <li>Estruch R, Ros E, Salas-Salvadó J, et al. Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts. <em>N Engl J Med.</em> 2018;378:e34(2013年論文の撤回と再掲載). <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1800389">https://www.nejm.org/doi/full/10.1056/NEJMoa1800389</a></li>
+    <li>Harvard T.H. Chan School of Public Health, The Nutrition Source「PREDIMED Study Retraction and Republication」(2018年6月22日)<a href="https://nutritionsource.hsph.harvard.edu/2018/06/22/predimed-retraction-republication">https://nutritionsource.hsph.harvard.edu/2018/06/22/predimed-retraction-republication</a></li>
+    <li>Bastian H. A Mediterranean diet trial's retraction and republication leaves a trail of questions. <em>The BMJ Opinion</em>(2018年6月22日)<a href="https://blogs.bmj.com/bmj/2018/06/22/hilda-bastian-a-mediterranean-diet-trials-retraction-and-republication-leaves-a-trail-of-questions/">https://blogs.bmj.com/bmj/2018/06/22/hilda-bastian-a-mediterranean-diet-trials-retraction-and-republication-leaves-a-trail-of-questions/</a></li>
+    <li>Storhaug CL, Fosse SK, Fadnes LT. Country, regional, and global estimates for lactose malabsorption in adults: a systematic review and meta-analysis. <em>Lancet Gastroenterol Hepatol.</em> 2017;2(10):738-746. PMID: 28690131 <a href="https://pubmed.ncbi.nlm.nih.gov/28690131/">https://pubmed.ncbi.nlm.nih.gov/28690131/</a></li>
+    <li>Expression of concern(上記論文に対する懸念の表明). <em>Lancet Gastroenterol Hepatol.</em> 2024;9(9):784. PMID: 39127069 <a href="https://pubmed.ncbi.nlm.nih.gov/39127069/">https://pubmed.ncbi.nlm.nih.gov/39127069/</a></li>
+    <li>The Editors of The Lancet. Retraction—Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. <em>Lancet.</em> 2010;375(9713):445. <a href="https://doi.org/10.1016/S0140-6736(10)60175-4">https://doi.org/10.1016/S0140-6736(10)60175-4</a></li>
+    <li>Bolland MJ, Avenell A, Gamble GD, Grey A. Systematic review and statistical analysis of the integrity of 33 randomized controlled trials. <em>Neurology.</em> 2016;87(23):2391-2402. <a href="https://www.aan.com/PressRoom/Home/PressRelease/1501">https://www.aan.com/PressRoom/Home/PressRelease/1501</a>(米国神経学会の発表)</li>
+    <li>Crossref「News: Crossref and Retraction Watch」(2023年9月)<a href="https://www.crossref.org/blog/news-crossref-and-retraction-watch/">https://www.crossref.org/blog/news-crossref-and-retraction-watch/</a></li>
+  </ul>
+  <p style="margin-top:8px">※乳糖の論文の撤回通知は、学術索引と通知の引用を検索で確認したもので、掲載誌の通知本文(撤回の詳しい理由)は未確認です。撤回の日付は索引上のものです。メタ分析の撤回については Retraction Watch(2017年4月)の報道も参照しました。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。食事・サプリ・予防接種などについて判断するときは、1本の論文やニュースだけで決めず、かかりつけ医・管理栄養士・薬剤師などの専門家に相談してください。特定の食事制限・サプリ・断食などを安易に始めないでください。
+</div>
+
+</div>
+</body>
+</html>
