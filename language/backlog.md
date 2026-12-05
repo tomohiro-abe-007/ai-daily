@@ -6,7 +6,6 @@
 - スペイン語の絶対最上級 -ísimo の発展(副詞への応用・muy との使い分け)── 最上級の続編
 - スペイン語のser用法とestarの違いをまとめて総復習（06-11の続編・応用編）
 - スペイン語のgerundio（現在分詞）の単独用法（Estando cansado, no fui.など）── 08-23の英語分詞構文の逆向きブリッジ、スペイン語にも分詞に近い圧縮表現がある
-- スペイン語のイントネーション（疑問文で文末を上げる／平叙文は下降調）── 08-02の音節拍リズムの上に乗る抑揚のルール
 - スペイン語の絵文字・オノマトペ的な相槌（jaja, jeje, ay, uy など）── 08-03のSNS表現の続編
 - 英語の子音連結・脱落のさらなる応用（asked, factsなど子音が3つ連続する語の発音簡略化）── 08-08の音節数え方の続編、語末子音クラスターの処理
 - スペイン語の音節数え方の総復習クイズ形式（día/país/ciudad/farmaciaなどをまとめて練習）── 08-07・08-08を踏まえた復習回
@@ -84,8 +83,11 @@
 - 英語の Can I help you? への返事(I'm just looking / I'm looking for... / Do you have this in...?)── 12-05の続編、お店での受け答え
 - スペイン語のお店での声かけと返事(¿Le puedo ayudar? / Solo estoy mirando / ¿Lo tiene en otra talla?)── 12-05の続編、英語版と対になる
 - スペイン語の食事の場の決まり文句(¡Que aproveche! / ¿Me pones la cuenta? / Estoy lleno)── 12-05の No, gracias, estoy lleno の発展
+- 英語の付加疑問文のイントネーション(isn't it? ↗ 確認 vs ↘ 同意を求める)とスペイン語の ¿verdad? / ¿no? ── 12-06のイントネーションの続編
+- スペイン語の感嘆文 ¡Qué + 形容詞/名詞! ¡Cuánto...! ¡Cómo...!(驚き・感動の言い方とアクセント記号)── 12-06の続編
 
 ## 解説済みテーマ
+- 2026-12-06: スペイン語のイントネーション(同じ語順で文 ↘/質問 ↗、基本3パターン ふつうの文↘・はい/いいえ質問↗・疑問詞の質問↘、ピッチ図、英語とほぼ同じルールで違いは語順入れかえの有無、聞き返しは↗、選択疑問 A↗ o B↘・列挙 A↗,B↗ y C↘・感嘆 ¡Qué…!↘、地域差(ベネズエラ下降調・ブエノスアイレス両方))── 08-02の音節拍リズム・12-05の I'm fine の声の調子の続編
 - 2026-12-05: 英語の I'm good の2つの意味(元気/いらない)、I'm fine・No, thanks・No, thank you の使い分け、場面別フロー、スペイン語 Estoy bien, gracias / No, gracias, estoy lleno(a) との対応 ── 12-03の続編
 - 2026-12-04: スペイン語の「me + 動詞」型(主語はモノ・人は me、encantar/apetecer/interesar/importar/doler/faltar/venir bien/quedar bien、動詞の数はモノに合わせる apetece/apetecen、Me duele la cabeza(mi にしない)、A mí で強調、¿Te apetece...?/¿Te viene bien...? で誘う、英語 It hurts/It suits me/It works for me との対応)── 06-29の gustar・12-02の Me ha surgido の発展
 - 2026-12-03: 英語のていねいな断り方(No/No thanks/I'd love to, but/I'm afraid I won't be able to の段階、3ステップ Thanks for asking! I'd love to → but I can't/I have plans → Maybe next time?、場面別 I wish I could/I'm good, thanks/I'll pass/Thank you for thinking of me、やわらかい No の聞き取り I'll think about it、スペイン語 Me encantaría, pero.../Lo siento, no puedo/Otro día será)── 12-01の rain check の続編
