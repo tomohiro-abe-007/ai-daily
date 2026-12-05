@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-06</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #1c4232 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-06(日)・決算前に見ておきたい基礎知識（エバーグリーン／12月決算の会社は今月が期末）</div>
+  <h1>🗓️ 1人法人スタート 最新トピック 2026-12-06<br>決算の前に打てる「合法な手」はどれ？ ── 期末までにやる4つ・やらない3つ</h1>
+  <div class="desc">「決算が近いから何か買っておこう」──その前にひと呼吸。期末（事業年度の最後の日）までに<b>実行していないと間に合わない打ち手</b>と、<b>やっても経費にならない・逆効果になる手</b>を、図でやさしく仕分けます。12月決算の会社は、まさに今月が勝負です。</div>
+  <div style="margin-top:12px;">
+    <span class="htag">決算対策</span><span class="htag">少額減価償却資産</span><span class="htag">経営セーフティ共済</span><span class="htag">小規模企業共済</span><span class="htag">短期前払費用</span><span class="htag">定期同額給与</span><span class="htag">生成AI</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📖 ① まず言葉をそろえよう</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">📆 期末（きまつ）</div><div class="mb">会社の<b>事業年度の最後の日</b>。12月決算なら12月31日。多くの打ち手は「この日までに実行したか」で決まります。</div></div>
+    <div class="mx m"><div class="mh">💴 損金（そんきん）</div><div class="mb">法人税を計算するときに<b>経費として引ける金額</b>のこと。会計の「費用」とほぼ同じですが、税金のルールで認められないものもあります。</div></div>
+    <div class="mx t"><div class="mh">⏩ 課税の繰り延べ</div><div class="mb">税金が<b>なくなるのではなく、後の年に回るだけ</b>のこと。「節税」と言われるものの多くは、実はこれです。</div></div>
+    <div class="mx p"><div class="mh">🔧 事業の用に供する</div><div class="mb">買った物を<b>実際に仕事で使い始める</b>こと。「注文しただけ」「届いたけど箱のまま」は、まだ使い始めたことになりません。</div></div>
+  </div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔢 ② 数字で見る：期末前に覚えておきたい4つの数字</div>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">💻 少額減価償却資産</div><div class="sv">40万円未満</div><div class="su">令和8年4月1日以後<br>取得分・年300万円まで</div></div>
+    <div class="stat"><div class="sl">🛟 セーフティ共済の掛金</div><div class="sv">月20万円</div><div class="su">上限（下限5,000円）<br>総額800万円まで</div></div>
+    <div class="stat"><div class="sl">🏦 小規模企業共済の掛金</div><div class="sv">月7万円</div><div class="su">上限（下限1,000円）<br>社長個人の所得控除</div></div>
+    <div class="stat"><div class="sl">⏳ 前納・前払いの目安</div><div class="sv">1年以内</div><div class="su">払った年（期）に<br>まとめて計上できる範囲</div></div>
+  </div>
+  <div class="bignum">
+    <div class="bl">いちばん大事な考え方</div>
+    <div class="bv">税金を1円減らすために<br>お金を3円使っていませんか？</div>
+    <div class="bs">法人税などの実効税率は、利益の一部（ざっくり2〜3割台）です。100万円使えば税金は数十万円減りますが、<b>手元のお金はそれ以上に減ります</b>。<br>「もともと必要な支出を、期末前に前倒しする」ときだけ意味がある、と覚えましょう。</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">✅ ③ 期末までに「実行」が必要な4つの手（比べてみよう）</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>💻 少額減価償却資産の特例</th><th>🛟 経営セーフティ共済</th><th>⏩ 短期前払費用</th><th>🏦 小規模企業共済</th></tr></thead>
+    <tbody>
+      <tr><th>ひとことで</th><td>40万円未満の備品を<b>買った期に全額経費</b>にできる</td><td>取引先の倒産に備える共済。会社が払う<b>掛金が損金</b></td><td>1年以内の家賃・保険料などを<b>まとめて払うと今期の経費</b></td><td>社長の退職金づくり。掛金が<b>社長個人の所得控除</b></td></tr>
+      <tr><th>だれの税金</th><td>会社（法人税）</td><td>会社（法人税）</td><td>会社（法人税）</td><td class="hi">社長個人（所得税・住民税）</td></tr>
+      <tr><th>締め切り</th><td><b>期末までに取得＋使い始める</b></td><td>期末までに<b>掛金を支払う</b>（1年以内の前納分も今期の損金）</td><td>期末までに<b>支払う</b>（毎年同じやり方を続ける）</td><td class="hi">会社の期末ではなく<b>12月31日</b>まで（1年以内の前納もOK）</td></tr>
+      <tr><th>注意点</th><td>年合計300万円まで／青色申告の中小企業者等／申告書に明細を添付</td><td>12か月未満の解約は掛け捨て。解約金は会社の収入＝<b>繰り延べ</b></td><td>サービスを「続けて受ける」契約が対象。物の購入は対象外</td><td>会社の経費には<b>できない</b>。個人口座から払う</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="info">💡 少額減価償却資産の「40万円未満」は、<b>令和8年4月1日以後に取得したもの</b>から。12月決算の会社は、今期の1〜3月に買った物は「30万円未満」が基準です（7/10記事）。適用期限は令和11年3月31日まで。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🛑 ④ やっても経費にならない・逆効果な3つ</div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✗</span><span><b>期の途中で社長の役員報酬を上げる</b>：役員報酬が経費になるのは、原則として毎月同じ額を払う<b>定期同額給与</b>など。改定は原則<b>期首から3か月以内</b>なので、期末直前の増額分は経費にならないおそれがあります。</span></li>
+    <li><span class="ck-bad">✗</span><span><b>社長に「決算賞与」を出す</b>：役員へのボーナスは、事前に税務署へ届け出た<b>事前確定届出給与</b>などでない限り、原則として経費になりません。</span></li>
+    <li><span class="ck-bad">✗</span><span><b>注文だけ・届いただけで「今期の経費」にする</b>：備品は<b>使い始めた日</b>、外注は<b>仕事が終わった日</b>が基準（11/24記事）。期末に請求書の日付だけを合わせるのはNGです。</span></li>
+  </ul>
+  <div class="warn">⚠️ <b>経営セーフティ共済の「解約→すぐ再加入」にも注意</b>。令和6年10月1日以後に解約して再加入した場合、<b>解約日から2年を経過する日まで</b>に払った掛金は損金にできません。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🪜 ⑤ 期末までの流れ（12月決算なら今日から）</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">📊</div><b>1. 着地見込み</b>11月までの試算表で<br>今期の利益を予想</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">💰</div><b>2. 納税資金</b>税金を払う現金が<br>あるか確認</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">📝</div><b>3. 必要な支出リスト</b>どうせ来期に買う物・<br>払う物を書き出す</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">🧑‍💼</div><b>4. 税理士に相談</b>どれを前倒しするか<br>決める</div>
+    <div class="fa">→</div>
+    <div class="fb me"><div class="ic">📆</div><b>5. 期末までに実行</b>支払い・使い始め・<br>記録を残す</div>
+  </div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text">着地見込みの出し方は10/23記事「決算2か月前の着地見込みチェック」を参照。<b>赤字見込みなら、そもそも前倒しは不要</b>です（赤字は欠損金として繰り越せます）。</div></div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text">法人税の申告・納付は<b>期末の翌日から2か月以内</b>。12月決算なら翌年2月末ごろに現金が出ていきます。お金を使いすぎて納税できない、は本末転倒。</div></div>
+  <div class="f-step"><div class="f-num now">3</div><div class="f-text">ポイントは「<b>どうせ必要</b>」なものだけ。古くなったPCの買い替え、来年分の保険料など。<b>欲しいだけの物は入れない</b>。</div></div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text">少額減価償却資産・セーフティ共済は申告書に<b>明細の添付</b>が必要。会計ソフトや税理士と、申告時の処理まで確認しておきます。</div></div>
+  <div class="f-step"><div class="f-num opt">5</div><div class="f-text">支払った日・使い始めた日のわかる<b>領収書・納品書・写真メモ</b>を保存。年末年始は銀行・業者が休むので、<b>12月の最終営業日より前</b>に済ませるのが安全です。</div></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧠 ⑥ 社長のマインド：「税金を減らす」より「お金を残す」</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🙆 よい決算対策</div><div class="mb">もともと必要な支出を<b>前倒し</b>する／万一に備える<b>積立</b>（共済）／記録を整えて<b>申告ミスを防ぐ</b>。</div></div>
+    <div class="mx p"><div class="mh">🙅 よくない決算対策</div><div class="mb">税金を減らすためだけの<b>不要な買い物</b>／日付の書きかえ／「絶対得する」とすすめられた<b>よくわからない商品</b>。</div></div>
+  </div>
+  <p>利益が出て税金を払うのは、会社にお金が残っている証拠でもあります。税引き後のお金が積み上がると、<b>融資の審査</b>でも「安心できる会社」に見えます。無理に利益を消すより、<b>手元資金を厚くする</b>ほうが1人社長の会社は強くなります。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIで「期末前チェックリスト」を10分で作る</div>
+  <p>会計ソフトの試算表（数字は丸めてOK）と、来期に予定している支出をメモにして渡します。会社名や取引先名は伏せましょう。</p>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例（コピーして使えます）</div>
+    あなたは小さな会社の経理アシスタントです。私は代表者1人の会社で、決算月は<span class="fill">〇月</span>です。<br>
+    ①下の「今期の見込み利益」と「来期に予定している支出リスト」を見て、<b>期末までに前倒しできそうなもの</b>と<b>前倒ししても意味がないもの</b>を表に分けてください。<br>
+    ②前倒し候補ごとに「期末までに必要な行動（支払う・使い始める・書類を残す）」を書いてください。<br>
+    ③前倒しした場合の<b>手元資金の残り</b>と、納税に必要なお金が残るかを概算してください。<br>
+    ※税額の断定はせず、「税理士に確認が必要」な点を最後に箇条書きにしてください。<br>
+    <span class="fill">（ここに見込み利益・支出リストを貼る）</span>
+  </div>
+  <div class="warn">⚠️ AIは<b>整理とチェックリスト作り</b>まで。「この支出は今期の損金になるか」の最終判断は、税理士に確認しましょう。AIは制度の年度を取り違えることもあります。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑧ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>決算対策の多くは<b>期末までに実行</b>しないと間に合わない。12月決算なら今月中、年末年始の休みも考えて早めに。</span></li>
+    <li><span class="n">2.</span><span>会社の打ち手：<b>少額減価償却資産</b>（40万円未満・年300万円まで・使い始めが条件）、<b>経営セーフティ共済</b>（掛金が損金・1年以内の前納もOK）、<b>短期前払費用</b>。</span></li>
+    <li><span class="n">3.</span><span>社長個人の打ち手：<b>小規模企業共済</b>は会社の期末ではなく<b>12月31日</b>が区切り。会社の経費にはならない。</span></li>
+    <li><span class="n">4.</span><span><b>期中の役員報酬アップ・社長の決算賞与・日付合わせ</b>は経費にならないおそれ。セーフティ共済の解約→再加入は2年間損金不可。</span></li>
+    <li><span class="n">5.</span><span>多くは<b>課税の繰り延べ</b>。「税金を減らす」より「お金を残す」を軸に、税理士と相談して決める。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：令和8年度〈2026年度〉の税制。国税庁タックスアンサーの表示「令和7年4月1日現在法令等」。2026年12月6日時点で確認）：<br>
+    ・国税庁「令和８年度法人税関係法令の改正の概要」（少額減価償却資産の特例：40万円未満・令和8年4月1日以後取得・令和11年3月31日まで）：<a href="https://www.nta.go.jp/publication/pamph/hojin/kaisei_gaiyo2026/01.htm">https://www.nta.go.jp/publication/pamph/hojin/kaisei_gaiyo2026/01.htm</a><br>
+    ・中小企業庁「少額減価償却資産の特例」：<a href="https://www.chusho.meti.go.jp/zaimu/zeisei/tokurei/syougaku_shisan.html">https://www.chusho.meti.go.jp/zaimu/zeisei/tokurei/syougaku_shisan.html</a><br>
+    ・中小機構「経営セーフティ共済の掛金」（掛金月額5,000円〜200,000円・前納の期間が1年以内なら支払った事業年度の損金・令和6年10月1日以後の解約後再加入は解約日から2年を経過する日まで損金不算入）：<a href="https://kyosai-web.smrj.go.jp/customer/tkyosai/installment/">https://kyosai-web.smrj.go.jp/customer/tkyosai/installment/</a><br>
+    ・国税庁 タックスアンサー No.1135「小規模企業共済等掛金控除」：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1135.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1135.htm</a><br>
+    ・国税庁 所得税基本通達74・75-2（前納の期間が1年以内の掛金等は支払った年の控除対象にできる）：<a href="https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/16/02.htm">https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/16/02.htm</a><br>
+    ・中小機構「小規模企業共済の掛金」（掛金月額1,000円〜70,000円）：<a href="https://kyosai-web.smrj.go.jp/customer/skyosai/installment/index.html">https://kyosai-web.smrj.go.jp/customer/skyosai/installment/index.html</a><br>
+    ・国税庁 タックスアンサー No.5210「役員に対する給与（平成29年4月1日以後支給決議分）」（定期同額給与・事前確定届出給与など）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5210.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5210.htm</a><br>
+    ・国税庁 タックスアンサー No.5211「役員の事前確定届出給与に関する届出」：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm</a><br>
+    ※本日は国税庁・中小機構サイトへ直接接続できず、検索結果に表示された上記資料の記載と本シリーズで過去に確認した内容（7/10・8/21・6/20・11/26記事）をもとにまとめています。定期同額給与の改定時期（期首から3か月以内）の細かな要件、前納掛金の扱い、少額減価償却資産の対象法人の要件は、原文と税理士で確認してください。実効税率は会社の所得や地域で変わるため、本文では概数のみ示しています。<br>
+    ・関連記事：<a href="2026-10-23.html">決算2か月前の着地見込みチェック（10/23）</a>、<a href="2026-11-26.html">短期前払費用の基礎（11/26）</a>、<a href="2026-11-24.html">売上・経費の計上タイミング（11/24）</a>、<a href="2026-07-10.html">少額減価償却資産の特例・確定版（7/10）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の状況（決算月、利益の見込み、資本金・従業員数、青色申告かどうか、共済の加入状況など）によって結論や必要な手続きは変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。本記事の制度・金額は、令和8年度（2026年度）の税制および2026年12月時点で確認できた公的機関の情報を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
