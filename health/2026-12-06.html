@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-06</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 睡眠と代謝:睡眠時無呼吸の基礎</div>
+  <h1>健康・栄養 最新トピック 2026-12-06 ── 大きな「いびき」と体重・血圧・血糖はつながっている? 睡眠時無呼吸の基礎と、やせると何が変わるか</h1>
+  <div class="subtitle">寝ている間に何度も呼吸が止まったり浅くなったりする「睡眠時無呼吸」。本人は気づきにくいのに、世界でとても多くの人が持っていると推計されています。今日は新しい論文ニュースではなく基礎回として、<strong>体重とのかかわり</strong>、<strong>治療の試験でわかったこと・わからなかったこと</strong>を、研究の種類と人数に注意しながら整理します。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>睡眠時無呼吸は「<strong>1時間に何回、呼吸が止まる・浅くなるか</strong>(AHI)」で重さを分ける。世界の30〜69歳で<strong>約9.4億人</strong>という推計がある(推計の方法には限界あり)。</li>
+    <li><strong>体重とのつながりは強い</strong>。観察研究では体重10%増でAHIが約32%増、ランダム化比較試験でも<strong>減量でAHIが下がった</strong>。</li>
+    <li>一方、装置の治療(CPAP)は<strong>眠気や生活の質を改善</strong>したが、大規模試験では<strong>心臓・血管の病気は減らなかった</strong>。「症状が良くなる」と「病気が減る」は別に確かめる必要がある。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">😴 閉塞性睡眠時無呼吸(OSA)</div>寝ている間に<strong>のどの空気の通り道がふさがり</strong>、呼吸が止まったり浅くなったりをくり返す状態。今日扱うのはこのタイプ。</div>
+    <div class="def-item"><div class="dterm">⏸️ 無呼吸・低呼吸</div>無呼吸=呼吸がほぼ止まること。低呼吸=呼吸が<strong>浅く弱くなる</strong>こと。どちらも体の酸素が下がりやすい。</div>
+    <div class="def-item"><div class="dterm">🔢 AHI(無呼吸低呼吸指数)</div>睡眠<strong>1時間あたり</strong>の無呼吸+低呼吸の回数。重さを表す「ものさし」。</div>
+    <div class="def-item"><div class="dterm">🌬️ CPAP(シーパップ)</div>鼻にマスクをつけ、<strong>空気の圧でのどを開いておく</strong>装置。代表的な治療法。</div>
+    <div class="def-item"><div class="dterm">🧠 中枢性睡眠時無呼吸</div>のどはふさがっていないのに、<strong>脳からの「息をして」の指令</strong>が弱まるタイプ。心不全などと関係。今日は扱わない。</div>
+    <div class="def-item"><div class="dterm">🧪 ランダム化比較試験(RCT)</div>くじ引きでグループを分けて比べる試験。<strong>原因と結果</strong>を調べるのに強い方法。</div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>📏 AHIで見る重さの目安</h2>
+  <div class="subtype-grid">
+    <div class="subtype-card st-green"><div class="st-head">🙂 5未満</div><div class="st-bar"><div class="st-bar-fill" style="width:12%;background:#1a7a5a"></div></div>一般に<strong>正常の範囲</strong>とされる</div>
+    <div class="subtype-card st-orange"><div class="st-head">😐 5以上15未満</div><div class="st-bar"><div class="st-bar-fill" style="width:35%;background:#e07b2a"></div></div><strong>軽症</strong></div>
+    <div class="subtype-card st-orange"><div class="st-head">😟 15以上30未満</div><div class="st-bar"><div class="st-bar-fill" style="width:65%;background:#d0601a"></div></div><strong>中等症</strong></div>
+    <div class="subtype-card st-red"><div class="st-head">😣 30以上</div><div class="st-bar"><div class="st-bar-fill" style="width:100%;background:#c0392b"></div></div><strong>重症</strong></div>
+  </div>
+  <p style="font-size:.85rem">米国睡眠医学会の分類にもとづく区切りで、下の推計研究や試験も「5以上」「15以上」を基準に使っています。実際の診断は、眠気などの<strong>症状や検査の内容と合わせて医師が判断</strong>します。AHIの数字だけで自己判断はしないでください。</p>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る睡眠時無呼吸</h2>
+  <div class="num-row">
+    <div class="num-card blue-bg"><div class="big">9.36<span class="unit">億人</span></div><div class="desc">世界の30〜69歳で<br>AHI 5以上と推計<br>(2019年の推計研究)</div></div>
+    <div class="num-card purple-bg"><div class="big">4.25<span class="unit">億人</span></div><div class="desc">そのうち<br>AHI 15以上(中等症以上)</div></div>
+    <div class="num-card orange-bg"><div class="big">+32<span class="unit">%</span></div><div class="desc">体重10%増で<br>AHIが増えた割合<br>(観察研究 n=690)</div></div>
+    <div class="num-card"><div class="big">−26<span class="unit">%</span></div><div class="desc">体重10%減で<br>AHIが減った割合<br>(同じ研究)</div></div>
+  </div>
+  <div class="warn"><strong>🔍 見かたのコツ:</strong>9.36億人という数字は、<strong>16か国・17件の研究</strong>のデータをもとに、データのない国は体格などが近い国の値を当てはめて計算した<strong>推計</strong>です。研究の資金は睡眠時無呼吸の装置メーカーで、著者の一部はその社員でした。「とても多い」ことは確かでも、<strong>人数ぴったりの数字としては受け取らない</strong>のが安全です。</div>
+</div>
+
+<div class="card orange">
+  <h2>🔄 体重と無呼吸の「悪い循環」(考えられているしくみ)</h2>
+  <div class="flow">
+    <div class="flow-step alt">⚖️ 体重が増える</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">🧣 首・のど周りに<br>脂肪がつく</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">😮‍💨 寝ている間に<br>気道が狭くなる</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">📉 酸素が下がる・<br>眠りが細切れに</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">🍩 眠気・代謝の<br>変化(?)</div>
+  </div>
+  <p>米国の国立心肺血液研究所(NHLBI)は、<strong>余分な脂肪が気道の壁を厚くし、通り道を狭める</strong>ことを主な危険因子として挙げています。また、治療していない無呼吸は<strong>エネルギーの使い方(代謝)を変え、肥満や糖尿病のリスクを高める可能性</strong>があるとしています。</p>
+  <p style="font-size:.85rem">ただし、最後の矢印(無呼吸 → 太りやすさ・血糖の悪化)は<strong>「可能性」の段階</strong>です。年齢・体重・飲酒・喫煙など<strong>共通の原因</strong>がからむため、どちらが原因かを観察研究だけで決めることはできません。また、<strong>やせていても</strong>あごや舌の形・首の太さなど体のつくりで起こることがあります。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ 主な研究を「種類・人数」で並べる</h2>
+  <table class="ev-table">
+    <tr><th>研究</th><th>種類・人数</th><th>わかったこと</th></tr>
+    <tr><td>⚖️ 体重の変化と無呼吸<br>(米ウィスコンシン、2000年)</td><td><span class="ev-badge ev-mid">観察研究</span><br>働く成人690人を4年あけて2回検査</td><td>体重10%増でAHI約32%増、10%減で約26%減。体重増で中等症以上になる<strong>オッズ</strong>(なりやすさの比)は約6倍。<strong>関連</strong>であり、これだけでは因果は言えない。</td></tr>
+    <tr><td>🥗 Sleep AHEAD<br>(2009年)</td><td><span class="ev-badge ev-high">RCT</span><br>肥満と2型糖尿病のある成人264人</td><td>生活習慣の集中プログラム群は1年で約10.8kg減(対照群0.6kg)。AHIは対照群より<strong>1時間あたり約9.7回</strong>多く減った。4年後、体重が半分ほど戻っても差は残った。</td></tr>
+    <tr><td>💉 SURMOUNT-OSA<br>(2024年)</td><td><span class="ev-badge ev-high">RCT 2件</span><br>肥満と中等症以上の無呼吸 計469人、52週</td><td>肥満症の注射薬(チルゼパチド)で体重が約18〜20%減。AHIは1時間あたり約25〜30回減(偽薬は約5〜6回減)。吐き気・下痢など胃腸の副作用が多かった。製薬会社の資金。</td></tr>
+    <tr><td>🌬️ SAVE 試験<br>(2016年)</td><td><span class="ev-badge ev-high">RCT</span><br>心臓・脳血管の病気がある45〜75歳 2,717人、平均3.7年</td><td>CPAPで眠気・生活の質・気分は改善。でも<strong>心臓・血管の病気の発生は減らなかった</strong>(17.0% vs 15.4%)。</td></tr>
+  </table>
+  <p style="font-size:.82rem">Sleep AHEAD の著者らは、結果を<strong>若い人・糖尿病のない人・軽症の人</strong>にそのまま当てはめないよう注意しています。対象がどんな人だったかは、結果と同じくらい大事です。</p>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 「症状が良くなる」と「病気が減る」は別問題 ── SAVE試験</h2>
+  <div class="num-row">
+    <div class="num-card gray-bg"><div class="big">17.0<span class="unit">%</span></div><div class="desc">CPAP+通常の治療群で<br>心臓・血管の病気が起きた割合</div></div>
+    <div class="num-card gray-bg"><div class="big">15.4<span class="unit">%</span></div><div class="desc">通常の治療だけの群</div></div>
+    <div class="num-card orange-bg"><div class="big">3.3<span class="unit">時間</span></div><div class="desc">CPAPを使った<br>1晩あたりの平均時間</div></div>
+  </div>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">👍 はっきりした効果</div>いびき・日中の眠気が減り、<strong>生活の質や気分が改善</strong>。つらい症状がある人にとっては、それ自体が大切な効果。</div>
+    <div class="mx-cell ng"><div class="mx-head">🤔 残った疑問</div>使用時間が短かった(平均3.3時間)。<strong>4時間以上使った人では効果があるかも</strong>という分析もあるが、あとから行った探索的な分析で、著者も「確認が必要な仮説」としている。</div>
+  </div>
+  <p style="font-size:.85rem">この試験は<strong>すでに心臓や脳の病気がある人</strong>が対象で、「病気をまだ持っていない人で予防になるか」は別の問題です。「CPAPは無意味」とも「CPAPで心臓病が防げる」とも言い切れない、というのが公平な読み方です。</p>
+</div>
+
+<div class="card purple">
+  <h2>🧬 精密栄養学の視点 ── 「同じ減量」でも変わり方は人それぞれ</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>📉 変わりやすかった人</h3><ul><li>Sleep AHEADでは、<strong>もともとのAHIが高い人</strong>と<strong>減量が大きい人</strong>ほどAHIが大きく下がった。</li><li>10kg以上減った人で減り方が最も大きかった。</li></ul></div>
+    <div class="c3-col orange"><h3>🔍 体重以外の要因</h3><ul><li>あご・舌など<strong>体のつくり</strong>、年齢、家族歴、飲酒・喫煙、一部の薬(NHLBI)。</li><li>女性では妊娠中や更年期以降にリスクが上がることがある。</li></ul></div>
+    <div class="c3-col blue"><h3>🌏 体格の基準の違い</h3><ul><li>SURMOUNT-OSAの参加条件はBMI30以上だが、<strong>日本ではBMI27以上</strong>とされた。</li><li>同じBMIでも、体の脂肪のつき方には個人差・集団差がある。</li></ul></div>
+  </div>
+  <div class="quote-box">体重の変化と無呼吸の関係は、別の大規模研究(2005年)では<strong>女性より男性で強く</strong>みられました。「やせれば全員治る」ではなく、<strong>どれくらい変わるかは人によって違う</strong>と考えるのが科学的です。</div>
+</div>
+
+<div class="card">
+  <h2>🧭 気になったら ── 受診までの流れ</h2>
+  <ol class="step-list">
+    <li><div><strong>サインに気づく</strong>:家族に「いびきが大きい」「息が止まっていた」と言われる、昼間に強い眠気がある、など。</div></li>
+    <li><div><strong>医療機関に相談する</strong>:かかりつけ医、または睡眠の専門外来・耳鼻咽喉科・呼吸器内科など。運転中の眠気がある場合は特に早めに。</div></li>
+    <li><div><strong>検査を受ける</strong>:自宅でできる簡易検査や、一晩入院して脳波・呼吸などを測る検査でAHIを調べる。</div></li>
+    <li><div><strong>治療法を医師と決める</strong>:CPAP、マウスピース、体重管理、薬などから、重さ・体のつくり・持病に合わせて選ぶ。減量や薬を<strong>自己判断で始めない</strong>。</div></li>
+  </ol>
+  <div class="warn"><strong>💊 薬の話について:</strong>米国では2024年12月、肥満のある中等症〜重症の閉塞性睡眠時無呼吸の大人に対し、チルゼパチド(商品名ゼップバウンド)が承認されました。米国睡眠医学会は承認を歓迎しつつ「<strong>すべての人に向く選択肢ではない</strong>」「効果には<strong>減量の維持</strong>が必要」としています。日本での適応の扱いは本記事では確認していません。使えるかどうかは必ず医師に確認してください。</div>
+</div>
+
+<div class="card">
+  <h2>✅ まとめ</h2>
+  <ul>
+    <li>睡眠時無呼吸は<strong>AHI(1時間あたりの回数)</strong>で重さを分ける。世界でとても多いと推計されるが、推計の数字は幅をもって読む。</li>
+    <li>体重とのつながりは<strong>観察研究とRCTの両方</strong>で支持されている。ただし、変わり方には個人差があり、やせていても起こりうる。</li>
+    <li>CPAPは症状と生活の質を改善するが、大規模RCTでは<strong>心臓・血管の病気は減らなかった</strong>。何が改善し、何は確かめられていないのかを分けて読もう。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Benjafield AV, Ayas NT, Eastwood PR, et al. Estimation of the global prevalence and burden of obstructive sleep apnoea: a literature-based analysis. <em>Lancet Respir Med.</em> 2019;7(8):687-698. PMID: 31300334 <a href="https://pubmed.ncbi.nlm.nih.gov/31300334/">https://pubmed.ncbi.nlm.nih.gov/31300334/</a>(資金:ResMed)</li>
+    <li>Peppard PE, Young T, Palta M, Dempsey J, Skatrud J. Longitudinal study of moderate weight change and sleep-disordered breathing. <em>JAMA.</em> 2000;284(23):3015-3021. PMID: 11122588 <a href="https://pubmed.ncbi.nlm.nih.gov/11122588/">https://pubmed.ncbi.nlm.nih.gov/11122588/</a></li>
+    <li>Newman AB, Foster G, Givelber R, et al. Progression and regression of sleep-disordered breathing with changes in weight: the Sleep Heart Health Study. <em>Arch Intern Med.</em> 2005;165(20):2408-2413. PMID: 16287771 <a href="https://pubmed.ncbi.nlm.nih.gov/16287771/">https://pubmed.ncbi.nlm.nih.gov/16287771/</a></li>
+    <li>Foster GD, Borradaile KE, Sanders MH, et al. A randomized study on the effect of weight loss on obstructive sleep apnea among obese patients with type 2 diabetes: the Sleep AHEAD study. <em>Arch Intern Med.</em> 2009;169(17):1619-1626. PMID: 19786682 <a href="https://pubmed.ncbi.nlm.nih.gov/19786682/">https://pubmed.ncbi.nlm.nih.gov/19786682/</a></li>
+    <li>Kuna ST, Reboussin DM, Borradaile KE, et al. Long-term effect of weight loss on obstructive sleep apnea severity in obese patients with type 2 diabetes. <em>Sleep.</em> 2013;36(5):641-649. <a href="https://academic.oup.com/sleep/article/36/5/641/2559021">https://academic.oup.com/sleep/article/36/5/641/2559021</a></li>
+    <li>Malhotra A, Grunstein RR, Fietze I, et al. Tirzepatide for the Treatment of Obstructive Sleep Apnea and Obesity. <em>N Engl J Med.</em> 2024;391(13):1193-1205. PMID: 38912654 <a href="https://pubmed.ncbi.nlm.nih.gov/38912654/">https://pubmed.ncbi.nlm.nih.gov/38912654/</a>(資金:Eli Lilly)</li>
+    <li>McEvoy RD, Antic NA, Heeley E, et al. CPAP for Prevention of Cardiovascular Events in Obstructive Sleep Apnea. <em>N Engl J Med.</em> 2016;375(10):919-931. PMID: 27571048 <a href="https://pubmed.ncbi.nlm.nih.gov/27571048/">https://pubmed.ncbi.nlm.nih.gov/27571048/</a></li>
+    <li>National Heart, Lung, and Blood Institute (NHLBI)「Sleep Apnea ── What Is Sleep Apnea? / Causes and Risk Factors」<a href="https://www.nhlbi.nih.gov/health/sleep-apnea">https://www.nhlbi.nih.gov/health/sleep-apnea</a> / <a href="https://www.nhlbi.nih.gov/health/sleep-apnea/causes">https://www.nhlbi.nih.gov/health/sleep-apnea/causes</a></li>
+    <li>American Academy of Sleep Medicine「Zepbound approved by FDA as first sleep apnea medication」(2024年12月)<a href="https://aasm.org/zepbound-approved-fda-first-sleep-apnea-medication/">https://aasm.org/zepbound-approved-fda-first-sleep-apnea-medication/</a></li>
+    <li>Eli Lilly and Company プレスリリース(2024年12月20日、米FDAの承認発表)<a href="https://investor.lilly.com/node/51756">https://investor.lilly.com/node/51756</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限でPubMed等の本文ページを直接開けず、学術索引・学会・公的機関の情報を検索で照合して確認しました。SURMOUNT-OSAの体重・AHIの数値は「薬を続けた場合」の推定(efficacy estimand)を中心に示しており、解析方法によって少し小さくなります。SAVE試験の人数はNEJM要旨の無作為化人数です。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。いびきや日中の眠気が気になる場合や、減量・治療法について判断するときは、自己判断せず、かかりつけ医・管理栄養士・薬剤師などの専門家に相談してください。特定の食事制限・サプリ・断食などを安易に始めないでください。
+</div>
+
+</div>
+</body>
+</html>
