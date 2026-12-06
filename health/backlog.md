@@ -1,5 +1,10 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-07)
+
+- (12-07に「カフェイン代謝の個人差(CYP1A2)」基礎回として使用:Cornelis ら JAMA 2006 PMID 16522833・Guest ら Med Sci Sports Exerc 2018 PMID 29509641・APNM 2021 PMID 33170731・Loftfield ら JAMA Intern Med 2018 PMID 29971434・Drake ら J Clin Sleep Med 2013 PMC3805807・EFSA 2015 EFSA Journal 13(5):4102・Nehlig Pharmacol Rev 2018 PMID 29514871・IOM 2001 NBK223808)の続報候補 ── ADORA2A(アデノシン受容体)遺伝子とカフェインによる不安・睡眠への感じやすさ、カフェインと妊娠転帰(EFSA 200mgの根拠のコホート)、CYP1A2型と高血圧(Palatini ら)の再現性、日本の食品安全委員会のカフェイン情報、エナジードリンクと若者。pubmed・efsa・pmc はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした
+- 遺伝子にもとづく食事助言のRCT(消費者向け遺伝子検査の結果を伝えると行動が変わるか)── 「精密栄養学の遺伝子検査はどこまで使えるか」回の候補。一次論文の特定が必要
+
 ## 未使用テーマ(追記:2026-12-06)
 
 - (12-06に「睡眠時無呼吸と体重・代謝」基礎回として使用:Benjafield ら Lancet Respir Med 2019 PMID 31300334・Peppard ら JAMA 2000 PMID 11122588・Newman ら 2005 PMID 16287771・Sleep AHEAD Foster ら 2009 PMID 19786682/Kuna ら Sleep 2013・SURMOUNT-OSA Malhotra ら NEJM 2024 PMID 38912654・SAVE McEvoy ら NEJM 2016 PMID 27571048・NHLBI・AASM。11-23候補の睡眠時無呼吸の項目を使用)の続報候補 ── CPAPと血圧・血糖のRCTメタ分析、日本人の有病率(やせ型でも起こる骨格要因)、チルゼパチドの日本での適応の状況、マウスピース治療のエビデンス、ISAACC試験など他のCPAP心血管RCT。pubmed・tyojyu.or.jp・sciencedaily はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-07</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 精密栄養学の基礎:カフェインの個人差</div>
+  <h1>健康・栄養 最新トピック 2026-12-07 ── 同じ1杯のコーヒーでも、効き方は人によってちがう? カフェインの「分解の速さ」の個人差を読む</h1>
+  <div class="subtitle">「夕方にコーヒーを飲んでもぐっすり眠れる人」と「昼過ぎの1杯で夜まで目がさえる人」。このちがいの一部は、体がカフェインを分解する<strong>速さの個人差</strong>で説明できると考えられています。今日は新しい論文ニュースではなく基礎回として、<strong>精密栄養学(一人ひとりに合わせた栄養)の代表例</strong>であるカフェインを取り上げ、研究で「どこまでわかっていて、どこからがまだわからないか」を整理します。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>カフェインが体の中で<strong>半分に減るまでの時間(半減期)</strong>は、健康な大人で平均<strong>約5時間</strong>。でも人によって<strong>約1.5〜9.5時間</strong>と大きな幅がある。</li>
+    <li>幅を生むのは、<strong>肝臓の分解酵素(CYP1A2)の遺伝的な型</strong>、<strong>喫煙・妊娠・ピル(経口避妊薬)・一部の薬</strong>など。</li>
+    <li>「遺伝子の型で、コーヒーの健康への影響や運動への効き方が変わる」という研究はあるが、<strong>結果は一致していない</strong>。遺伝子検査で飲み方を決める段階にはまだない。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">☕ カフェイン</div>コーヒー・お茶・コーラ・エナジードリンクなどに入っている、<strong>眠気を感じにくくする成分</strong>。</div>
+    <div class="def-item"><div class="dterm">⏳ 半減期</div>体の中の量が<strong>半分に減るまでの時間</strong>。長いほど、体に長く残る。</div>
+    <div class="def-item"><div class="dterm">🧪 CYP1A2(シップ・ワン・エー・ツー)</div>肝臓にある<strong>カフェインを分解する主な酵素</strong>(体の中で化学反応を進める道具)。飲んだカフェインの約95%を分解するとされる。</div>
+    <div class="def-item"><div class="dterm">🧬 遺伝子多型</div>人によって少しずつちがう<strong>遺伝子の「型」</strong>。病気ではなく、ふつうにある個人差。</div>
+    <div class="def-item"><div class="dterm">🔍 症例対照研究</div>病気になった人と、ならなかった人を<strong>あとから比べて</strong>、過去の習慣のちがいを調べる観察研究。</div>
+    <div class="def-item"><div class="dterm">🎲 ランダム化比較試験(RCT)</div>くじ引きで条件を割り当てて比べる試験。<strong>原因と結果</strong>を調べるのに強い方法。</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見るカフェイン</h2>
+  <div class="num-row">
+    <div class="num-card blue-bg"><div class="big">約5<span class="unit">時間</span></div><div class="desc">健康な大人の<br>平均的な半減期</div></div>
+    <div class="num-card purple-bg"><div class="big">1.5〜9.5<span class="unit">時間</span></div><div class="desc">人による<br>半減期の幅</div></div>
+    <div class="num-card"><div class="big">400<span class="unit">mg/日</span></div><div class="desc">欧州食品安全機関:<br>健康な大人(妊娠中以外)で<br>安全上の懸念がない目安</div></div>
+    <div class="num-card orange-bg"><div class="big">200<span class="unit">mg/日</span></div><div class="desc">同:妊娠中の人で<br>胎児への懸念がない目安</div></div>
+  </div>
+  <div class="warn"><strong>🔍 見かたのコツ:</strong>400mg・200mgは「この量までなら安全上の心配はない」とされた<strong>上限側の目安</strong>で、「ここまで飲むとよい」という推奨量ではありません。欧州食品安全機関(EFSA)は、<strong>1回100mg程度でも、寝る前に近いと一部の大人で睡眠に影響しうる</strong>とも述べています。子ども・持病のある人・薬を飲んでいる人は、別に考える必要があります。</div>
+</div>
+
+<div class="card">
+  <h2>🥤 1杯あたり、カフェインはどれくらい?(EFSAの目安)</h2>
+  <div style="font-size:.84rem">
+    <div class="rtm-row"><span class="lbl">☕ ドリップコーヒー<br>(200ml)</span><div style="flex:1"><div class="bar" style="width:90%;background:#8a5a2a">90mg</div></div></div>
+    <div class="rtm-row"><span class="lbl">☕ エスプレッソ<br>(60ml)</span><div style="flex:1"><div class="bar" style="width:80%;background:#a0703a">80mg</div></div></div>
+    <div class="rtm-row"><span class="lbl">⚡ エナジードリンク<br>(250ml)</span><div style="flex:1"><div class="bar" style="width:80%;background:#c07020">80mg</div></div></div>
+    <div class="rtm-row"><span class="lbl">🍵 紅茶<br>(220ml)</span><div style="flex:1"><div class="bar" style="width:50%;background:#1a7a5a">50mg</div></div></div>
+    <div class="rtm-row"><span class="lbl">🥤 コーラ<br>(355ml)</span><div style="flex:1"><div class="bar" style="width:40%;background:#1a5e8a">40mg</div></div></div>
+  </div>
+  <p style="font-size:.84rem;margin-top:10px">EFSAが2015年に示した目安です。実際の量は<strong>商品・いれ方・カップの大きさで大きく変わります</strong>。日本の商品の量は、パッケージの表示で確かめるのが確実です。</p>
+</div>
+
+<div class="card purple">
+  <h2>⏳ 「半減期」のちがいを図にすると(計算例)</h2>
+  <p style="font-size:.88rem">午後3時にカフェイン100mgをとったとして、半減期だけを変えて<strong>夜11時(8時間後)にどれだけ残るか</strong>を単純に計算した例です(吸収にかかる時間などは無視した、考え方のための図です)。</p>
+  <div class="rtm-row"><span class="lbl">🐇 半減期3時間の人</span><div style="flex:1"><div class="bar" style="width:16%;background:#1a7a5a">約16mg</div></div></div>
+  <div class="rtm-row"><span class="lbl">🚶 半減期5時間の人</span><div style="flex:1"><div class="bar" style="width:33%;background:#e07b2a">約33mg</div></div></div>
+  <div class="rtm-row"><span class="lbl">🐢 半減期9時間の人</span><div style="flex:1"><div class="bar" style="width:54%;background:#c0392b">約54mg</div></div></div>
+  <p style="font-size:.84rem;margin-top:10px">同じ1杯でも、分解がゆっくりな人は<strong>寝る時間に3倍以上</strong>残っている計算になります。ここが「夕方のコーヒーで眠れなくなる人・平気な人」のちがいを考える出発点です。ただし眠りへの影響には、カフェインへの<strong>脳の感じやすさ</strong>(分解の速さとは別の個人差)もかかわると考えられています。</p>
+</div>
+
+<div class="card orange">
+  <h2>🧭 分解の速さを変えるもの(わかっている主な要因)</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">🐇 速くなる方向</div>
+      <ul style="padding-left:1.1em">
+        <li><strong>喫煙</strong>:CYP1A2の働きを強め、分解が速まる要因として知られる</li>
+        <li><strong>CYP1A2がよく働く遺伝子の型</strong>(研究では「AA型」などと呼ばれる)</li>
+      </ul>
+    </div>
+    <div class="mx-cell ng"><div class="mx-head">🐢 遅くなる方向</div>
+      <ul style="padding-left:1.1em">
+        <li><strong>妊娠</strong>:1982年の小規模研究で、妊娠していない時の約3時間 → <strong>妊娠後期に約10.5時間</strong></li>
+        <li><strong>ピル(低用量エストロゲン)</strong>:1985年の研究で平均7.88時間(使っていない人5.37時間)</li>
+        <li><strong>肝臓の病気・一部の薬</strong>・遺伝子の型など</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:.85rem">分解の速さは<strong>生まれつき(遺伝)だけで決まるわけではなく</strong>、生活や体の状態で変わります。「遺伝子検査の結果=一生の答え」ではない、というのが大事な点です。薬との組み合わせが気になる人は、自己判断せず薬剤師に確認してください。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ 主な研究を「種類・人数」で並べる</h2>
+  <table class="ev-table">
+    <tr><th>研究</th><th>種類・人数</th><th>わかったこと</th></tr>
+    <tr><td>❤️ コーヒーと心筋梗塞×遺伝子の型<br>(コスタリカ、JAMA 2006)</td><td><span class="ev-badge ev-mid">症例対照研究</span><br>心筋梗塞の人2,014人・対照2,014人</td><td>分解が<strong>遅い型</strong>の人では、1日4杯以上で心筋梗塞の<strong>オッズ(なりやすさの比)が約1.64倍</strong>。<strong>速い型</strong>の人では約0.99倍(差なし)。あとから振り返る研究で、<strong>関連</strong>を示したもの。</td></tr>
+    <tr><td>🚴 カフェインと自転車タイム×遺伝子の型<br>(Med Sci Sports Exerc 2018)</td><td><span class="ev-badge ev-high">RCT・二重盲検</span><br>競技レベルの男性アスリート101人</td><td>体重1kgあたり0・2・4mgを比較。<strong>AA型</strong>では10kmのタイムが4.8%・6.8%短縮。<strong>AC型</strong>は効果なし、<strong>CC型</strong>では4mgで<strong>13.7%遅くなった</strong>。型ごとに分けると各群の人数は少なくなる点に注意。</td></tr>
+    <tr><td>🚴 同じテーマの別の試験<br>(Appl Physiol Nutr Metab 2021)</td><td><span class="ev-badge ev-mid">比較試験</span></td><td>タイトルどおり「<strong>ADORA2A・CYP1A2の遺伝子型による効果のちがいは見られなかった</strong>」。運動への効き方と遺伝子の関係は、総説でも<strong>「結論が出ていない」</strong>と整理されている。</td></tr>
+    <tr><td>⏱️ コーヒーと死亡×遺伝的な分解の速さ<br>(UK Biobank、JAMA Intern Med 2018)</td><td><span class="ev-badge ev-mid">前向きコホート(観察研究)</span><br>498,134人・約10年</td><td>コーヒーを飲む人ほど死亡リスクが<strong>低い関連</strong>。遺伝的な分解の速さのスコアで分けても<strong>関連のちがいは見られず</strong>、カフェインレスでも似た関連。観察研究なので<strong>因果は未証明</strong>。</td></tr>
+    <tr><td>🌙 寝る何時間前のカフェインが睡眠を乱す?<br>(J Clin Sleep Med 2013)</td><td><span class="ev-badge ev-low">小規模の試験</span><br>健康な人12人</td><td>400mgを寝る0・3・6時間前にとると、<strong>どれも</strong>偽薬より睡眠が乱れた。6時間前でも機械で測った睡眠が<strong>1時間以上短く</strong>、本人は<strong>あまり自覚していなかった</strong>。量が多め(400mg)・人数が少ない点に注意。</td></tr>
+  </table>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 賛否が分かれるところ:「遺伝子で飲み方を決める」は早い?</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>👍 期待する見方</h3>
+      <ul>
+        <li>JAMA 2006 や 2018年のRCTのように、<strong>型によって結果が逆向きになりうる</strong>例がある</li>
+        <li>「平均的な人向け」の助言では合わない人がいる、という<strong>精密栄養学の考え方</strong>に合う</li>
+      </ul>
+    </div>
+    <div class="c3-col orange"><h3>🤔 慎重な見方</h3>
+      <ul>
+        <li>JAMA 2006 は<strong>1つの国のあとから振り返る研究</strong>で、別の研究で同じ結果が出るとは限らない</li>
+        <li>運動の研究は<strong>結果が一致しない</strong>。大規模コホートでは遺伝的な分解の速さで<strong>差が見られなかった</strong></li>
+        <li>型以外に、喫煙・妊娠・薬・脳の感じやすさなど<strong>要因が多い</strong></li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:.86rem">今のところ「遺伝子の型を知れば、自分に合うコーヒーの量がわかる」と言えるだけの<strong>一致した証拠はない</strong>、と読むのが安全です。市販の遺伝子検査の結果だけで飲み方を大きく変えることは勧められません。</p>
+</div>
+
+<div class="card">
+  <h2>🪜 ニュースや広告で「カフェイン×遺伝子」を見たときのチェック</h2>
+  <ol class="step-list">
+    <li><div><strong>研究の種類は?</strong> 症例対照・コホートなどの<strong>観察研究</strong>なら「関連」。RCTなら因果に近いが、<strong>人数と対象</strong>(例:男性アスリートだけ)を確認。</div></li>
+    <li><div><strong>型ごとの人数は?</strong> 全体が100人でも、型で分けると<strong>1つの群は少人数</strong>になり、偶然の影響を受けやすい。</div></li>
+    <li><div><strong>別の研究で同じ結果が出ている?</strong> 1本だけの結果か、<strong>くり返し確かめられているか</strong>。反対の結果の研究はないか。</div></li>
+    <li><div><strong>遺伝以外の要因は?</strong> 喫煙・妊娠・薬・睡眠の状態など、<strong>今の自分の状況</strong>も分解の速さを変える。</div></li>
+  </ol>
+</div>
+
+<div class="card purple">
+  <h2>🔄 精密栄養学から見たカフェイン ── 個人差の「層」</h2>
+  <div class="flow">
+    <div class="flow-step">🧬 遺伝<br>(CYP1A2の型など)</div>
+    <div class="flow-arrow">➕</div>
+    <div class="flow-step alt">🚬🤰💊 体の状態・習慣<br>(喫煙・妊娠・薬)</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">⏳ 分解の速さ<br>(半減期)</div>
+    <div class="flow-arrow">➕</div>
+    <div class="flow-step warn2">🧠 脳の感じやすさ</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step">😴 眠り・体調への<br>実際の影響</div>
+  </div>
+  <p style="font-size:.86rem">カフェインは「同じ量でも、体の中での残り方が人によってちがう」ことが<strong>はっきり測られている</strong>、精密栄養学のわかりやすい例です。一方で、その個人差が<strong>病気のなりやすさまで変えるか</strong>は、まだ研究の途中です。「しくみの個人差がある」と「健康への影響の個人差が証明された」は別の話として読みましょう。</p>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Cornelis MC, El-Sohemy A, Kabagambe EK, Campos H. Coffee, CYP1A2 genotype, and risk of myocardial infarction. <em>JAMA.</em> 2006;295(10):1135-1141. PMID: 16522833 <a href="https://pubmed.ncbi.nlm.nih.gov/16522833/">https://pubmed.ncbi.nlm.nih.gov/16522833/</a></li>
+    <li>Guest N, et al. Caffeine, CYP1A2 Genotype, and Endurance Performance in Athletes. <em>Med Sci Sports Exerc.</em> 2018;50(8):1570-1578. PMID: 29509641 <a href="https://pubmed.ncbi.nlm.nih.gov/29509641/">https://pubmed.ncbi.nlm.nih.gov/29509641/</a></li>
+    <li>Caffeine, exercise physiology, and time-trial performance: no effect of ADORA2A or CYP1A2 genotypes. <em>Appl Physiol Nutr Metab.</em> 2021. PMID: 33170731 <a href="https://pubmed.ncbi.nlm.nih.gov/33170731/">https://pubmed.ncbi.nlm.nih.gov/33170731/</a></li>
+    <li>Loftfield E, Cornelis MC, Caporaso N, et al. Association of Coffee Drinking With Mortality by Genetic Variation in Caffeine Metabolism: Findings From the UK Biobank. <em>JAMA Intern Med.</em> 2018;178(8):1086-1097. PMID: 29971434 <a href="https://pubmed.ncbi.nlm.nih.gov/29971434/">https://pubmed.ncbi.nlm.nih.gov/29971434/</a></li>
+    <li>Drake C, Roehrs T, Shambroom J, Roth T. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. <em>J Clin Sleep Med.</em> 2013;9(11):1195-1200. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/">https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/</a></li>
+    <li>EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on the safety of caffeine. <em>EFSA Journal.</em> 2015;13(5):4102. <a href="https://efsa.europa.eu/en/efsajournal/pub/4102">https://efsa.europa.eu/en/efsajournal/pub/4102</a></li>
+    <li>EFSA「Caffeine: EFSA explains」(2015年5月)<a href="https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf">https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf</a></li>
+    <li>Nehlig A. Interindividual Differences in Caffeine Metabolism and Factors Driving Caffeine Consumption. <em>Pharmacol Rev.</em> 2018;70(2):384-411. PMID: 29514871 <a href="https://pubmed.ncbi.nlm.nih.gov/29514871/">https://pubmed.ncbi.nlm.nih.gov/29514871/</a></li>
+    <li>Institute of Medicine (US) Committee on Military Nutrition Research. <em>Caffeine for the Sustainment of Mental Task Performance.</em> National Academies Press; 2001.(半減期 平均約5時間・1.5〜9.5時間)<a href="https://www.ncbi.nlm.nih.gov/books/NBK223808/">https://www.ncbi.nlm.nih.gov/books/NBK223808/</a></li>
+    <li>Impairment of caffeine clearance by chronic use of low-dose oestrogen-containing oral contraceptives. 1985. PMID: 4029248 <a href="https://pubmed.ncbi.nlm.nih.gov/4029248/">https://pubmed.ncbi.nlm.nih.gov/4029248/</a></li>
+    <li>The effect of pregnancy on the pharmacokinetics of caffeine. 1982. PMID: 6954898 <a href="https://pubmed.ncbi.nlm.nih.gov/6954898/">https://pubmed.ncbi.nlm.nih.gov/6954898/</a></li>
+    <li>Grzegorzewski J, et al. Pharmacokinetics of Caffeine: A Systematic Analysis of Reported Data for Application in Metabolic Phenotyping and Liver Function Testing. <em>Front Pharmacol.</em> 2022;12:752826. DOI: 10.3389/fphar.2021.752826 <a href="https://www.frontiersin.org/articles/10.3389/fphar.2021.752826">https://www.frontiersin.org/articles/10.3389/fphar.2021.752826</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限でPubMed・EFSA等の本文ページを直接開けず、学術索引・公的機関の要約を検索で照合して確認しました。「半減期の図」は考え方を示すための単純な計算例で、実測値ではありません。2021年の運動試験は本文を確認できなかったため、人数などの詳細は載せていません。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。妊娠中・授乳中の人、心臓の病気や不整脈・高血圧・不眠・不安などがある人、薬を飲んでいる人、子どもは、とくに注意が必要です。カフェインのとり方を変える前や、遺伝子検査の結果をもとに判断する前に、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。
+</div>
+
+</div>
+</body>
+</html>
