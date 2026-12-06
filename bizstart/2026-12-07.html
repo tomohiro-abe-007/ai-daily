@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-07</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #5a3a7a 0%, #362048 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-07(月)・法人税の基礎知識（エバーグリーン／設立1〜2期目の赤字が気になる社長へ）</div>
+  <h1>📉 1人法人スタート 最新トピック 2026-12-07<br>赤字の年はムダじゃない ── 「欠損金の繰越控除」と「繰戻し還付」の基礎</h1>
+  <div class="desc">設立したばかりの会社は、最初の1〜2年が赤字になることもよくあります。でも、青色申告をしていれば、その赤字は<b>翌年以降の黒字と相殺できる“貯金”</b>になります。今日はそのしくみと、守らないと消えてしまう条件をやさしく整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#法人税</span><span class="htag">#青色申告</span><span class="htag">#欠損金</span><span class="htag">#新設法人</span><span class="htag">#令和8年度基準</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💡 ① まずことばの整理：「欠損金」ってなに？</div>
+  <p><b>欠損金（けっそんきん）</b>＝税金の計算上の<b>赤字</b>のことです。会社の法人税は「所得（＝税金の計算上のもうけ）」にかかります。所得がマイナスの年は法人税（国の税金）はゼロ。そのマイナス分が「欠損金」です。</p>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">⏩ 繰越控除（くりこしこうじょ）</div><div class="mb">今年の赤字を<b>未来に持っていき</b>、翌年以降の黒字から差し引く。<br>→ 将来の法人税が減る</div></div>
+    <div class="mx t"><div class="mh">⏪ 繰戻し還付（くりもどしかんぷ）</div><div class="mb">今年の赤字を<b>前の年に戻し</b>、前の年に払った法人税の一部を返してもらう。<br>→ 払った税金が戻る</div></div>
+  </div>
+  <div class="info">🧭 どちらも<b>青色申告</b>（帳簿をきちんとつけて申告する方式。税務署への承認申請が必要）をしている会社だけが使える特典です。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔢 ② 大事な数字（令和8年度の法令が基準）</div>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">赤字を持ち越せる期間</div><div class="sv">10年</div><div class="su">平成30年4月1日以後に開始した事業年度の欠損金</div></div>
+    <div class="stat"><div class="sl">中小法人等の控除の上限</div><div class="sv">所得の100%</div><div class="su">黒字の全額まで差し引ける</div></div>
+    <div class="stat"><div class="sl">大きな会社の上限</div><div class="sv">所得の50%</div><div class="su">中小法人等以外</div></div>
+    <div class="stat"><div class="sl">繰戻しできる範囲</div><div class="sv">前1年</div><div class="su">赤字の年の直前の事業年度</div></div>
+  </div>
+  <p style="font-size:0.82rem">※中小法人等＝おおむね<b>資本金1億円以下</b>の会社（大きな会社の100%子会社などは除く）。代表者1人の会社はふつうこちらです。平成30年4月1日より前に開始した事業年度の欠損金は9年。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📊 ③ 繰越控除を図で見る（架空の例）</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">📉</span><b>1期目</b>所得 −300万円<br>法人税 0円<br><span style="color:#b54040">貯金 300万円</span></div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🌱</span><b>2期目</b>所得 +100万円<br>−100万円を相殺<br>課税される所得 <b style="display:inline">0円</b><br><span style="color:#b54040">残り 200万円</span></div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">📈</span><b>3期目</b>所得 +250万円<br>−200万円を相殺<br>課税される所得 <b style="display:inline">50万円</b><br><span style="color:#1e7a5a">貯金 使い切り</span></div>
+  </div>
+  <p>古い年の赤字から順に使っていきます。中小法人等は<span class="hlo">黒字の全額まで</span>差し引けるので、2期目は法人税がゼロになります。</p>
+  <div class="warn">⚠️ 法人住民税の<b>均等割</b>（赤字でもかかる定額の税金）は、欠損金があっても減りません。事業税・住民税は、国の法人税とは別のルールで計算されます。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">⏪ ④ 繰戻し還付のしくみ（架空の例）</div>
+  <div class="bignum">
+    <div class="bl">還付される金額のもとになる式</div>
+    <div class="bv" style="font-size:1.15rem">前期の法人税額 × <span style="white-space:nowrap">今期の欠損金 ÷ 前期の所得</span></div>
+    <div class="bs">例：前期 所得400万円・法人税60万円 ／ 今期 欠損金200万円<br>→ 60万円 × 200 ÷ 400 ＝ <b style="color:#c8884a">約30万円が戻る</b>（地方法人税も一緒に計算されます）</div>
+  </div>
+  <table class="cmp">
+    <thead><tr><th></th><th>⏩ 繰越控除</th><th>⏪ 繰戻し還付</th></tr></thead>
+    <tbody>
+      <tr><th>効果</th><td>将来の税金が減る</td><td class="hi">すでに払った税金が今戻る</td></tr>
+      <tr><th>前提</th><td>赤字の年に青色申告し、その後も<b>毎年続けて</b>確定申告書を出す</td><td>前期〜今期まで<b>続けて青色申告</b>・今期の申告を<b>期限内</b>に出す</td></tr>
+      <tr><th>手続き</th><td>申告書の別表で毎年管理</td><td>確定申告書と同時に<b>「欠損金の繰戻しによる還付請求書」</b>を提出</td></tr>
+      <tr><th>新設法人</th><td class="hi">◎ 1期目の赤字から使える</td><td>△ 前期の黒字（納税）が必要なので、1期目は使えない</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.84rem">繰戻しをした分の欠損金は、その後の繰越控除には使えません（二重には使えない）。<b>手元資金が苦しい年</b>は「今戻る」繰戻し、そうでなければ繰越、というように税理士と比べて選びます。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🚨 ⑤ 赤字の“貯金”が消えてしまう3つのNG</div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✕</span><span><b>青色申告の承認申請を出していない</b>：新設法人は「設立から3か月を経過した日」と「1期目の終わりの日」の<b>早いほうの前日</b>までに申請。遅れると1期目の赤字は繰り越せません。</span></li>
+    <li><span class="ck-bad">✕</span><span><b>赤字だからと申告をサボる</b>：繰越控除は「その後も続けて確定申告書を出す」ことが条件。売上がほぼない年でも申告は必要です。</span></li>
+    <li><span class="ck-bad">✕</span><span><b>帳簿・書類を捨てる</b>：欠損金が出た年の帳簿書類は、使い切るまで保存が必要（青色欠損金がある年は10年保存）。</span></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="sec-title">🪜 ⑥ 赤字の年にやること 4ステップ</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text">税務署から届いた<b>青色申告の承認</b>（または申請書の控え）があるか確認。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text">決算をして、赤字でも<b>期限内に確定申告</b>（決算日の翌日から原則2か月以内）。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">3</div><div class="f-text">前期に法人税を払っていれば、<b>繰戻し還付</b>を使うか税理士と相談。使うなら還付請求書を申告と同時に提出。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text">「何年度の赤字がいくら残っているか」を<b>一覧表</b>にして、毎年更新（申告書の別表でも管理されます）。</div></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧠 ⑦ 社長のマインド：赤字は「失敗」ではなく「先行投資の記録」</div>
+  <p>立ち上げ期の赤字は、設備や準備にお金を使った結果であることが多いもの。大切なのは、<b>赤字の理由を説明できること</b>と、<b>現金が尽きないこと</b>です。欠損金は将来の税金を軽くしてくれますが、<span class="hl">今の手元資金は増やしてくれません</span>（繰戻し還付を除く）。「税金がかからないから安心」ではなく、資金繰り表で何か月もつかを毎月見ましょう。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑧ 生成AIで「欠損金の管理表」を作る</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例（コピーして使えます）</div>
+    あなたは小さな会社の経理アシスタントです。私は資本金<span class="fill">〇〇万円</span>・代表者1人の会社で、青色申告をしています。<br>
+    下の各期の「所得（赤字はマイナス）」をもとに、<b>欠損金の繰越控除の管理表</b>（発生年度・発生額・各期の使用額・残高・使用期限の目安）を表で作ってください。古い年度から順に使う前提で計算してください。<br>
+    ※税額の断定はせず、最後に「税理士に確認すべき点」を箇条書きにしてください。<br>
+    <span class="fill">（例：1期 −300万円／2期 +100万円／3期 +250万円）</span>
+  </div>
+  <div class="warn">⚠️ AIは表づくりと計算の下書きまで。実際の数字は申告書（別表）と照らし合わせ、繰戻しを使うかどうかは税理士と決めましょう。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>税金の計算上の赤字＝<b>欠損金</b>。青色申告なら<b>10年</b>持ち越して将来の黒字と相殺できる。</span></li>
+    <li><span class="n">2.</span><span>中小法人等は<b>黒字の100%</b>まで差し引ける（大きな会社は50%）。</span></li>
+    <li><span class="n">3.</span><span>前期に法人税を払っていれば、<b>繰戻し還付</b>で前1年分の税金が戻る可能性。請求書は申告と同時に。</span></li>
+    <li><span class="n">4.</span><span>条件は<b>青色申告の承認・毎年の申告・帳簿の保存</b>。赤字の年こそ期限内に申告。</span></li>
+    <li><span class="n">5.</span><span>欠損金は現金を増やさない。<b>資金繰りの確認</b>はいつもどおり続ける。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：令和8年度〈2026年度〉の法人税法令。国税庁タックスアンサーの表示「令和8年4月1日現在法令等」〈No.5762〉・「令和7年4月1日現在法令等」〈No.5763〉。2026年12月7日時点で確認）：<br>
+    ・国税庁 タックスアンサー No.5762「青色申告書を提出した事業年度の欠損金の繰越控除」（前10年以内〈平成30年4月1日前開始の事業年度は9年〉・中小法人等以外は控除限度あり）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm</a><br>
+    ・国税庁 タックスアンサー No.5763「欠損金の繰戻しによる還付」（前1年以内・連続して青色申告書を提出・確定申告書と同時に還付請求書を提出）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm</a><br>
+    ・国税庁 法人税基本通達17-2-2（繰戻し還付の還付金額の計算）：<a href="https://www.nta.go.jp/law/tsutatsu/kihon/hojin/17/17_02.htm">https://www.nta.go.jp/law/tsutatsu/kihon/hojin/17/17_02.htm</a><br>
+    ・国税庁「法人税のあらましと申告の手引（令和8年版）」欠損金の繰越し・繰戻し：<a href="https://www.nta.go.jp/publication/pamph/hojin/aramashi2026/pdf/02-11.pdf">https://www.nta.go.jp/publication/pamph/hojin/aramashi2026/pdf/02-11.pdf</a>、<a href="https://www.nta.go.jp/publication/pamph/hojin/aramashi2026/pdf/02-02.pdf">https://www.nta.go.jp/publication/pamph/hojin/aramashi2026/pdf/02-02.pdf</a><br>
+    ・国税庁「青色申告の承認申請」（設立の場合は設立から3か月を経過した日と最初の事業年度終了の日のいずれか早い日の前日まで）：<a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/hojin/annai/1554_14.htm">https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/hojin/annai/1554_14.htm</a><br>
+    ※本日は国税庁サイトへ直接接続できず、検索結果に表示された上記資料の記載と本シリーズで過去に確認した内容（帳簿の保存期間10/20記事・中小企業税制9/29記事）をもとにまとめています。例の数字はすべて架空で、前期の法人税60万円は軽減税率15%（年800万円以下の部分）を当てはめた概算です。中小法人等の正確な範囲、地方税（住民税・事業税）での欠損金の扱い、還付請求の期限の細部は、原文と税理士で確認してください。<br>
+    ・関連記事：<a href="2026-10-20.html">帳簿書類の保存期間（10/20）</a>、<a href="2026-07-24.html">法人住民税「均等割」の基礎（7/24）</a>、<a href="2026-07-25.html">法人事業税の基礎（7/25）</a>、<a href="2026-12-06.html">決算前の合法な打ち手（12/6）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の状況（資本金・株主構成、青色申告の承認状況、過去の申告状況、前期の納税額など）によって結論や必要な手続きは変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。本記事の制度・金額は、令和8年度（2026年度）の税制および2026年12月時点で確認できた公的機関の情報を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
