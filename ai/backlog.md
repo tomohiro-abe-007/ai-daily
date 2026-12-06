@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-07: Google Search Console 生成AIパフォーマンスレポート（2026年6月3日公開と報道・データは5月18日分から・当初は表示回数のみ/クリック・CTR追加は資料で差・AI除外設定はテスト扱いの資料あり・公式ページは接続不可のため検索要約のみ・公式で要確認）
 - 2026-12-05: Oxford「2026年の言葉」slopaganda（12月1日付報道・AI生成の低品質な宣伝・使用が約1,300%増と報道・他辞書はCambridge「human」/Collins「mogging」・The Next Web/Gizmodo/Mental Floss検索要約のみ・公式で要確認）
 - 2026-12-04: Subquadratic SubQ（SSA・研究版12Mトークン/製品API1M・92.1%は自社主張で未検証・発表日未確認・The New Stack/DataCamp/DEV Community検索要約のみ・公式で要確認）
 - 2026-12-03: Amazon Ergo（AWS re:Invent・CNBC報道2026年12月1日付・オープンウェイト・約1.1兆パラメータMoE/約550億アクティブ・Bedrock入力$1/出力$3（100万トークン）・ライセンス/性能は未確認・検索要約のみ・公式で要確認）（出典：CNBC / ITPro）
