@@ -214,7 +214,7 @@
 - ~~Apple Foundation Models 3（AFM 3）詳報~~ ← 2026-11-13 解説済み
 - ~~Google Dataland AIアートミュージアム~~ ← 2026-11-21 解説済み
 - ~~Apple Intelligence × Alibaba Qwen（中国向け）：米国規制の最後のハードルを越え中国での提供が近づく・Qwenモデルを使用（2026年7月報道）~~ ← 2026-08-10 解説済み
-- ~~NVIDIA GR00T 2~~ ← 2026-11-27 解説済み / 候補: Isaac Lab 3.0 + Newton 詳報（最大2.5倍の学習スループットと報道・要一次確認）
+- ~~NVIDIA GR00T 2~~ ← 2026-11-27 解説済み ← Isaac Lab 3.0 + Newton は 2026-12-08 解説済み（性能倍率の数字は未確認）
 - ~~OpenAI GPT-6-Cyber~~ ← 2026-11-24 解説済み
 - GitHub 外部サービス約26件の接続コネクタ追加（2026年11月初旬・要検証）
 - ~~ニューヨーク州のAIチャットボット新規則~~ ← 2026-11-16 解説済み
@@ -223,6 +223,7 @@
 - ~~Gemini Omni 1.2 Flash~~ ← 2026-11-28 解説済み
 - ~~Claude Personal Finance~~ ← 2026-11-30 解説済み
 - ~~ChatGPT Advanced/Standard Voice 廃止→GPT-Live一本化~~ ← 2026-12-02 解説済み（カスタムGPT音声の扱い・GPT-Liveの詳細は未着手）
+- 候補: Isaac Lab 3.0 正式版の公開時期（GitHub releases要確認）
 - 候補: Subquadratic Savant（400万トークン文脈・2026年12月2日と報道・SubQ解説時に実在確認できず）／ Google Gemini 4 Live（公開間近と報道・要一次確認）／ Nvidia Nemotron 4（GTC DC・要一次確認）／ AWS re:Invent 2026 その他発表
 - 候補: ChatGPT Wallet（11月12〜13日ごろ・Pro向け）／ Microsoft Ignite 2026 Copilot従量課金（要一次確認）
 - Meta による Conductor 買収（2026年11月6日・ダイジェスト情報・要検証）
