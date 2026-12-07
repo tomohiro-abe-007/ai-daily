@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-08</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #1e6a6a 0%, #0f3e3e 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-08(火)・経理と資金繰りの基礎（エバーグリーン／年末の入金チェックをしたい社長へ）</div>
+  <h1>📒 1人法人スタート 最新トピック 2026-12-08<br>「請求したのに入ってこない」を防ぐ ── 売掛金の年齢表と与信管理の基礎</h1>
+  <div class="desc">売上は「請求したら終わり」ではなく、<b>お金が口座に入って完了</b>です。今日は、未回収のお金を“何日遅れているか”で並べる<b>年齢表</b>と、取引先ごとに「いくらまで後払いでOKか」を決める<b>与信管理</b>を、1人社長向けにやさしく整理します。12/5の「貸倒れ」の手前で手を打つための話です。</div>
+  <div style="margin-top:10px"><span class="htag">#売掛金</span><span class="htag">#年齢表</span><span class="htag">#与信管理</span><span class="htag">#資金繰り</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💡 ① ことばの整理</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🧾 売掛金（うりかけきん）</div><div class="mb">仕事や商品はもう渡したのに、<b>代金をまだもらっていない</b>お金。「ツケ」のようなもの。</div></div>
+    <div class="mx t"><div class="mh">📅 年齢表（エイジングリスト）</div><div class="mb">売掛金を<b>支払期日から何日たったか</b>で区分けした一覧表。お金の“年齢”を見る表。</div></div>
+    <div class="mx m"><div class="mh">🤝 与信（よしん）</div><div class="mb">相手を信用して<b>後払いを認める</b>こと。「与信枠」＝後払いでOKな上限額。</div></div>
+    <div class="mx p"><div class="mh">🔁 消込（けしこみ）</div><div class="mb">入金があったときに、<b>どの請求書の分か</b>を照らし合わせて「回収済み」にする作業。</div></div>
+  </div>
+  <div class="info">🧭 1人社長は営業も経理も自分。忙しいと入金確認が後回しになり、「気づいたら3か月遅れていた」が起こりがちです。仕組みで防ぎましょう。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔢 ② 押さえたい数字</div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">代金を請求できる権利の時効（原則）</div><div class="sv">5年</div><div class="su">請求できると知った時から（民法166条・2020年4月1日施行の改正民法）</div></div>
+    <div class="stat"><div class="sl">同じく、もう一つの期限</div><div class="sv">10年</div><div class="su">請求できる時から。早く来たほうで時効</div></div>
+    <div class="stat"><div class="sl">売上債権の回収にかかる期間（全産業平均）</div><div class="sv">1.88か月</div><div class="su">財務省 法人企業統計・2022年度</div></div>
+  </div>
+  <p style="font-size:0.82rem">※時効は「放っておくと請求できなくなる」期限の目安。請求書を送っただけでは時効は止まりません（止める・リセットする手続きは弁護士・司法書士に相談）。2020年3月31日以前に発生した債権は旧法の扱いになる場合があります。回収期間の平均は業種・規模で大きく違うので、自社の「いつもの期間」と比べるのが基本です。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📊 ③ 年齢表はこう作る（架空の例・12月8日時点）</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>取引先</th><th>期日前</th><th>1〜30日遅れ</th><th>31〜60日遅れ</th><th>61日以上遅れ</th><th>合計</th></tr></thead>
+    <tbody>
+      <tr><th>A社</th><td>33万円</td><td>−</td><td>−</td><td>−</td><td>33万円</td></tr>
+      <tr><th>B社</th><td>11万円</td><td class="hi">22万円</td><td>−</td><td>−</td><td>33万円</td></tr>
+      <tr><th>C社</th><td>−</td><td>−</td><td class="hi">16.5万円</td><td class="hi">16.5万円</td><td>33万円</td></tr>
+      <tr><th>合計</th><td>44万円</td><td>22万円</td><td>16.5万円</td><td>16.5万円</td><td><b>99万円</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>合計額はどの会社も同じ33万円でも、<span class="hlo">右の列にあるほど危ない</span>。C社は2回分の入金が止まっているので、次の仕事を受ける前に必ず確認します。区分の切り方（30日ごと等）は法律の決まりではなく、管理しやすい目安です。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🚦 ④ 遅れの“年齢”ごとにやること</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">🟢</span><b>期日前</b>請求書の到着確認<br>（送りっぱなしにしない）</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🟡</span><b>期日の翌営業日</b>入金がなければ<br>やわらかい確認メール</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🟠</span><b>30日を超えたら</b>電話で事情と<br>支払予定日を聞く・記録</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">🔴</span><b>60日を超えたら</b>新しい仕事を一旦止める<br>書面で請求・専門家へ相談</div>
+  </div>
+  <div class="warn">⚠️ 最初の連絡は「うっかり」のことが多いので、責めない文面で。強い取り立ては関係を壊すだけでなく、やり方によっては法的な問題にもなります。内容証明郵便や法的手続きは弁護士・司法書士に相談しましょう。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🤝 ⑤ 与信のかけ方：金額×相手のわかり具合で決める（目安）</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🟢 少額 × よく知る相手</div><div class="mb">ふつうの後払い（月末締め翌月末払い など）でOK。</div></div>
+    <div class="mx m"><div class="mh">🔵 少額 × 初めての相手</div><div class="mb">まず小さな仕事から。1〜2回きちんと入金されたら枠を広げる。</div></div>
+    <div class="mx t"><div class="mh">🟠 高額 × よく知る相手</div><div class="mb">分割請求（着手時・中間・納品時）で、未回収が一度に膨らまないようにする。</div></div>
+    <div class="mx p"><div class="mh">🔴 高額 × 初めての相手</div><div class="mb"><b>着手金・前払い</b>をお願いする。会社の登記情報や公開情報で実在・所在地を確認。</div></div>
+  </div>
+  <div class="bignum">
+    <div class="bl">与信枠のざっくり目安（社内ルールの例。法律の基準ではありません）</div>
+    <div class="bv" style="font-size:1.15rem">1か月の取引見込み × 支払いまでの月数</div>
+    <div class="bs">例：毎月20万円・月末締め翌月末払い（最大約2か月分たまる）→ <b style="color:#c8884a">与信枠 40万円</b><br>これを超える注文が来たら「前払い・分割」を相談する合図</div>
+  </div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🪜 ⑥ 1人社長の「入金チェック」習慣 4ステップ</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text">契約・発注書・請求書に<b>支払期日</b>をはっきり書く（あいまいだと遅れを指摘できない）。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text">会計ソフトで売掛金を<b>取引先ごと</b>に記帳し、入金があったら<b>その日のうちに消込</b>。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>毎月1回（例：月初10分）</b>年齢表を作り、黄色・赤の行だけ連絡する。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">4</div><div class="f-text">決算前（期末）に<b>長く残っている売掛金を棚卸し</b>。回収見込みがない場合の扱いは12/5記事「貸倒損失」を参考に税理士へ。</div></div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🧠 ⑦ 社長のマインド：「売上」より「入金」を見る</div>
+  <p>帳簿上は黒字でも、入金が遅れると家賃や税金・社会保険料が払えず、最悪は<b>黒字倒産</b>（もうかっているのに現金が尽きる）になります。お願いしにくい「お支払いの確認」は、<span class="hl">相手のためにもなる事務連絡</span>です。「言いにくいから待つ」をやめ、ルールとして淡々と送りましょう。大口の取引先が1社に偏っている場合は、取引先の倒産に備える<b>経営セーフティ共済</b>（8/21記事）も選択肢です。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑧ 生成AIで年齢表と確認メールを作る</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例①：年齢表づくり（コピーして使えます）</div>
+    あなたは小さな会社の経理アシスタントです。下の売掛金一覧（取引先・請求日・支払期日・金額・入金済みか）をもとに、<b>今日 <span class="fill">2026-12-08</span> 時点の年齢表</b>を作ってください。区分は「期日前／1〜30日／31〜60日／61日以上遅れ」。取引先ごとの合計と、連絡が必要な行を上から並べてください。<br>
+    <span class="fill">（会計ソフトから出した一覧を貼り付け。社名は「A社」などに置き換える）</span>
+  </div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例②：確認メールの下書き</div>
+    取引先に、支払期日 <span class="fill">11月30日</span> の請求書（<span class="fill">金額</span>）の入金がまだ確認できていないことを伝える、<b>ていねいで責めない</b>メールを書いてください。行き違いの場合のおわびの一文と、入金予定日を教えてほしいお願いを入れてください。
+  </div>
+  <div class="warn">⚠️ 取引先名・口座番号などの情報は、社内ルールや利用するAIサービスの設定を確認し、必要なら伏せ字にしてから入力を。計算結果は会計ソフトの残高と必ず突き合わせ、送るメールは自分で読み直してから送りましょう。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>売上は<b>入金して完了</b>。売掛金は取引先ごとに管理し、入金日に消込。</span></li>
+    <li><span class="n">2.</span><span><b>年齢表</b>で「何日遅れか」を見える化。右の列（長い遅れ）ほど急いで対応。</span></li>
+    <li><span class="n">3.</span><span>遅れたら<b>翌営業日に確認メール→30日超で電話→60日超で新規ストップ・専門家</b>（目安）。</span></li>
+    <li><span class="n">4.</span><span>高額・初めての相手は<b>前払い・着手金・分割請求</b>で、未回収が膨らまない形に。</span></li>
+    <li><span class="n">5.</span><span>代金の請求権は<b>原則5年</b>で時効（改正民法・2020年4月1日施行）。放置は禁物。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月8日時点の現行法令・公表資料）：<br>
+    ・法務省「民法の一部を改正する法律（債権法改正）について」（2020年4月1日施行、消滅時効は権利を行使できることを知った時から5年・行使できる時から10年）：<a href="https://www.moj.go.jp/MINJI/minji06_001070000.html">https://www.moj.go.jp/MINJI/minji06_001070000.html</a><br>
+    ・e-Gov法令検索 民法（第166条 債権等の消滅時効）：<a href="https://laws.e-gov.go.jp/law/129AC0000000089">https://laws.e-gov.go.jp/law/129AC0000000089</a><br>
+    ・財務総合政策研究所「財政金融統計月報（法人企業統計年報特集）」参考資料（売上債権回転期間の定義と2022年度の全産業平均1.88か月）：<a href="https://www.mof.go.jp/pri/reference/ssc/zaimu/zaimu01_15.pdf">https://www.mof.go.jp/pri/reference/ssc/zaimu/zaimu01_15.pdf</a><br>
+    ・中小企業基盤整備機構「経営セーフティ共済（中小企業倒産防止共済制度）」：<a href="https://www.smrj.go.jp/kyosai/tkyosai/">https://www.smrj.go.jp/kyosai/tkyosai/</a><br>
+    ※本日は法務省・財務省サイトへ直接接続できず、検索結果に表示された上記資料の記載をもとにまとめています。年齢表の区分・対応の日数・与信枠の計算式は、実務でよく使われる考え方を示した<b>社内ルールの例</b>で、法律上の基準ではありません。表と例の金額はすべて架空です。時効の更新・完成猶予や経過措置の細部は原文と専門家で確認してください。<br>
+    ・関連記事：<a href="2026-12-05.html">貸倒損失と貸倒引当金（12/5）</a>、<a href="2026-08-21.html">経営セーフティ共済の基礎（8/21）</a>、<a href="2026-07-29.html">生成AIで資金繰り表を自動化（7/29）</a>、<a href="2026-09-20.html">取適法の基礎（9/20）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。取引の内容・契約条件・相手先の状況などによって、とるべき対応や結論は変わります。具体的な判断は、税理士・弁護士・司法書士・社会保険労務士などの専門家にご相談ください。本記事の制度・数値は、2026年12月時点で確認できた法令・公的機関の情報（改正民法は2020年4月1日施行、回収期間の統計は2022年度）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
