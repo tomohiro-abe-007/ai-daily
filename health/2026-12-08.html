@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-08</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 精密栄養学の基礎:遺伝子検査と行動</div>
+  <h1>健康・栄養 最新トピック 2026-12-08 ── 「あなたの遺伝子は○○型」と知ったら、食事や運動は変わる? 試験をまとめた結果を読む</h1>
+  <div class="subtitle">昨日はカフェインの分解の速さが「遺伝子の型」で変わる話をしました。では、<strong>自分の遺伝子の結果を知らされた人は、本当に生活を変えるのでしょうか?</strong> 今日は新しい論文ニュースではなく基礎回として、この問いを<strong>ランダム化比較試験(くじ引きで分けて比べる試験)</strong>とそのまとめ(メタ分析)で確かめます。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>18の研究をまとめた2016年の分析では、<strong>遺伝子にもとづくリスクを伝えても、禁煙・食事・運動に「はっきりした変化」は見られなかった</strong>(ただし研究の質は低めと評価)。</li>
+    <li>一方、遺伝子の型にあわせた食事アドバイスで、<strong>1年後に塩分を減らした人が増えた</strong>という小さな試験(138人)もある。結果は一致していない。</li>
+    <li>「遺伝子を知る=やる気が出て行動が変わる」とは<strong>限らない</strong>。行動を変えるには、続けやすい工夫やサポートが大事だと考えられている。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🧬 遺伝子にもとづくリスク</div>「あなたはこの遺伝子の型なので、○○の病気に<strong>なりやすいかもしれない</strong>」という見積もり。</div>
+    <div class="def-item"><div class="dterm">🎲 ランダム化比較試験(RCT)</div>くじ引きでグループに分けて比べる試験。<strong>原因と結果</strong>を調べるのに強い方法。</div>
+    <div class="def-item"><div class="dterm">📊 メタ分析</div>同じテーマの<strong>複数の研究の結果をまとめて</strong>、全体として効果があるかを調べる方法。</div>
+    <div class="def-item"><div class="dterm">🍽️ 精密栄養学(個別化栄養)</div>体質・遺伝子・生活などの<strong>個人差に合わせて</strong>食事を考える考え方。</div>
+    <div class="def-item"><div class="dterm">📐 オッズ比</div>2つのグループで「起こりやすさ」を比べた数字。<strong>1なら差なし</strong>、1より大きい・小さいで差を表す。</div>
+    <div class="def-item"><div class="dterm">↔️ 95%信頼区間</div>本当の値がありそうな<strong>幅</strong>。この幅が<strong>1(差なし)をまたぐ</strong>と「はっきりした差は言えない」。</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る「遺伝子を伝える」研究</h2>
+  <div class="num-row">
+    <div class="num-card blue-bg"><div class="big">18<span class="unit">研究</span></div><div class="desc">2016年のメタ分析に<br>含まれた研究の数</div></div>
+    <div class="num-card gray-bg"><div class="big">0.92</div><div class="desc">禁煙のオッズ比<br>(幅 0.63〜1.35<br>=差なし)</div></div>
+    <div class="num-card purple-bg"><div class="big">569<span class="unit">人</span></div><div class="desc">英国の試験:<br>運動量は機械で測定<br>→ 差なし</div></div>
+    <div class="num-card orange-bg"><div class="big">138<span class="unit">人</span></div><div class="desc">カナダの試験:<br>1年後、塩分で<br>差が出た</div></div>
+  </div>
+  <div class="warn"><strong>🔍 見かたのコツ:</strong>オッズ比0.92は「むしろ少し減った」ように見えますが、幅が<strong>0.63〜1.35と1をまたいでいる</strong>ので、「増えたとも減ったとも言えない」という意味です。</div>
+</div>
+
+<div class="card">
+  <h2>🔬 試験のしくみ(英国の569人の例)</h2>
+  <div class="flow">
+    <div class="flow-step">👥 健康な中年の<br>大人569人</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">🎲 くじ引きで<br>3グループに</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">① 生活アドバイスだけ<br>② ＋遺伝子のリスク<br>③ ＋体の測定のリスク</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step">📟 8週間後、<br>運動量を機械で測定</div>
+  </div>
+  <p style="font-size:.86rem">結果は、②遺伝子のリスクを伝えたグループと①アドバイスだけのグループで<strong>運動量に差なし</strong>(差 0.85 kJ/kg/日、幅 −2.07〜3.77、p=0.57)。食事・体重(自己申告)・「自分は危ない」と感じる度合いにも差は見られませんでした。一方で、<strong>不安が強くなる様子も見られなかった</strong>と報告されています。8週間という<strong>短い期間</strong>での結果です。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ 主な研究を「種類・人数」で並べる</h2>
+  <table class="ev-table">
+    <tr><th>研究</th><th>種類・人数</th><th>わかったこと</th></tr>
+    <tr><td>📊 遺伝子リスクを伝える効果のまとめ<br>(BMJ 2016)</td><td><span class="ev-badge ev-high">メタ分析</span><br>18研究(禁煙6・食事7・運動6など)</td><td>禁煙・食事・運動など<strong>どの行動にも、はっきりした効果は見られず</strong>。「なりやすい型」と言われた人と「そうでない型」と言われた人でも差ははっきりしない。心の負担(不安など)が増える影響も見られず。ただし含まれた研究は<strong>偏りの心配が大きいか不明なものが多く</strong>、証拠の質は低めと評価。</td></tr>
+    <tr><td>🏃 遺伝子 or 体の測定のリスク＋生活アドバイス<br>(英国、PLoS Med 2016)</td><td><span class="ev-badge ev-high">RCT</span><br>569人・8週間</td><td>運動量(機械で測定)・食事・体重に<strong>差なし</strong>。情報は理解されていたが、短期の行動は変わらなかった。</td></tr>
+    <tr><td>🧂 遺伝子の型にあわせた食事アドバイス<br>(カナダ、PLoS One 2014)</td><td><span class="ev-badge ev-mid">RCT・二重盲検</span><br>20〜35歳の138人(92人 vs 46人)・12か月</td><td>3か月では<strong>どの栄養素も差なし</strong>。12か月で、塩分に関する「リスク型」の人は1日の塩分(ナトリウム)が<strong>−287mg</strong>(対照は+130mg)。カフェイン・ビタミンC・砂糖では差なし(もともと目標を満たす人が多かったためかも、と著者)。<strong>食事は自己申告</strong>で、人数も少なめ。</td></tr>
+    <tr><td>🇪🇺 Food4Me<br>(欧州7か国、Int J Epidemiol 2017)</td><td><span class="ev-badge ev-high">RCT</span><br>6か月・完了1,269人</td><td>個別のアドバイスは、一般的なアドバイスより食事を改善。でも<strong>体の測定や遺伝子の情報を加えても、効果は上乗せされなかった</strong>(08-04回で詳しく紹介)。</td></tr>
+  </table>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 見方が分かれるところ</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>👍 期待する見方</h3>
+      <ul>
+        <li>カナダの試験のように、<strong>一部の栄養素では</strong>行動が変わった例がある</li>
+        <li>「自分ごと」として受け取りやすい人もいるかもしれない</li>
+        <li>伝え方や、検査後のサポートしだいで変わる可能性</li>
+      </ul>
+    </div>
+    <div class="c3-col orange"><h3>🤔 慎重な見方</h3>
+      <ul>
+        <li>まとめると<strong>はっきりした効果は見られない</strong></li>
+        <li>効果が出た試験は<strong>小規模・自己申告</strong>で、4つ調べて1つだけ差</li>
+        <li>メタ分析の著者は「行動を変えるため」という理由で遺伝子検査を使うことを<strong>支持しない</strong>と結論</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>🧠 なぜ「知る」だけでは変わりにくい?(考え方の整理)</h2>
+  <div class="flow">
+    <div class="flow-step">📄 結果を知る</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">💭「気をつけなきゃ」</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">🚧 習慣・時間・お金・<br>まわりの環境の壁</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">🍽️🏃 実際の行動</div>
+  </div>
+  <p style="font-size:.86rem">リスクを知ることは行動のきっかけにはなりえますが、<strong>それだけで十分とは限らない</strong>、と研究者のあいだでも議論されています。Food4Meの研究責任者も、個別化を広げて<strong>行動や心理の面</strong>も考える必要がある、という趣旨の見方を示しています。これは研究者の解釈で、まだ確かめている段階の話です。</p>
+</div>
+
+<div class="card">
+  <h2>🪜 遺伝子検査キットの広告を見たときのチェック</h2>
+  <ol class="step-list">
+    <li><div><strong>「何がわかる」と言っている?</strong> 「なりやすいかも」は確率の話。<strong>病気になる・ならないが決まるわけではない</strong>。</div></li>
+    <li><div><strong>その型と食事の関係は、RCTで確かめられている?</strong> 観察研究だけなら「関連」まで。</div></li>
+    <li><div><strong>「結果を知ると健康になる」証拠は?</strong> 今日見たように、<strong>知らせるだけで行動が変わる</strong>という一致した証拠はまだない。</div></li>
+    <li><div><strong>結果のあと、だれと相談できる?</strong> 医師・管理栄養士など専門家と話せるかどうかも大切。</div></li>
+  </ol>
+</div>
+
+<div class="card orange">
+  <h2>🔄 前回(12-07)とのつながり</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">🧪 12-07:しくみの個人差</div>カフェインの分解の速さは、遺伝子の型などで<strong>人によってちがう</strong>ことが測られている。</div>
+    <div class="mx-cell ng"><div class="mx-head">🧭 12-08:知ったあとの行動</div>でも、その結果を<strong>知らせるだけで生活が変わる</strong>かどうかは、試験をまとめると<strong>はっきりしない</strong>。</div>
+  </div>
+  <p style="font-size:.85rem">「個人差がある」「個人差を測れる」「測った結果を伝えると健康になる」は、それぞれ<strong>別々に確かめる必要がある</strong>段階です。精密栄養学のニュースを読むときは、どの段階の話なのかを意識してみてください。</p>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Hollands GJ, French DP, Griffin SJ, Prevost AT, Sutton S, King S, Marteau TM. The impact of communicating genetic risks of disease on risk-reducing health behaviour: systematic review with meta-analysis. <em>BMJ.</em> 2016;352:i1102. PMID: 26979548 <a href="https://pubmed.ncbi.nlm.nih.gov/26979548/">https://pubmed.ncbi.nlm.nih.gov/26979548/</a> / <a href="https://www.bmj.com/content/352/bmj.i1102">https://www.bmj.com/content/352/bmj.i1102</a></li>
+    <li>ケンブリッジ大学ニュース「No evidence that genetic tests change people's behaviour」(2016年3月)<a href="https://www.cam.ac.uk/research/news/no-evidence-that-genetic-tests-change-peoples-behaviour">https://www.cam.ac.uk/research/news/no-evidence-that-genetic-tests-change-peoples-behaviour</a></li>
+    <li>Godino JG, et al. Lifestyle Advice Combined with Personalized Estimates of Genetic or Phenotypic Risk of Type 2 Diabetes, and Objectively Measured Physical Activity: A Randomized Controlled Trial. <em>PLoS Med.</em> 2016;13(11):e1002185. DOI: 10.1371/journal.pmed.1002185 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5127499/">https://pmc.ncbi.nlm.nih.gov/articles/PMC5127499/</a></li>
+    <li>Nielsen DE, El-Sohemy A. Disclosure of genetic information and change in dietary intake: a randomized controlled trial. <em>PLoS One.</em> 2014;9(11):e112665. PMID: 25398084 <a href="https://pubmed.ncbi.nlm.nih.gov/25398084/">https://pubmed.ncbi.nlm.nih.gov/25398084/</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4232422/">https://pmc.ncbi.nlm.nih.gov/articles/PMC4232422/</a></li>
+    <li>Celis-Morales C, et al. Effect of personalized nutrition on health-related behaviour change: evidence from the Food4Me European randomized controlled trial. <em>Int J Epidemiol.</em> 2017;46(2):578-588. DOI: 10.1093/ije/dyw186. PMID: 27524815 <a href="https://pubmed.ncbi.nlm.nih.gov/27524815/">https://pubmed.ncbi.nlm.nih.gov/27524815/</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限でPubMed・学術誌の本文ページを直接開けず、学術索引・大学の発表・論文要約を検索で照合して確認しました。各研究の数字は要約に記載された値です。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。遺伝子検査を受けるかどうか、またその結果をもとに食事や運動を大きく変える前には、かかりつけ医・管理栄養士・薬剤師、必要に応じて遺伝カウンセリングの専門家など専門家に相談してください。特定の食事制限やサプリメントを自己判断で始めることは勧められません。
+</div>
+
+</div>
+</body>
+</html>
