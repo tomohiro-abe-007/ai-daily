@@ -85,13 +85,17 @@
 - スペイン語の食事の場の決まり文句(¡Que aproveche! / ¿Me pones la cuenta? / Estoy lleno)── 12-05の No, gracias, estoy lleno の発展
 - 英語の付加疑問文のイントネーション(isn't it? ↗ 確認 vs ↘ 同意を求める)とスペイン語の ¿verdad? / ¿no? ── 12-06のイントネーションの続編
 - スペイン語の驚き・共感の相づち(¡No me digas! / ¡Qué pena! / ¡Qué suerte! / ¡Qué rollo!)── 12-07の ¡Qué + 名詞! の発展
-- スペイン語の天気の言い方(Hace calor/frío/sol、Llueve/Nieva、Está nublado)── 12-07の ¡Qué calor! ¡Cómo llueve! の続編
 
 - 英語の可算・不可算名詞の見分け方(weather/advice/information/furniture は a をつけない、a piece of ~)── 12-08の What nice weather! の発展
 - 英語のほめ言葉と返し方(You look great! / I love your ~ / Thank you, that's so kind.)── 12-08の感嘆文の続編
 - スペイン語の so/such にあたる tan/tanto(Es tan bonito / Tengo tanto frío / tan...que 構文)── 12-08の So…!/Such a…! のスペイン語側
 
+- スペイン語の季節と気候の言い方(primavera/verano/otoño/invierno、En invierno hace frío、el clima と el tiempo のちがい、スペイン各地の気候差)── 12-09の天気の続編
+- スペイン語の tener + 名詞の体調表現まとめ(tener frío/calor/hambre/sed/sueño/miedo、mucho/mucha の一致)── 12-09の Tengo frío の発展
+- 英語の天気の言い方と天気予報の聞き取り(It's sunny/cloudy/windy、chance of rain、high/low、℉と℃の換算)── 12-09のスペイン語天気の英語側
+
 ## 解説済みテーマ
+- 2026-12-09: スペイン語の天気の言い方(4つの型 Hace + 名詞 calor/frío/sol/viento/fresco/buen・mal tiempo、動詞1語 Llueve/Nieva と Está lloviendo、Está nublado/despejado、Hay niebla/tormenta、mucho calor(muy にしない)、Hace frío/Tengo frío/Está frío の区別(Es frío・Soy frío は×)、¿Qué tiempo hace?、Estamos a 5 grados/bajo cero、va a llover、英語 It's cold/I'm cold との対応)── 12-07の ¡Qué calor! の続編
 - 2026-12-08: 英語の感嘆文(What a + 形容詞 + 単数名詞 / What + 複数・不可算 / How + 形容詞・副詞、a の判定フロー、How beautiful it is! の語順(疑問文にしない・後半省略可)、So…!/Such a…! への言いかえ(How↔so、What↔such)、スペイン語 qué との対応とイントネーション)── 12-07のスペイン語感嘆文の英語側
 - 2026-12-07: スペイン語の感嘆文(¡Qué + 形容詞/名詞/副詞! の3型、¡Qué + 名詞 + tan/más + 形容詞!(冠詞なし・形容詞だけ性数一致)、¡Cuánto…!(量、cuánto/a/os/as)・¡Cuánto tiempo!、¡Cómo + 動詞!、英語 What a…!/How…! との対応、¡ と qué のアクセント記号(RAE)、qué を高く最後は↘)── 12-06のイントネーションの続編
 - 2026-12-06: スペイン語のイントネーション(同じ語順で文 ↘/質問 ↗、基本3パターン ふつうの文↘・はい/いいえ質問↗・疑問詞の質問↘、ピッチ図、英語とほぼ同じルールで違いは語順入れかえの有無、聞き返しは↗、選択疑問 A↗ o B↘・列挙 A↗,B↗ y C↘・感嘆 ¡Qué…!↘、地域差(ベネズエラ下降調・ブエノスアイレス両方))── 08-02の音節拍リズム・12-05の I'm fine の声の調子の続編
