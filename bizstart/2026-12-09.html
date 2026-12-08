@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-09</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #5a3e7a 0%, #33204a 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-09(水)・経理の基礎（エバーグリーン／12/10・1/20の納付を控えた社長へ）</div>
+  <h1>🏦 1人法人スタート 最新トピック 2026-12-09<br>給料から天引きしたお金は「会社のお金」じゃない ── 預り金の管理と納付カレンダー</h1>
+  <div class="desc">自分に役員報酬を払うと、所得税・住民税・社会保険料が<b>天引き</b>されます。このお金は会社の財布に残っていても、実は<b>国・市区町村・年金機構に払うまで「一時的に預かっているだけ」</b>。今日は、この<b>預り金</b>を帳簿でどう記録し、いつ払い、どう“使い込み”を防ぐかを図で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#預り金</span><span class="htag">#源泉所得税</span><span class="htag">#住民税特別徴収</span><span class="htag">#社会保険料</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💡 ① ことばの整理</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">👜 預り金（あずかりきん）</div><div class="mb">給料から天引きして、<b>あとで国などに払うために一時的に預かっているお金</b>。帳簿では「負債（いつか払う義務）」として記録。</div></div>
+    <div class="mx t"><div class="mh">🧾 源泉所得税（げんせん）</div><div class="mb">給料を払うときに会社が<b>先に差し引いて国に納める所得税</b>（復興特別所得税を含む）。</div></div>
+    <div class="mx m"><div class="mh">🏘️ 住民税の特別徴収</div><div class="mb">社長個人の住民税を、会社が<b>給料から天引きして市区町村に払う</b>しくみ。</div></div>
+    <div class="mx p"><div class="mh">🩺 社会保険料（本人負担分）</div><div class="mb">健康保険・厚生年金の保険料のうち<b>本人が払う半分</b>。残り半分は会社負担＝「法定福利費」という経費。</div></div>
+  </div>
+  <div class="info">🧭 1人法人では「払う人（会社）」と「もらう人（社長）」が同じなので、天引きの感覚が薄れがち。でも<span class="hl">会社と社長個人は別人格</span>。預かったお金は“他人のお金”として扱うのが基本です。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔢 ② 押さえたい期限（2026年12月時点の制度）</div>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">源泉所得税（原則）</div><div class="sv">翌月10日</div><div class="su">給料を払った月の翌月10日まで</div></div>
+    <div class="stat"><div class="sl">住民税の特別徴収（原則）</div><div class="sv">翌月10日</div><div class="su">天引きした月の翌月10日まで</div></div>
+    <div class="stat"><div class="sl">社会保険料</div><div class="sv">翌月末日</div><div class="su">例：11月分は12月末まで（口座振替が一般的）</div></div>
+  </div>
+  <p style="font-size:0.84rem;margin-bottom:6px">給与の支払いを受ける人が<b>常時10人未満</b>なら、「納期の特例」で<b>半年分まとめて</b>払えます（事前の申請・承認が必要）。</p>
+  <div class="stats-row c2">
+    <div class="stat now"><div class="sl">源泉所得税の納期の特例</div><div class="sv">7/10 と 1/20</div><div class="su">1〜6月分→7月10日／7〜12月分→翌年1月20日</div></div>
+    <div class="stat now"><div class="sl">住民税の納期の特例</div><div class="sv">12/10 と 6/10</div><div class="su">6〜11月分→12月10日／12〜5月分→翌年6月10日</div></div>
+  </div>
+  <p style="font-size:0.82rem">※期限が土日祝日なら翌営業日。社会保険料に「半年まとめ払い」の特例はありません。社会保険料は、<b>今月の給料から「前月分」を天引き</b>するのが原則です（健康保険法167条・厚生年金保険法84条）。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📒 ③ 給料日の仕訳はこう書く（架空の例）</div>
+  <p>役員報酬30万円を払う月の例です。<b>金額はすべて説明用の架空の数字</b>で、実際は保険料額表・源泉徴収税額表・住民税の決定通知書で決まります。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>借方（左：費用）</th><th>金額</th><th>貸方（右：出ていく先）</th><th>金額</th></tr></thead>
+    <tbody>
+      <tr><th rowspan="4">役員報酬</th><td rowspan="4">300,000</td><td>普通預金（社長の口座へ振込）</td><td>241,550</td></tr>
+      <tr><td class="hi">預り金（社会保険料・本人分）</td><td class="hi">42,450</td></tr>
+      <tr><td class="hi">預り金（源泉所得税）</td><td class="hi">6,000</td></tr>
+      <tr><td class="hi">預り金（住民税）</td><td class="hi">10,000</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>オレンジの3行が「まだ払っていない＝預かっている」お金。会計ソフトで<span class="hlo">預り金を種類ごとに分けて（補助科目）</span>おくと、あとで残高チェックが一瞬になります。</p>
+  <div class="flow">
+    <div class="fb"><span class="ic">💴</span><b>給料日</b>天引きして<br>預り金が増える</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🏦</span><b>その日のうちに</b>天引き額を<br>納税用口座へ移す</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">📤</span><b>期限日</b>納付して<br>預り金が減る</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">✅</span><b>納付後</b>その分の預り金が<br>0になれば正解</div>
+  </div>
+  <div class="info">🧮 社会保険料を払う日の仕訳例：<b>預り金（本人分） 42,450 ＋ 法定福利費（会社負担分） 42,450 ／ 普通預金 84,900</b>（架空）。実際は会社だけが負担する子ども・子育て拠出金なども加わるため、年金機構から届く保険料額（納入告知額）と合わせます。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗓️ ④ 納期の特例を使う1人法人の「この冬」の納付カレンダー</div>
+  <div class="week">
+    <div class="day fri"><b>12/10(木)</b>住民税<br>6〜11月分</div>
+    <div class="day"><b>12月末</b>社会保険料<br>11月分</div>
+    <div class="day fri"><b>1/20(水)</b>源泉所得税<br>7〜12月分</div>
+    <div class="day"><b>2/1(月)</b>社会保険料<br>12月分 ※</div>
+    <div class="day"><b>毎月末</b>社会保険料<br>前月分</div>
+  </div>
+  <p style="font-size:0.82rem">※1月31日が日曜のため翌営業日。年末は金融機関の休業日があるので、口座振替の日付は年金機構から届く通知で確認を。源泉の納期の特例・住民税の納期の特例を<b>両方とも承認済み</b>の場合の例です（片方だけなら、そちらは毎月10日）。</p>
+  <div class="bignum">
+    <div class="bl">納期の特例を使うと、源泉所得税の預り金は最大で</div>
+    <div class="bv">6か月分</div>
+    <div class="bs">口座に“たまっていく”ので、うっかり運転資金に使いやすい。<br>だからこそ「別口座に移す」習慣が効きます。</div>
+  </div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">⚖️ ⑤ やっていいこと・ダメなこと</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>⭕ おすすめ</th><th>❌ 避けたい</th></tr></thead>
+    <tbody>
+      <tr><td>天引き額を<b>給料日に納税用口座へ移す</b></td><td>預り金を家賃や仕入れの支払いに回す（“一時借用”）</td></tr>
+      <tr><td>預り金を<b>源泉・住民税・社保に分けて</b>記帳</td><td>「預り金」1本にまとめて中身が不明になる</td></tr>
+      <tr><td>納付後に<b>残高が0（または未納分だけ）か照合</b></td><td>残高を見ずに放置し、ズレが何年も残る</td></tr>
+      <tr><td>年末調整の過不足は<b>源泉の預り金で精算</b>して記録</td><td>年末調整の還付・追加分を記帳し忘れる</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">⚠️ 期限に遅れると、源泉所得税では<b>延滞税や不納付加算税</b>、社会保険料では<b>督促や延滞金</b>の対象になることがあります。「天引きしたのに払っていない」は信用面でも重いので、遅れそうなときは早めに税務署・年金事務所・市区町村へ相談を。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔍 ⑥ 月1回5分の「預り金チェック」3ステップ</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text">会計ソフトで<b>預り金の補助科目ごとの残高</b>を見る。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text">「未納付の月数 × 毎月の天引き額」と<b>一致するか</b>計算する（例：源泉で納期の特例なら、11月末は7〜11月の5か月分）。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">3</div><div class="f-text">ズレがあれば<b>給与明細・納付書・通帳</b>を見比べて原因を特定（記帳もれ・年末調整・役員報酬の変更など）。分からなければ税理士へ。</div></div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIで「預り金照合表」を作る</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：照合表づくり（コピーして使えます）</div>
+    あなたは小さな会社の経理アシスタントです。下の<b>給与の天引き額（月ごと）</b>と<b>納付の記録</b>をもとに、源泉所得税・住民税・社会保険料（本人分）の3種類について、月ごとに「天引き額／納付額／未納残高」の表を作ってください。源泉は納期の特例（7/10・1/20）、住民税は納期の特例（12/10・6/10）、社会保険料は翌月末納付として、<b>次に払う日と金額</b>を一番上に書いてください。最後に、会計ソフトの預り金残高 <span class="fill">（残高を入力）</span> とのズレを指摘してください。<br>
+    <span class="fill">（天引き額と納付日・金額の一覧を貼り付け）</span>
+  </div>
+  <div class="warn">⚠️ 給与明細や納付書をAIに入れるときは、<b>マイナンバー・住所・口座番号は入れない</b>（金額と月だけで十分）。AIの計算は必ず会計ソフトの残高・通帳と突き合わせ、制度の期限は国税庁・年金機構・市区町村の案内で最終確認を。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：「口座残高 − 預り金」が本当の手元資金</div>
+  <p>通帳の残高が多く見えても、その中には<b>半年分の源泉所得税や住民税</b>が混ざっているかもしれません。資金繰りを考えるときは<span class="hl">「口座残高 − 預り金 − 近いうちに払う税金」</span>で見るクセを。12/10と1/20の前に、一度だけ通帳と預り金残高を並べてみましょう。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>天引きした源泉所得税・住民税・社会保険料（本人分）は<b>預り金＝預かっているだけのお金</b>。</span></li>
+    <li><span class="n">2.</span><span>期限は<b>源泉・住民税は翌月10日、社保は翌月末日</b>。10人未満なら源泉は<b>7/10・1/20</b>、住民税は<b>12/10・6/10</b>の特例あり（要申請）。</span></li>
+    <li><span class="n">3.</span><span>預り金は<b>種類ごとに補助科目</b>で分け、給料日に<b>納税用口座へ移す</b>。</span></li>
+    <li><span class="n">4.</span><span>納付後に<b>残高が合っているか月1回チェック</b>。ズレは早めに原因を探す。</span></li>
+    <li><span class="n">5.</span><span>本当の手元資金は<b>「口座残高 − 預り金」</b>で考える。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月9日時点の現行法令・公表資料）：<br>
+    ・国税庁 タックスアンサーNo.2505「源泉所得税及び復興特別所得税の納付期限と納期の特例」（原則は翌月10日、常時10人未満は1〜6月分7月10日・7〜12月分翌年1月20日。ページ表示は令和7年4月1日現在法令等）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2505.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2505.htm</a><br>
+    ・日本年金機構「厚生年金保険料等の納付」（納付期限は納付対象月の翌月末日、保険料額は毎月20日頃に通知）：<a href="https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/nofu.html">https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/nofu.html</a><br>
+    ・e-Gov法令検索 健康保険法（第167条 報酬からの保険料の控除）：<a href="https://laws.e-gov.go.jp/law/211AC0000000070">https://laws.e-gov.go.jp/law/211AC0000000070</a><br>
+    ・e-Gov法令検索 厚生年金保険法（第84条 保険料の源泉控除）：<a href="https://laws.e-gov.go.jp/law/329AC0000000115">https://laws.e-gov.go.jp/law/329AC0000000115</a><br>
+    ・e-Gov法令検索 地方税法（第321条の5 特別徴収税額の納入義務〈翌月10日〉、第321条の5の2 納期の特例〈12月10日・6月10日〉）：<a href="https://laws.e-gov.go.jp/law/325AC0000000226">https://laws.e-gov.go.jp/law/325AC0000000226</a><br>
+    ※本日は国税庁・日本年金機構のサイトへ直接接続できず、検索結果に表示された上記ページの記載と、12/3記事で確認した住民税の納期の特例の内容をもとにまとめています。仕訳の金額はすべて架空です。勘定科目名（預り金・法定福利費）や補助科目の分け方は一般的な例で、会計ソフトや顧問税理士の方針に合わせてください。<br>
+    ・関連記事：<a href="2026-12-03.html">住民税の納期の特例（12/3）</a>、<a href="2026-12-04.html">防衛特別所得税と源泉徴収（12/4）</a>、<a href="2026-11-28.html">社長自身の年末調整（11/28）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の規模・給与の支払い方・納期の特例の承認状況・自治体などによって、結論や手続きは変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。本記事の制度・期限は、2026年12月時点で確認できた法令・公的機関の情報（令和8年分の源泉徴収・令和8年度の住民税特別徴収を前提）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
