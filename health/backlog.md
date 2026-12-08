@@ -1,5 +1,10 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-09)
+
+- (12-09に「お酒は少しなら体にいい?Jカーブとフラッシング体質」基礎回として使用:Zhao ら JAMA Netw Open 2023;6(3):e236185・NASEM Review of Evidence on Alcohol and Health(2024-12)・Millwood ら Lancet 2019 PMID 30955975・GBD 2020 Alcohol Collaborators Lancet 2022;400:185-235・WHO Lancet Public Health 2023 PMID 36603913・米公衆衛生長官勧告 2025・Brooks ら PLoS Med 2009 PMID 19320537・dbSNP rs671 14KJPN・厚労省飲酒ガイドライン 2024-02-19)の続報候補 ── NASEM報告書の各結論の確かさ(certainty)の正確な区分と乳がん・大腸がんの結論、ALDH2型と食道がんの日本人コホートでのリスク倍率、ADH1B(アルコール分解の別の酵素)の型、飲酒量を減らす介入のRCT、米国食事指針2025-2030の飲酒記述。nationalacademies.org・pmc・mhlw.go.jp はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした
+- 「元飲酒者バイアス(abstainer bias)」と同型の問題を他の食品研究にも広げる回 ── 「病気で食事を変えた人」が比較群を不健康に見せる例(逆の因果)を一次資料で集められれば独立回に
+
 ## 未使用テーマ(追記:2026-12-08)
 
 - (12-08に「遺伝子リスクを伝えると行動は変わるか」基礎回として使用:Hollands ら BMJ 2016;352:i1102 PMID 26979548・Godino ら PLoS Med 2016 PMC5127499・Nielsen & El-Sohemy PLoS One 2014 PMID 25398084・Celis-Morales ら Int J Epidemiol 2017 PMID 27524815)の続報候補 ── ポリジェニックリスクスコア(多数の遺伝子をまとめた点数)を伝える新しいRCT、Hollands らのメタ分析以降の更新レビュー、遺伝カウンセリングの有無で結果が変わるか、消費者向け遺伝子検査の規制(日本の経産省・厚労省の状況)。pubmed・academic.oup.com はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした

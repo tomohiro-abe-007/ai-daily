@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-09</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ エビデンスの読み方:お酒と健康</div>
+  <h1>健康・栄養 最新トピック 2026-12-09 ── 「お酒は少しなら体にいい」は本当? 「Jカーブ」の読み方と、顔が赤くなる体質</h1>
+  <div class="subtitle">忘年会の季節です。「少し飲む人は、まったく飲まない人より長生き」という話を聞いたことはありませんか? 今日は新しい論文ニュースではなく基礎回として、この<strong>「Jカーブ」</strong>がどこまで本当なのかを、<strong>観察研究のまとめ・遺伝子を使った研究・公的機関の見解</strong>で確かめます。12-07のカフェインに続き、<strong>「分解の速さの個人差」</strong>の話も出てきます。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>「少し飲む人のほうが死亡リスクが低い」という<strong>Jカーブ</strong>は観察研究で何度も見られてきたが、<strong>「飲まない人」のグループに、病気でやめた人が混じる</strong>などのゆがみで生じた可能性が指摘されている。</li>
+    <li>107研究・約480万人をまとめた分析では、ゆがみを補正すると<strong>少量〜中程度の飲酒で死亡リスクが下がるとは言えなかった</strong>。一方、米国の学術機関の報告書は「飲まない人より死亡がやや少ないことと関連」とまとめており、<strong>見解は分かれている</strong>。</li>
+    <li>はっきりしているのは、<strong>量が増えるほどがん・高血圧・脳卒中などのリスクが上がる</strong>こと。とくに<strong>飲むと顔が赤くなる体質</strong>の人は、飲む量が同じでも食道がんのリスクが高いと報告されている。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🍺 純アルコール量</div>お酒に含まれる<strong>アルコールそのものの重さ(g)</strong>。お酒の種類がちがっても比べられる物差し。</div>
+    <div class="def-item"><div class="dterm">📈 Jカーブ</div>飲む量を横、リスクを縦にしたグラフが<strong>「J」の字</strong>の形になること。少し飲む人で一度下がり、多く飲むと上がる。</div>
+    <div class="def-item"><div class="dterm">👀 観察研究</div>人々の生活を<strong>ありのまま調べて</strong>比べる研究。「関連(相関)」はわかるが、「原因(因果)」までは言い切れない。</div>
+    <div class="def-item"><div class="dterm">🚫 「やめた人」のゆがみ</div>体をこわして<strong>お酒をやめた人</strong>が「飲まない人」に数えられると、飲まない人が<strong>実際より不健康に見えて</strong>しまう問題。</div>
+    <div class="def-item"><div class="dterm">🎲 メンデルランダム化</div>生まれつきの<strong>遺伝子の型</strong>を「自然のくじ引き」として使い、原因と結果を推し量る方法。</div>
+    <div class="def-item"><div class="dterm">🧪 アセトアルデヒド</div>アルコールが体の中で分解されるときにできる物質。<strong>DNAを傷つける</strong>働きがあり、顔が赤くなる原因にもなる。</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る「お酒と健康」</h2>
+  <div class="num-row">
+    <div class="num-card blue-bg"><div class="big">107<span class="unit">研究</span></div><div class="desc">2023年のメタ分析<br>(約480万人分)<br>→ 少量でも「得」なし</div></div>
+    <div class="num-card purple-bg"><div class="big">51<span class="unit">万人</span></div><div class="desc">中国の大規模研究<br>遺伝子で見ると<br>脳卒中は量とともに増加</div></div>
+    <div class="num-card orange-bg"><div class="big">40<span class="unit">g</span> / 20<span class="unit">g</span></div><div class="desc">厚労省:1日平均で<br>男性/女性が<br>生活習慣病リスクを高める量</div></div>
+    <div class="num-card red-bg"><div class="big">7<span class="unit">種類</span></div><div class="desc">米国の公衆衛生長官が<br>飲酒との因果関係を示した<br>がんの数(2025年)</div></div>
+  </div>
+  <div class="warn"><strong>🍶 純アルコール量の計算(厚労省の式):</strong>飲む量(ml) × 度数(%)÷100 × 0.8。たとえば<strong>5%のビール500mlで約20g</strong>。下の表は、この式で計算した目安です(実際の商品の度数で変わります)。</div>
+  <table class="ev-table">
+    <tr><th>お酒(例)</th><th>量・度数</th><th>純アルコール(計算)</th></tr>
+    <tr><td>🍺 ビール</td><td>500ml・5%</td><td><strong>約20g</strong></td></tr>
+    <tr><td>🍶 日本酒</td><td>1合(180ml)・15%</td><td><strong>約22g</strong></td></tr>
+    <tr><td>🍷 ワイン</td><td>グラス1杯(120ml)・12%</td><td><strong>約12g</strong></td></tr>
+    <tr><td>🥫 チューハイ(強め)</td><td>500ml・9%</td><td><strong>約36g</strong></td></tr>
+  </table>
+</div>
+
+<div class="card orange">
+  <h2>🌀 Jカーブが「見かけ」で生まれるしくみ(考えられている道すじ)</h2>
+  <div class="flow">
+    <div class="flow-step warn2">🏥 病気や体調不良で<br>お酒をやめる人</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">📋 調査では<br>「飲まない人」に分類</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">📉 「飲まない人」の<br>死亡率が高めに見える</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step">🍷 少し飲む人が<br>相対的に「健康」に見える</div>
+  </div>
+  <p style="font-size:.86rem">ほかにも、<strong>少し飲む人は収入や人づきあい、運動習慣などに恵まれている</strong>ことが多く、それが健康に見える理由かもしれません(交絡=別の原因がまぎれこむこと)。2023年のメタ分析の著者は、こうした分類のゆがみが、過去の「少量なら体にいい」という結果の背景にあると論じています。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ 主な研究・見解を「種類・人数」で並べる</h2>
+  <table class="ev-table">
+    <tr><th>研究・見解</th><th>種類・人数</th><th>わかったこと</th></tr>
+    <tr><td>📊 毎日の飲酒量と全死亡<br>(JAMA Netw Open 2023)</td><td><span class="ev-badge ev-mid">観察研究のメタ分析</span><br>107研究・約480万人</td><td>研究の質やゆがみを補正すると、<strong>少量〜中程度の飲酒で死亡リスクが下がるとは言えなかった</strong>。1日45g以上で死亡リスクが有意に上昇。女性では、より少ない量からリスクが上がる傾向。</td></tr>
+    <tr><td>🏛️ 米国 全米アカデミーズの報告書<br>(2024年12月公表)</td><td><span class="ev-badge ev-mid">系統的レビュー</span><br>既存のメタ分析を再評価</td><td>「まったく飲まない人に比べ、<strong>適量の飲酒は全死亡がやや低いことと関連</strong>」と結論。ただし<strong>ランダム化比較試験がなく、どの結論も「高い確かさ」には届いていない</strong>、「やめた人」のゆがみが分野全体の限界だと明記。勧告はしていない。</td></tr>
+    <tr><td>🧬 遺伝子の型を使った研究<br>(中国、Lancet 2019)</td><td><span class="ev-badge ev-high">メンデルランダム化＋観察</span><br>約51万人(うち約16万人で遺伝子解析)</td><td>遺伝子の型から予想される飲酒量が多いほど、<strong>血圧と脳卒中のリスクが一様に上昇</strong>(Jの字にならない)。心筋梗塞とははっきりした関連なし。著者は「少量で脳卒中が減るように見えるのは、主に逆の因果や交絡によるもの」と解釈。<strong>女性は飲む人が少なく、男性中心の結果</strong>。</td></tr>
+    <tr><td>🌍 世界の疾病負担研究<br>(Lancet 2022)</td><td><span class="ev-badge ev-low">統計モデルによる推計</span><br>204か国・地域</td><td><strong>年齢で結論が変わる</strong>と推計。15〜39歳では、健康への害が最も少ない量は<strong>1日0〜0.6杯</strong>(1杯=純アルコール10g)。40歳以上では心臓病などの影響でJの字の形になり、地域によって<strong>1日0.1〜1.9杯程度</strong>。</td></tr>
+    <tr><td>🏥 WHO(世界保健機関)の声明<br>(Lancet Public Health 2023年1月)</td><td><span class="ev-badge ev-mid">専門機関の見解</span></td><td>アルコールの<strong>発がん作用が始まる「境目の量」は示されていない</strong>ため、「健康にとって安全な量は決められない」とした。</td></tr>
+  </table>
+  <p style="font-size:.82rem;color:#666">※飲酒をくじ引きで割り当てて何年も追う大規模な試験は、倫理面・実務面から難しく、ほぼ観察研究や遺伝子を使った研究にたよっているのが現状です。</p>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 見方が分かれるところ</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>🙂 「少量なら害は小さい・得もあるかも」側</h3>
+      <ul>
+        <li>全米アカデミーズの報告書は、適量の飲酒と全死亡の低さに<strong>関連あり</strong>とまとめた</li>
+        <li>世界の推計でも、<strong>40歳以上</strong>ではJの字の形が出る</li>
+        <li>心筋梗塞については、遺伝子の研究でも<strong>はっきりした害は見られなかった</strong></li>
+      </ul>
+    </div>
+    <div class="c3-col red"><h3>🤔 「得は見かけかもしれない」側</h3>
+      <ul>
+        <li>ゆがみを補正したメタ分析では、<strong>少量の「得」は消えた</strong></li>
+        <li>遺伝子の研究では、脳卒中・血圧は<strong>量とともに増えるだけ</strong></li>
+        <li>WHOは、がんについて<strong>安全な量は決められない</strong>との立場</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><strong>🧭 共通して言えること:</strong>どちらの立場でも、「健康のために<strong>飲んでいない人が飲み始める</strong>」ことを勧める根拠にはなっていません。また、<strong>量が増えるほどリスクが上がる</strong>点は一致しています。</div>
+</div>
+
+<div class="card purple">
+  <h2>🧬 精密栄養学の視点:「顔が赤くなる」体質</h2>
+  <div class="flow">
+    <div class="flow-step">🍺 アルコール</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">🧪 アセトアルデヒド<br>(DNAを傷つける)</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">🔧 ALDH2という酵素が<br>分解する</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step">💧 酢酸(害は小さい)</div>
+  </div>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">✅ ALDH2がよく働く型</div>アセトアルデヒドが<strong>すばやく分解</strong>される。顔は赤くなりにくい。</div>
+    <div class="mx-cell ng"><div class="mx-head">⚠️ ALDH2が働きにくい型</div>アセトアルデヒドが<strong>たまりやすく</strong>、顔が赤くなる・どきどきする。<strong>飲む人では</strong>食道がん(扁平上皮がん)のリスクが高いと報告。</div>
+  </div>
+  <ul style="font-size:.86rem;padding-left:1.4em">
+    <li>2009年の総説(PLoS Medicine)は、東アジアの人の<strong>約3分の1</strong>が飲酒で顔が赤くなる反応を示し、それが食道がんリスクの手がかりになると指摘。医師は「飲むと顔が赤くなったことがあるか」を<strong>聞くだけで目安がつく</strong>としている。なお、<strong>飲まない人では</strong>この型による食道がんリスクの差は見られないとされる。</li>
+    <li>日本人約2万8千人の遺伝子データ(14KJPN)では、働きにくい型の遺伝子の頻度は<strong>約19%</strong>。ここから計算すると、この型を<strong>1本以上もつ人は約3人に1人強</strong>になります(遺伝の法則にもとづく概算)。</li>
+    <li>「飲み続けたら赤くならなくなった」という人もいますが、体質そのものが変わったわけではないと考えられており、<strong>リスクが消えたとは言えません</strong>。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>🪜 年末の「お酒のニュース」を見たときのチェック</h2>
+  <ol class="step-list">
+    <li><div><strong>比べている「飲まない人」は誰?</strong> 「生涯飲まない人」か「やめた人」も含むか。ここで結果が大きく変わる。</div></li>
+    <li><div><strong>研究の種類は?</strong> 観察研究なら「関連」まで。くじ引きの試験はほぼ存在しない。</div></li>
+    <li><div><strong>どの病気の話?</strong> 心臓病・脳卒中・がん・けがでは、量との関係の形がちがう。</div></li>
+    <li><div><strong>年齢・性別・体質は?</strong> 若い人・女性・顔が赤くなる人では、同じ量でも影響が大きい可能性。</div></li>
+    <li><div><strong>「量」は純アルコールで何g?</strong> 「1杯」の大きさは国や研究によってちがう。</div></li>
+  </ol>
+  <p style="font-size:.85rem">厚労省のガイドライン(2024年2月公表)は、<strong>年齢・性別・体質によって影響が異なる</strong>ことや、短時間に大量に飲む「一時多量飲酒」の危険にも注意を呼びかけています。</p>
+</div>
+
+<div class="card orange">
+  <h2>🔄 12-07(カフェイン)とのつながり</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">☕ 12-07:カフェイン</div>分解の速さ(CYP1A2)の個人差で、<strong>同じ1杯でも効き方がちがう</strong>可能性。</div>
+    <div class="mx-cell ng"><div class="mx-head">🍺 12-09:アルコール</div>分解の速さ(ALDH2)の個人差で、<strong>同じ量でも体への負担がちがう</strong>可能性。こちらは「顔が赤くなるか」で目安がつく。</div>
+  </div>
+  <p style="font-size:.85rem">「平均的な人の適量」は、<strong>あなたにとっての適量とは限らない</strong>──これが精密栄養学の基本の考え方です。ただし、体質に合わせた「安全な量」が科学的に決まっているわけではありません。</p>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Zhao J, Stockwell T, et al. Association Between Daily Alcohol Intake and Risk of All-Cause Mortality: A Systematic Review and Meta-analyses. <em>JAMA Netw Open.</em> 2023;6(3):e236185. DOI: 10.1001/jamanetworkopen.2023.6185 <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2802963">https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2802963</a></li>
+    <li>National Academies of Sciences, Engineering, and Medicine. <em>Review of Evidence on Alcohol and Health.</em> 2025(2024年12月公表). <a href="https://www.nationalacademies.org/read/28582/chapter/1">https://www.nationalacademies.org/read/28582/chapter/1</a> / 発表:<a href="https://www.nationalacademies.org/news/2024/12/new-report-reviews-evidence-on-moderate-alcohol-consumption-and-health-impacts">https://www.nationalacademies.org/news/2024/12/new-report-reviews-evidence-on-moderate-alcohol-consumption-and-health-impacts</a></li>
+    <li>Millwood IY, et al. Conventional and genetic evidence on alcohol and vascular disease aetiology: a prospective study of 500 000 men and women in China. <em>Lancet.</em> 2019;393. PMID: 30955975 <a href="https://pubmed.ncbi.nlm.nih.gov/30955975/">https://pubmed.ncbi.nlm.nih.gov/30955975/</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6497989/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6497989/</a></li>
+    <li>GBD 2020 Alcohol Collaborators (Bryazka D, et al.). Population-level risks of alcohol consumption by amount, geography, age, sex, and year. <em>Lancet.</em> 2022;400:185-235. DOI: 10.1016/S0140-6736(22)00847-9 <a href="https://www.healthdata.org/research-article/population-level-risks-alcohol-consumption-amount-geography-age-sex-and-year">https://www.healthdata.org/research-article/population-level-risks-alcohol-consumption-amount-geography-age-sex-and-year</a></li>
+    <li>WHO欧州事務局ほか. Health and cancer risks associated with low levels of alcohol consumption. <em>Lancet Public Health.</em> 2023;8(1):e6-e7. PMID: 36603913 <a href="https://pubmed.ncbi.nlm.nih.gov/36603913/">https://pubmed.ncbi.nlm.nih.gov/36603913/</a> / WHO欧州事務局 2023-01-04:<a href="https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health">https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health</a></li>
+    <li>U.S. Surgeon General. Alcohol and Cancer Risk: The U.S. Surgeon General's Advisory. 2025. <a href="https://www.hhs.gov/surgeongeneral/priorities/alcohol-cancer/index.html">https://www.hhs.gov/surgeongeneral/priorities/alcohol-cancer/index.html</a> / PMID: 40367254</li>
+    <li>Brooks PJ, Enoch MA, Goldman D, Li TK, Yokoyama A. The Alcohol Flushing Response: An Unrecognized Risk Factor for Esophageal Cancer from Alcohol Consumption. <em>PLoS Med.</em> 2009;6(3):e1000050. PMID: 19320537 <a href="https://pubmed.ncbi.nlm.nih.gov/19320537/">https://pubmed.ncbi.nlm.nih.gov/19320537/</a></li>
+    <li>NCBI dbSNP rs671(ALDH2)、14KJPN(日本人28,258人)の頻度データ <a href="https://www.ncbi.nlm.nih.gov/snp/rs671">https://www.ncbi.nlm.nih.gov/snp/rs671</a></li>
+    <li>厚生労働省「健康に配慮した飲酒に関するガイドライン」(2024年2月19日公表) <a href="https://www.mhlw.go.jp/stf/newpage_38541.html">https://www.mhlw.go.jp/stf/newpage_38541.html</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限でPubMed・学術誌・厚労省などの本文ページを直接開けず、学術索引・公的機関の発表・論文要約を検索で照合して確認しました。各研究の数字は要約・公式発表に記載された値です。お酒ごとの純アルコール量は、厚労省の計算式で当記事が計算した目安です。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。お酒は薬との飲み合わせや持病に影響することがあります。飲酒量を見直したいとき、飲酒について不安があるときは、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。20歳未満の飲酒は法律で禁じられています。妊娠中・授乳中の方は飲酒を控えるよう公的機関から求められています。
+</div>
+
+</div>
+</body>
+</html>
