@@ -1,5 +1,10 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-10)
+
+- (12-10に「食後の軽い歩行と血糖」基礎回として使用:Dunstan ら Diabetes Care 2012 PMID 22374636・Reynolds ら Diabetologia 2016 PMID 27747394・Buffey ら Sports Med 2022 PMID 35147898・ADA 声明 Colberg ら Diabetes Care 2016 PMID 27926890)の続報候補 ── 食後の歩行を数か月続けたRCT(HbA1c・体重への影響)、歩き始めるタイミング(食後すぐ vs 30分後)の比較試験、健康な若い人・やせ型での効果、筋トレ型の休けい(椅子スクワットなど)との比較、ADA診療基準2026年版での座位中断の記述。pubmed・pmc・diabetesjournals はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした
+- ヨウ素(海藻)と甲状腺 ── 日本人は海藻からの摂取が多く、とりすぎと甲状腺機能の関係・妊娠中の注意が論点。日本人の食事摂取基準2025年版でヨウ素の指標の考え方が変更された(研究班報告)とされ、推奨量・耐容上限量の最新値は原典(mhlw.go.jp)での確認が必要。NIH ODS ファクトシートもネットワーク制限で未確認
+
 ## 未使用テーマ(追記:2026-12-09)
 
 - (12-09に「お酒は少しなら体にいい?Jカーブとフラッシング体質」基礎回として使用:Zhao ら JAMA Netw Open 2023;6(3):e236185・NASEM Review of Evidence on Alcohol and Health(2024-12)・Millwood ら Lancet 2019 PMID 30955975・GBD 2020 Alcohol Collaborators Lancet 2022;400:185-235・WHO Lancet Public Health 2023 PMID 36603913・米公衆衛生長官勧告 2025・Brooks ら PLoS Med 2009 PMID 19320537・dbSNP rs671 14KJPN・厚労省飲酒ガイドライン 2024-02-19)の続報候補 ── NASEM報告書の各結論の確かさ(certainty)の正確な区分と乳がん・大腸がんの結論、ALDH2型と食道がんの日本人コホートでのリスク倍率、ADH1B(アルコール分解の別の酵素)の型、飲酒量を減らす介入のRCT、米国食事指針2025-2030の飲酒記述。nationalacademies.org・pmc・mhlw.go.jp はネットワーク制限で本文未確認。当日は直近7日の新着で一次情報つきの未掲載研究が見つからず基礎回とした
