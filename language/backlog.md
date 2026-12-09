@@ -92,9 +92,11 @@
 
 - スペイン語の季節と気候の言い方(primavera/verano/otoño/invierno、En invierno hace frío、el clima と el tiempo のちがい、スペイン各地の気候差)── 12-09の天気の続編
 - スペイン語の tener + 名詞の体調表現まとめ(tener frío/calor/hambre/sed/sueño/miedo、mucho/mucha の一致)── 12-09の Tengo frío の発展
-- 英語の天気の言い方と天気予報の聞き取り(It's sunny/cloudy/windy、chance of rain、high/low、℉と℃の換算)── 12-09のスペイン語天気の英語側
+- 英語の天気の会話での使い方(small talk:Nice day, isn't it? / Lovely weather / It's freezing!、英国人と天気の話)── 12-10の続編
+- スペイン語の天気予報の聞き取り(chubascos/nubes y claros/máxima・mínima/probabilidad de lluvia、AEMETの用語)── 12-10の英語予報回の逆向きブリッジ
 
 ## 解説済みテーマ
+- 2026-12-10: 英語の天気の言い方と天気予報の聞き取り(天気の it と It's + 形容詞/-ing/It's a ~ day の3型、名詞+y で形容詞 sunny/cloudy/windy/foggy、It's raining/rainy/rain の区別(It's rain・It's sunning は×)、予報の high/low/chance of showers/partly cloudy、NWSの降水確率の定義、℉→℃(−32×5/9)と目安(−30÷2)、スペイン語 Hace/Está/Hay との対応)── 12-09のスペイン語天気の英語側
 - 2026-12-09: スペイン語の天気の言い方(4つの型 Hace + 名詞 calor/frío/sol/viento/fresco/buen・mal tiempo、動詞1語 Llueve/Nieva と Está lloviendo、Está nublado/despejado、Hay niebla/tormenta、mucho calor(muy にしない)、Hace frío/Tengo frío/Está frío の区別(Es frío・Soy frío は×)、¿Qué tiempo hace?、Estamos a 5 grados/bajo cero、va a llover、英語 It's cold/I'm cold との対応)── 12-07の ¡Qué calor! の続編
 - 2026-12-08: 英語の感嘆文(What a + 形容詞 + 単数名詞 / What + 複数・不可算 / How + 形容詞・副詞、a の判定フロー、How beautiful it is! の語順(疑問文にしない・後半省略可)、So…!/Such a…! への言いかえ(How↔so、What↔such)、スペイン語 qué との対応とイントネーション)── 12-07のスペイン語感嘆文の英語側
 - 2026-12-07: スペイン語の感嘆文(¡Qué + 形容詞/名詞/副詞! の3型、¡Qué + 名詞 + tan/más + 形容詞!(冠詞なし・形容詞だけ性数一致)、¡Cuánto…!(量、cuánto/a/os/as)・¡Cuánto tiempo!、¡Cómo + 動詞!、英語 What a…!/How…! との対応、¡ と qué のアクセント記号(RAE)、qué を高く最後は↘)── 12-06のイントネーションの続編
