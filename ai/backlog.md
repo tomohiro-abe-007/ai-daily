@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-10: 偽Claude Codeスキル TrojanPony/MopsStealer（AIR Security調べ・2026年11月26日時点で487リポジトリと報道・感染台数は未公表・二次報道のみ・Notebookcheck/Daily Security Review/Let's Data Science・公式で要確認）
 - 2026-12-09: EU AI法 ヌーディファイア（同意なき性的画像生成AI）禁止（2026年5月7日に暫定合意と報道・欧州議会が賛成423/反対57/棄権174で承認と報道・開始は2026年12月2日とTech Policy Press・各国の執行権限は不足と指摘・実際の運用は未確認・公式サイト接続不可のため検索要約のみ・官報等で要確認）
 - 2026-12-07: Google Search Console 生成AIパフォーマンスレポート（2026年6月3日公開と報道・データは5月18日分から・当初は表示回数のみ/クリック・CTR追加は資料で差・AI除外設定はテスト扱いの資料あり・公式ページは接続不可のため検索要約のみ・公式で要確認）
 - 2026-12-05: Oxford「2026年の言葉」slopaganda（12月1日付報道・AI生成の低品質な宣伝・使用が約1,300%増と報道・他辞書はCambridge「human」/Collins「mogging」・The Next Web/Gizmodo/Mental Floss検索要約のみ・公式で要確認）
@@ -238,3 +239,5 @@
 - 候補: Anthropic FlashProve（AIの推論過程を暗号学的に証明する技術と報道・要一次確認）／ Google TPU 8tx・8i Max は2027年提供予定との報道あり（要確認）
 - 候補: Isaac Lab 3.0、Liquid AI d1.2 など上記候補に加え、AI Overviews の「根拠なし主張が約11%」とする調査（MarketingProfs 2026年11月13日週の要約・一次確認未）
 - 候補: NeurIPS 2026（シドニー・12月6〜12日と報道・要一次確認） ／ ~~EU AI Act 非同意の性的画像禁止~~ ← 2026-12-09 解説済み（高リスク規則の延期日程は未着手）
+
+- Anthropic が次の大型トレーニングを延期、OpenAI が Apple に反訴、Amazon がAIオフィスアプリ発表（2026年12月1〜7日のまとめ記事の記述・裏付け未確認）
