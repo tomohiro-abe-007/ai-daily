@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-10</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #8a3a2e 0%, #4e1d16 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-10(木)・税務の基礎（エバーグリーン／1月20日の源泉所得税の納付を控えた社長へ）</div>
+  <h1>⏰ 1人法人スタート 最新トピック 2026-12-10<br>源泉所得税を払い忘れたらどうなる？ ── 「不納付加算税」と「延滞税」の基礎</h1>
+  <div class="desc">納期の特例を使っている会社は、<b>2027年1月20日(水)</b>に7〜12月分の源泉所得税をまとめて払います。半年に1回だと、つい忘れがち。もし遅れたら何が起きるのか、<b>「1日でも遅れたら10%」なのか</b>、<b>すぐ気づいて払えばどうなるのか</b>を、図と計算例で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#源泉所得税</span><span class="htag">#不納付加算税</span><span class="htag">#延滞税</span><span class="htag">#納期の特例</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💡 ① ことばの整理</div>
+  <div class="matrix">
+    <div class="mx t"><div class="mh">🧾 源泉所得税（げんせんしょとくぜい）</div><div class="mb">社長への役員報酬や、税理士・デザイナー（個人）への報酬から<b>会社が先に差し引いて、国に納める所得税</b>（復興特別所得税を含む）。</div></div>
+    <div class="mx k"><div class="mh">📅 法定納期限（ほうていのうきげん）</div><div class="mb">法律で決まった<b>払う締め切り日</b>。原則は翌月10日、納期の特例なら<b>7月10日・1月20日</b>。</div></div>
+    <div class="mx p"><div class="mh">🟥 不納付加算税（ふのうふかさんぜい）</div><div class="mb">源泉所得税を締め切りまでに払わなかったときの<b>“ペナルティの税金”</b>。遅れた税額に一定の割合をかけて計算。</div></div>
+    <div class="mx m"><div class="mh">⏳ 延滞税（えんたいぜい）</div><div class="mb">遅れた<b>日数に応じてかかる“利息のような税金”</b>。遅れるほど増える。</div></div>
+  </div>
+  <div class="info">🧭 ポイントは<span class="hl">「罰金型（不納付加算税）」と「利息型（延滞税）」の2種類</span>があること。不納付加算税は<b>払い方（自分で気づいたか・税務署に言われたか）</b>で割合が変わり、延滞税は<b>日数</b>で増えます。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔢 ② 不納付加算税の割合（国税通則法67条）</div>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">税務署から告知を受けて払った<br>（調査で指摘された後など）</div><div class="sv">10%</div><div class="su">原則の割合</div></div>
+    <div class="stat now"><div class="sl">告知の前に<br>自分で気づいて払った</div><div class="sv">5%</div><div class="su">自主納付で軽くなる</div></div>
+    <div class="stat"><div class="sl">1か月以内に自主納付<br>＋一定の要件を満たす</div><div class="sv">0円</div><div class="su">課されない</div></div>
+  </div>
+  <p style="font-size:0.84rem">「0円」になる要件をやさしく言うと、<b>①法定納期限から1か月以内に、告知の前に自分で払った</b>こと、<b>②過去1年ほどの間に源泉所得税で告知を受けるなどの遅れがなく、期限内に払う意思があったと認められる</b>こと、の両方です（国税通則法67条3項・同法施行令27条の2。細かい要件は原文で確認を）。</p>
+  <div class="info">✅ ほかにも、<b>遅れたことに「正当な理由」がある場合</b>は課されません。また、計算した加算税が<b>5,000円未満なら課されません</b>（国税通則法119条4項）。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗺️ ③ 「気づいた日」で結果が変わる ── 判断フロー</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text">期限（例：<b>1/20</b>）までに払えた？ → <b>はい</b>なら何もかからない🎉</div></div>
+  <div class="f-arrow">↓ いいえ</div>
+  <div class="f-step"><div class="f-num opt">2</div><div class="f-text">税務署から<b>告知（「払ってください」という正式な通知）</b>や調査の連絡を受ける前に、自分で払った？ → <b>いいえ</b>なら<b>不納付加算税10%</b></div></div>
+  <div class="f-arrow">↓ はい（自主納付）</div>
+  <div class="f-step"><div class="f-num opt">3</div><div class="f-text">法定納期限から<b>1か月以内</b>に払い、過去1年ほど遅れがない？ → <b>はい</b>なら<b>不納付加算税なし</b></div></div>
+  <div class="f-arrow">↓ いいえ</div>
+  <div class="f-step"><div class="f-num now">4</div><div class="f-text"><b>不納付加算税5%</b>（自主納付の軽減）</div></div>
+  <div class="warn">⚠️ どのルートでも、遅れた日数分の<b>延滞税</b>は別にかかる可能性があります（加算税が0円でも延滞税は別もの）。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📈 ④ 延滞税の割合（令和8年＝2026年1月1日〜12月31日の期間）</div>
+  <div class="stats-row c2">
+    <div class="stat now"><div class="sl">納期限の翌日から<br>2か月以内</div><div class="sv">年2.8%</div><div class="su">本来の年7.3%より低い特例の割合</div></div>
+    <div class="stat"><div class="sl">2か月を<br>超えた部分</div><div class="sv">年9.1%</div><div class="su">本来の年14.6%より低い特例の割合</div></div>
+  </div>
+  <div class="bignum">
+    <div class="bl">2か月を超えると、延滞税の割合は</div>
+    <div class="bv">約3.3倍</div>
+    <div class="bs">年2.8% → 年9.1%（令和8年の割合）。<br>「遅れたら、せめて2か月以内に」が鉄則です。</div>
+  </div>
+  <p style="font-size:0.82rem">※延滞税の割合は<b>毎年見直されます</b>。令和4年〜令和7年は年2.4%／年8.7%でした。<b>2027年1月20日の期限に遅れた場合は「令和9年の割合」</b>が使われるため、国税庁タックスアンサーNo.9205で最新の割合を確認してください。延滞税の計算には端数処理などのルールもあります。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🧮 ⑤ 計算例で比べる（7〜12月分の源泉所得税 12万円・架空）</div>
+  <p>社長への役員報酬から毎月2万円を天引き → 半年で<b>12万円</b>を1/20に払う予定だった会社の例です。<b>延滞税は令和8年の割合（年2.8%・9.1%）で計算した目安</b>で、実際の金額とは異なることがあります。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>ケース</th><th>不納付加算税</th><th>延滞税（目安）</th><th>合計の目安</th></tr></thead>
+    <tbody>
+      <tr><th>A：10日遅れ・自分で気づいて払った（過去1年遅れなし）</th><td class="hi">0円</td><td>約92円<br><span style="font-size:0.72rem">12万×2.8%×10/365</span></td><td class="hi">ほぼ0円</td></tr>
+      <tr><th>B：45日遅れ・自分で気づいて払った</th><td>6,000円<br><span style="font-size:0.72rem">12万×5%</span></td><td>約414円<br><span style="font-size:0.72rem">12万×2.8%×45/365</span></td><td>約6,400円</td></tr>
+      <tr><th>C：税務署の告知を受けてから払った</th><td>12,000円<br><span style="font-size:0.72rem">12万×10%</span></td><td>日数に応じて加算</td><td>12,000円＋α</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="flow">
+    <div class="fb me"><span class="ic">😌</span><b>A</b>すぐ気づけば<br>ほぼノーダメージ</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">😓</span><b>B</b>1か月を過ぎると<br>5%がかかる</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">😱</span><b>C</b>言われてからだと<br>倍の10%</div>
+  </div>
+  <div class="info">🧠 金額だけでなく、<b>「天引きしたのに払っていない」状態は信用にも響く</b>ことを覚えておきましょう。気づいたら<b>1日でも早く、告知を待たずに</b>払うのが一番の対策です。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🛡️ ⑥ 遅れないための3つのしくみ</div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span><span><b>カレンダーに「7/10・1/20」を毎年くり返しで登録</b>し、1週間前にも通知を入れる（納期の特例を使う会社）。</span></li>
+    <li><span class="ck">✔</span><span><b>e-Taxの「ダイレクト納付」</b>（事前に登録した口座から引き落とす国税庁のしくみ）を使えば、税務署や銀行に行かなくても払える。</span></li>
+    <li><span class="ck">✔</span><span><b>天引き額は給料日に納税用口座へ移す</b>（<a href="2026-12-09.html">12/9記事</a>の預り金管理）。「お金が足りなくて払えない」を防ぐ。</span></li>
+    <li><span class="ck-bad">✘</span><span>「納付税額が0円の月があるから」と<b>所得税徴収高計算書（納付書）を出さない</b>のは要注意。0円のときの扱いは税務署・顧問税理士に確認を。</span></li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIで「遅れたときの対応メモ」と「納付リマインダー」を作る</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：納付スケジュールとチェックリスト（コピーして使えます）</div>
+    あなたは小さな会社の経理アシスタントです。当社は源泉所得税の<b>納期の特例</b>を使っています。次の情報をもとに、<b>①2027年の源泉所得税の納付日（7/10・1/20）と、その1週間前のリマインド日</b>、<b>②毎月の天引き額の合計から見込んだ納付予定額</b>、<b>③期限に遅れたことに気づいたときにやること（自分ですぐ払う・税務署や税理士に相談する、など）のチェックリスト</b>を、表にまとめてください。延滞税や加算税の割合は書かず、「国税庁の最新情報で確認」と書いてください。<br>
+    <span class="fill">（月ごとの源泉所得税の天引き額を入力）</span>
+  </div>
+  <div class="warn">⚠️ 延滞税・加算税の<b>割合や要件はAIに覚えさせた数字を信用しない</b>こと（年によって変わります）。最終確認は国税庁のタックスアンサーで。マイナンバー・口座番号はAIに入力しないでください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：「ミスはゼロにできない、だから“早く気づく”しくみを」</div>
+  <p>1人法人では、経理の担当も社長自身。どんなに気をつけても、うっかりはゼロになりません。大事なのは<span class="hl">「遅れないこと」と同じくらい「遅れたらすぐ気づいて、自分から直すこと」</span>。今日の表で見たとおり、<b>自分で早く直すほど負担は小さく</b>なります。1/20の1週間前に、預り金の残高と納付書を一度そろえておきましょう。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>源泉所得税の遅れには<b>不納付加算税（罰金型）</b>と<b>延滞税（利息型）</b>の2種類がある。</span></li>
+    <li><span class="n">2.</span><span>不納付加算税は<b>告知後10%／自主納付5%／1か月以内の自主納付＋要件で0円</b>。</span></li>
+    <li><span class="n">3.</span><span>延滞税は令和8年の期間で<b>2か月以内 年2.8%・2か月超 年9.1%</b>。割合は毎年見直し。</span></li>
+    <li><span class="n">4.</span><span>納期の特例の会社は<b>1月20日・7月10日</b>を毎年カレンダー登録＋ダイレクト納付で対策。</span></li>
+    <li><span class="n">5.</span><span>遅れに気づいたら<b>告知を待たず、1日でも早く自分で払う</b>。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月10日時点の現行法令・公表資料。延滞税の割合は令和8年1月1日〜12月31日の期間）：<br>
+    ・国税庁 タックスアンサーNo.9205「延滞税について」（令和8年1月1日〜12月31日：2か月以内 年2.8%・2か月超 年9.1%、令和4〜7年は年2.4%・年8.7%）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9205.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9205.htm</a><br>
+    ・国税庁 タックスアンサーNo.2505「源泉所得税及び復興特別所得税の納付期限と納期の特例」（原則翌月10日、納期の特例は7月10日・翌年1月20日）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2505.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2505.htm</a><br>
+    ・e-Gov法令検索 国税通則法（第67条 不納付加算税〈10%・告知前の自主納付は5%・1か月以内の自主納付等の不適用〉、第119条4項 加算税5,000円未満の切捨て、第60条 延滞税）：<a href="https://laws.e-gov.go.jp/law/337AC0000000066">https://laws.e-gov.go.jp/law/337AC0000000066</a><br>
+    ・e-Gov法令検索 国税通則法施行令（第27条の2 期限内納付の意思があったと認められる場合）：<a href="https://laws.e-gov.go.jp/law/337CO0000000135">https://laws.e-gov.go.jp/law/337CO0000000135</a><br>
+    ※本日は国税庁のサイトへ直接接続できず、検索結果に表示された国税庁ページの記載と、税理士事務所等の解説（国税通則法67条の要件の説明）を照らし合わせてまとめています。計算例の金額はすべて架空で、延滞税は令和8年の割合による単純計算の目安です（実際は端数処理等があり、2027年の遅れには令和9年の割合が適用されます）。<br>
+    ・関連記事：<a href="2026-12-09.html">預り金の管理と納付カレンダー（12/9）</a>、<a href="2026-12-04.html">防衛特別所得税と源泉徴収（12/4）</a>、<a href="2026-12-03.html">住民税の納期の特例（12/3）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。遅れた理由・過去の納付状況・税務署とのやり取りなど、会社の状況によって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。本記事の制度・割合は、2026年12月時点で確認できた法令・公的機関の情報（延滞税の割合は令和8年＝2026年の期間）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
