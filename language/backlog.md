@@ -78,7 +78,6 @@
 
 - 英語の「遠回しな No」を聞き取る(I'll think about it / That's an interesting idea / I'm not sure... など英米の婉曲表現)── 12-03の続編
 - スペイン語の caer bien / caer mal(人を「好き・苦手」と言う、Me cae bien tu hermano)── 12-04の me + 動詞の続編
-- スペイン語の体の痛み・病院で症状を伝える(Me duele.../Tengo fiebre/Estoy resfriado、farmacia で薬を頼む)── 12-04の doler の発展
 - スペイン語の parecer(Me parece bien/¿Qué te parece?、意見を聞く・言う)── 12-04の me + 動詞の続編
 - 英語の Can I help you? への返事(I'm just looking / I'm looking for... / Do you have this in...?)── 12-05の続編、お店での受け答え
 - スペイン語のお店での声かけと返事(¿Le puedo ayudar? / Solo estoy mirando / ¿Lo tiene en otra talla?)── 12-05の続編、英語版と対になる
@@ -94,6 +93,11 @@
 - スペイン語の tener + 名詞の体調表現まとめ(tener frío/calor/hambre/sed/sueño/miedo、mucho/mucha の一致)── 12-09の Tengo frío の発展
 - 英語の天気の会話での使い方(small talk:Nice day, isn't it? / Lovely weather / It's freezing!、英国人と天気の話)── 12-10の続編
 - スペイン語の天気予報の聞き取り(chubascos/nubes y claros/máxima・mínima/probabilidad de lluvia、AEMETの用語)── 12-10の英語予報回の逆向きブリッジ
+
+- 英語で病院・薬局に行く(I have a sore throat / I feel dizzy / over-the-counter / prescription、米英の薬局 pharmacy・chemist の違い)── 12-11のスペイン語版の逆向きブリッジ
+- スペイン語の病院の予約と受付(pedir cita / centro de salud / tarjeta sanitaria / urgencias)── 12-11の続編、スペイン生活の実用
+- スペイン語の薬の説明を読む(cada ocho horas / en ayunas / después de las comidas / comprimido・jarabe)── 12-11の薬局の続編
+- スペイン語の「ニセの友だち」まとめ(constipado/embarazada/éxito/carpeta/librería)── 12-11の constipado の発展
 
 ## 解説済みテーマ
 - 2026-12-10: 英語の天気の言い方と天気予報の聞き取り(天気の it と It's + 形容詞/-ing/It's a ~ day の3型、名詞+y で形容詞 sunny/cloudy/windy/foggy、It's raining/rainy/rain の区別(It's rain・It's sunning は×)、予報の high/low/chance of showers/partly cloudy、NWSの降水確率の定義、℉→℃(−32×5/9)と目安(−30÷2)、スペイン語 Hace/Está/Hay との対応)── 12-09のスペイン語天気の英語側
@@ -292,3 +296,5 @@
 - 2026-11-05: スペイン語のcuyo(whoseに当たる所有の関係詞、持ち物の性数に合わせる)── 07-29のque/quienの発展
 - 2026-11-13: 英語のスペル伝達(A as in Apple)とスペイン語の文字名(hache, jota, eñe, ye)
 - 2026-11-14: スペイン語の señor/señora・don/doña(敬称・呼びかけ)── 08-03の続編
+
+- 2026-12-11: スペイン語で体調を伝える(Me duele/Tengo fiebre/Estoy resfriado の3つの型、体の部位、¿Desde cuándo?、薬局 Necesito algo para…、当番薬局・112、constipado のニセの友だち)── 12-04の doler の発展
