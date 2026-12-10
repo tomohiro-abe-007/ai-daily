@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-11</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #3e6b4f 0%, #1f3a2a 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-11(金)・経理と税務の基礎（エバーグリーン／自宅の一部を会社の事務所にしている社長へ）</div>
+  <h1>🏡 1人法人スタート 最新トピック 2026-12-11<br>自宅の一部を会社に貸すときの「家賃」の決め方 ── 会社・社長それぞれの税金</h1>
+  <div class="desc">1人法人では、<b>社長の持ち家の1部屋を会社の事務所</b>にして、会社から社長へ家賃を払う形がよくあります。会社にとっては経費、社長にとっては<b>「不動産所得（ふどうさんしょとく）」</b>という収入になります。<b>家賃はいくらが妥当か</b>、<b>契約書はどう作るか</b>、<b>社長の確定申告は必要か</b>を、図と計算例で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#自宅兼事務所</span><span class="htag">#地代家賃</span><span class="htag">#不動産所得</span><span class="htag">#按分</span><span class="htag">#インボイス</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💡 ① まず全体のしくみ ── お金と税金の流れ</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">🏢</span><b>会社</b>家賃を払う<br>→ <b>経費（地代家賃）</b>になる</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">💴</span><b>家賃</b>例：月3万円<br>（契約書で決めた額）</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🙋</span><b>社長個人</b>家賃を受け取る<br>→ <b>不動産所得</b>になる</div>
+  </div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">📐 按分（あんぶん）</div><div class="mb">家全体のうち<b>会社が使う部分の割合</b>で分けること。床面積の割合で分けるのが一般的。</div></div>
+    <div class="mx t"><div class="mh">🏠 不動産所得</div><div class="mb">家や土地を貸して得たもうけ。<b>家賃収入 − 必要経費</b>で計算（国税庁No.1370）。</div></div>
+  </div>
+  <div class="info">🧭 ポイントは<span class="hl">「会社の経費が増える」と「社長の収入が増える」がセット</span>だということ。片方だけ見て「家賃は高いほどお得」とはなりません。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📏 ② 家賃の決め方 ── 3ステップ</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>相場を調べる</b>：近所で同じくらいの広さ・築年数の家を借りたら<b>月いくらか</b>を、不動産サイトなどで調べて<b>画面を保存</b>しておく。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>使う割合を決める</b>：事務所として<b>専用で使う部屋の床面積 ÷ 家全体の床面積</b>。間取り図に色をぬって残しておくと説明しやすい。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">3</div><div class="f-text"><b>家賃 ＝ 相場 × 使う割合</b>で目安を出し、<b>契約書に金額を書く</b>。</div></div>
+  <div class="bignum">
+    <div class="bl">計算例（架空）：相場 月15万円の家 × 事務所部分 20%</div>
+    <div class="bv">月3万円</div>
+    <div class="bs">年間では 3万円 × 12か月 ＝ <b>36万円</b>が会社の経費（地代家賃）</div>
+  </div>
+  <div class="warn">⚠️ 相場からかけ離れた<b>高すぎる家賃</b>は要注意。国税庁は「役員から時価より高く資産を買い入れた場合の差額」などを<b>役員への経済的利益（実質的な給与）</b>の例として示しています（No.5202）。家賃でも、<b>相場との差額が役員への給与と見られるおそれ</b>があり、<b>「相場の資料」と「面積の根拠」を残す</b>ことが一番の守りになります。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">📝 ③ 契約と手続き ── やることチェックリスト</div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span><span><b>賃貸借契約書（ちんたいしゃくけいやくしょ）を作る</b>：貸す人＝社長個人、借りる人＝会社。対象の部屋・面積・家賃・支払日・期間を書く。</span></li>
+    <li><span class="ck">✔</span><span><b>株主総会の承認を記録する</b>：社長と会社の取引は「利益相反取引（りえきそうはんとりひき：社長個人と会社の利益がぶつかる取引）」にあたり、取締役会のない会社では<b>株主総会の承認</b>が必要（会社法356条）。1人株主なら書面で残せば足ります。</span></li>
+    <li><span class="ck">✔</span><span><b>家賃は毎月、会社の口座から社長個人の口座へ振り込む</b>：現金手渡しより記録がはっきり残る。</span></li>
+    <li><span class="ck">✔</span><span><b>年15万円を超えたら「不動産の使用料等の支払調書」</b>を翌年1月31日までに税務署へ（今回は2027年2月1日(月)。詳しくは<a href="2026-11-18.html">11/18記事</a>）。</span></li>
+    <li><span class="ck">✔</span><span><b>電気代・ネット代</b>も会社分を負担するなら、同じく<b>合理的な割合</b>を決めてメモに残す。</span></li>
+    <li><span class="ck-bad">✘</span><span>契約書なし・金額が月ごとにバラバラ・「払ったことにする」だけ──は、経費として認められにくくなります。</span></li>
+  </ul>
+  <p style="font-size:0.82rem">※建物の賃貸借契約書は、一般に印紙税の課税文書にはあたりません（土地の賃貸借契約書は課税文書）。印紙の要否は契約の中身によるので、迷ったら税務署に確認を。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🙋 ④ 社長側の税金 ── 不動産所得の計算例（架空・目安）</div>
+  <p>社長は家賃収入から、家にかかる費用のうち<b>事務所部分（20%）</b>を必要経費として引けます。必要経費の例は<b>固定資産税・損害保険料・減価償却費（げんかしょうきゃくひ：建物の値段を何年かに分けて経費にする額）・修繕費・借入金の利子</b>など（国税庁No.1370）。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>家全体（年）</th><th>事務所分 20%</th></tr></thead>
+    <tbody>
+      <tr><th>家賃収入</th><td>―</td><td class="hi">36万円</td></tr>
+      <tr><th>固定資産税</th><td>15万円</td><td>−3万円</td></tr>
+      <tr><th>建物の減価償却費</th><td>60万円</td><td>−12万円</td></tr>
+      <tr><th>住宅ローンの利子（建物分）</th><td>30万円</td><td>−6万円</td></tr>
+      <tr><th>火災保険料</th><td>3万円</td><td>−0.6万円</td></tr>
+      <tr><th>不動産所得</th><td>―</td><td class="hi">14.4万円</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">給与以外の所得が</div><div class="sv">20万円以下</div><div class="su">所得税の確定申告は<br>原則いらない※</div></div>
+    <div class="stat"><div class="sl">給与以外の所得が</div><div class="sv">20万円超</div><div class="su">所得税の<br>確定申告が必要</div></div>
+    <div class="stat"><div class="sl">役員報酬（給与収入）が</div><div class="sv">2,000万円超</div><div class="su">金額に関係なく<br>確定申告が必要</div></div>
+  </div>
+  <p style="font-size:0.8rem">※給与を1か所から受け、年末調整が済んでいる人の場合（国税庁No.1900）。この例の14.4万円なら所得税の確定申告は原則不要ですが、<b>住民税の申告は必要な場合がある</b>ので、お住まいの市区町村に確認を。医療費控除などで還付申告をするなら、20万円以下の不動産所得も含めて申告します。減価償却費は取得時期や事業に使い始めた時期で計算が変わるため、表の数字はあくまで架空の目安です。</p>
+  <div class="warn">🏦 <b>住宅ローン控除</b>を受けている人は特に注意。会社に貸している部分に対応するローンは控除の対象外になる可能性があり、<b>床面積の2分の1以上を自分の住まいとして使っている</b>ことも要件の一つです（国税庁No.1211-1）。部屋を貸す前に税理士に相談を。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🧾 ⑤ 消費税とインボイス ── 会社の「控除できる割合」</div>
+  <p>住宅の貸付けは消費税がかからない（非課税）一方、<b>事務所として貸す家賃は消費税の課税対象</b>です（国税庁No.6226・No.6225）。社長個人は多くの場合<b>免税事業者</b>（消費税を納めなくてよい小さな事業者）なので、インボイスは出せません。そのとき、<b>本則課税（ほんそくかぜい：実際の仕入れの消費税を差し引く計算）</b>の会社が家賃の消費税をどこまで差し引けるかは、次の経過措置で決まります。</p>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">2023/10/1〜<br>2026/9/30</div><div class="sv">80%</div><div class="su">控除できる割合</div></div>
+    <div class="stat now"><div class="sl">2026/10/1〜<br>2028/9/30（いまここ）</div><div class="sv">70%</div><div class="su">令和8年度改正で<br>50%→70%に</div></div>
+    <div class="stat"><div class="sl">2028/10/1〜<br>2030/9/30</div><div class="sv">50%</div><div class="su">その後 2031/9/30まで30%</div></div>
+  </div>
+  <div class="info">✅ 会社が<b>免税事業者</b>や<b>簡易課税</b>（売上から決まった割合で計算する方法）なら、この割合は計算に関係しません。経過措置を使うには、帳簿に「80%控除対象」「70%控除対象」など<b>経過措置の適用を受ける旨の記載</b>が必要です。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🔀 ⑥ 持ち家か賃貸かで、やり方が変わる</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🏡 社長の持ち家</div><div class="mb">今日の方法：<b>会社が社長から借りる</b>。家賃は社長の<b>不動産所得</b>。固定資産税・減価償却費などの事務所分を社長側の経費にできる。</div></div>
+    <div class="mx m"><div class="mh">🏢 社長が借りている賃貸</div><div class="mb">大家さんとの契約を<b>会社名義に切り替えて「役員社宅」</b>にする方法が一般的（<a href="2026-10-26.html">10/26記事</a>）。又貸し（転貸）は大家さんの承諾が必要なことが多い。</div></div>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIで「家賃の根拠メモ」と契約書のたたき台を作る</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：家賃の根拠メモ（コピーして使えます）</div>
+    あなたは小さな会社の経理アシスタントです。社長の持ち家の一部を会社の事務所として借ります。次の情報から、<b>①家賃の計算根拠（相場 × 面積割合）を1枚にまとめたメモ</b>、<b>②会社と社長個人の建物賃貸借契約書のたたき台（対象部分・面積・家賃・支払日・期間・解約）</b>、<b>③株主総会で利益相反取引を承認したことを残す書面決議の文案</b>を作ってください。税率や控除の割合は書かず、「税理士・司法書士に確認」と書いてください。<br>
+    <span class="fill">（家全体の床面積・事務所部分の床面積・近隣の家賃相場・支払日を入力）</span>
+  </div>
+  <div class="warn">⚠️ AIの文案は<b>あくまで下書き</b>です。契約書・議事録は専門家に一度見てもらいましょう。住所や登記情報、マイナンバーなどの個人情報はAIに入力しないか、伏せ字にしてください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：「説明できる数字」だけを使う</div>
+  <p>会社と社長個人の取引は、相手が自分なので<b>いくらでも決められてしまう</b>のが落とし穴。だからこそ、<span class="hl">「第三者に聞かれたら、資料を見せて30秒で説明できるか」</span>を基準にしましょう。相場の画面・間取り図・契約書・振込記録の4点セットがそろっていれば、家賃は<b>堂々と使える経費</b>になります。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>自宅の一部を会社に貸すと、<b>会社は経費（地代家賃）・社長は不動産所得</b>になる。</span></li>
+    <li><span class="n">2.</span><span>家賃は<b>近隣相場 × 事務所部分の面積割合</b>が目安。高すぎる家賃は役員給与と見られるおそれ。</span></li>
+    <li><span class="n">3.</span><span><b>賃貸借契約書・株主総会の承認・毎月の振込</b>で記録を残す。年15万円超は支払調書も。</span></li>
+    <li><span class="n">4.</span><span>社長側は<b>不動産所得が20万円以下なら所得税の確定申告は原則不要</b>（年末調整済みの場合）。住民税の申告と住宅ローン控除には注意。</span></li>
+    <li><span class="n">5.</span><span>本則課税の会社は、免税事業者の社長への家賃の消費税を<b>2026/10〜2028/9は70%</b>控除（経過措置）。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月11日時点の現行法令・公表資料。所得税は令和8年分、消費税の経過措置は令和8年度税制改正後の内容）：<br>
+    ・国税庁 タックスアンサーNo.1370「不動産収入を受け取ったとき（不動産所得）」（総収入金額−必要経費、必要経費の例）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm</a><br>
+    ・国税庁 タックスアンサーNo.1900「給与所得者で確定申告が必要な人」（給与以外の所得20万円超・給与収入2,000万円超、住民税の申告の注記）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm</a><br>
+    ・国税庁 タックスアンサーNo.5202「役員等に対する経済的利益」（役員から時価より高く資産を買い入れた場合の差額等）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5202.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5202.htm</a><br>
+    ・国税庁 タックスアンサーNo.6226「住宅の貸付け」・No.6225「地代、家賃や権利金、敷金など」（住宅は非課税、事務所等の家賃は課税）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6226.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6226.htm</a>／<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6225.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6225.htm</a><br>
+    ・国税庁「令和8年10月1日前後の取引に係る免税事業者等からの仕入れに係る経過措置の適用」（80%→70%→50%の期間）：<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113-3.pdf">https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113-3.pdf</a><br>
+    ・国税庁 タックスアンサーNo.1211-1「住宅の新築等をし、令和4年以降に居住の用に供した場合（住宅借入金等特別控除）」（床面積の2分の1以上を自己の居住用）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm</a><br>
+    ・e-Gov法令検索 会社法（第356条 競業及び利益相反取引の制限）：<a href="https://laws.e-gov.go.jp/law/417AC0000000086">https://laws.e-gov.go.jp/law/417AC0000000086</a><br>
+    ※本日は国税庁のサイトへ直接接続できず、検索結果に表示された国税庁ページの記載（一部は会計ソフト会社・税理士法人の令和8年度改正解説と照合）をもとにまとめています。計算例の金額はすべて架空です。<br>
+    ・関連記事：<a href="2026-11-18.html">不動産の使用料等の支払調書（11/18）</a>、<a href="2026-10-26.html">役員社宅の家賃の決め方（10/26）</a>、<a href="2026-12-08.html">売掛金の年齢表と与信管理（12/8）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。家の取得時期・ローンの状況・会社の消費税の計算方法など、会社と社長の状況によって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。本記事の制度・割合・金額は、2026年12月時点で確認できた法令・公的機関の情報（所得税は令和8年分、消費税の経過措置は令和8年度税制改正後）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
