@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-11: Google Gemini 4 Live / Live Translate（2026年12月2日発表と報道・最初の音まで0.39秒はGoogle発表・70以上の言語・日本語対応/料金は未確認・VentureBeat/Neowin/MarkTechPost/Google公式X投稿の検索要約のみ・一次ページ未確認）
 - 2026-12-10: 偽Claude Codeスキル TrojanPony/MopsStealer（AIR Security調べ・2026年11月26日時点で487リポジトリと報道・感染台数は未公表・二次報道のみ・Notebookcheck/Daily Security Review/Let's Data Science・公式で要確認）
 - 2026-12-09: EU AI法 ヌーディファイア（同意なき性的画像生成AI）禁止（2026年5月7日に暫定合意と報道・欧州議会が賛成423/反対57/棄権174で承認と報道・開始は2026年12月2日とTech Policy Press・各国の執行権限は不足と指摘・実際の運用は未確認・公式サイト接続不可のため検索要約のみ・官報等で要確認）
 - 2026-12-07: Google Search Console 生成AIパフォーマンスレポート（2026年6月3日公開と報道・データは5月18日分から・当初は表示回数のみ/クリック・CTR追加は資料で差・AI除外設定はテスト扱いの資料あり・公式ページは接続不可のため検索要約のみ・公式で要確認）
@@ -226,7 +227,7 @@
 - ~~Claude Personal Finance~~ ← 2026-11-30 解説済み
 - ~~ChatGPT Advanced/Standard Voice 廃止→GPT-Live一本化~~ ← 2026-12-02 解説済み（カスタムGPT音声の扱い・GPT-Liveの詳細は未着手）
 - 候補: Isaac Lab 3.0 正式版の公開時期（GitHub releases要確認）
-- 候補: Subquadratic Savant（400万トークン文脈・2026年12月2日と報道・SubQ解説時に実在確認できず）／ Google Gemini 4 Live（公開間近と報道・要一次確認）／ Nvidia Nemotron 4（GTC DC・要一次確認）／ AWS re:Invent 2026 その他発表
+- 候補: Subquadratic Savant（400万トークン文脈・2026年12月2日と報道・SubQ解説時に実在確認できず）／ ~~Google Gemini 4 Live~~ ← 2026-12-11 解説済み／ Nvidia Nemotron 4（GTC DC・要一次確認）／ AWS re:Invent 2026 その他発表
 - 候補: ChatGPT Wallet（11月12〜13日ごろ・Pro向け）／ Microsoft Ignite 2026 Copilot従量課金（要一次確認）
 - Meta による Conductor 買収（2026年11月6日・ダイジェスト情報・要検証）
 - ~~ChatGPT検索量がGoogleの約5分の1~~ ← 2026-11-11 解説済み
@@ -241,3 +242,5 @@
 - 候補: NeurIPS 2026（シドニー・12月6〜12日と報道・要一次確認） ／ ~~EU AI Act 非同意の性的画像禁止~~ ← 2026-12-09 解説済み（高リスク規則の延期日程は未着手）
 
 - Anthropic が次の大型トレーニングを延期、OpenAI が Apple に反訴、Amazon がAIオフィスアプリ発表（2026年12月1〜7日のまとめ記事の記述・裏付け未確認）
+
+- 候補: Ai2 Molmo 3（オープンな画像理解モデル 4B/8B・リリーストラッカー情報のみ・要一次確認）／ Google Nano Banana 3（2026年12月8日とトラッカー掲載・要一次確認）／ Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
