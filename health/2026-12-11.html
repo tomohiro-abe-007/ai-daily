@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-11</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 不足しやすい栄養素・とりすぎ注意の栄養素</div>
+  <h1>健康・栄養 最新トピック 2026-12-11 ── 昆布・わかめの「ヨウ素」、日本人は足りない? とりすぎ? 甲状腺との関係を読む</h1>
+  <div class="subtitle">世界では「ヨウ素が<strong>足りない</strong>」ことが大きな健康問題ですが、海藻をよく食べる日本では、むしろ「<strong>とりすぎ</strong>」が話題になる、少しめずらしい栄養素です。今日は新しい論文ニュースではなく、<strong>日本人のヨウ素のとり方と甲状腺</strong>について、研究の種類・人数・測り方に注目して読む基礎回です。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>ヨウ素は<strong>甲状腺ホルモン(体の「代謝のアクセル」役のホルモン)の材料</strong>。少なすぎても、多すぎても甲状腺の働きが乱れることがある。</li>
+    <li>日本人のヨウ素摂取量の推定は、<strong>測り方によって「1日0.2mg台」から「1〜3mg」まで大きくちがう</strong>。主な供給源は<strong>昆布とだし</strong>。</li>
+    <li>海藻の多い地域で「とりすぎ」と甲状腺機能の低下が<strong>関連した</strong>報告はあるが、多くは<strong>観察研究</strong>。ふつうの食事で海藻を避ける必要があるとまでは言えない。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🦋 甲状腺</div>のどぼとけの下にある<strong>チョウのような形の小さな臓器</strong>。ヨウ素を使ってホルモンを作る。</div>
+    <div class="def-item"><div class="dterm">⚙️ 甲状腺ホルモン</div>体の<strong>エネルギーの使い方(代謝)</strong>や、赤ちゃん・子どもの<strong>脳と体の成長</strong>に欠かせないホルモン。</div>
+    <div class="def-item"><div class="dterm">📉 甲状腺機能低下症</div>ホルモンが<strong>足りなくなった状態</strong>。だるさ・寒がり・むくみなどが出ることがある。</div>
+    <div class="def-item"><div class="dterm">🎯 推奨量</div>ほとんど(97〜98%)の人が<strong>足りる</strong>と考えられる1日の量。</div>
+    <div class="def-item"><div class="dterm">🚧 耐容上限量</div><strong>習慣的にこれを超えると</strong>健康への悪い影響が心配になる量。「これ以下なら安全の目安」の線。</div>
+    <div class="def-item"><div class="dterm">🧪 尿中ヨウ素</div>とったヨウ素の多くは<strong>おしっこに出る</strong>ため、尿の量からとった量を推定できる。</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見るヨウ素</h2>
+  <div class="num-row">
+    <div class="num-card"><div class="big">130<span class="unit">μg</span></div><div class="desc">日本の成人の<br>推奨量(1日)<br>※2020年版</div></div>
+    <div class="num-card red-bg"><div class="big">3,000<span class="unit">μg</span></div><div class="desc">日本の成人の<br>耐容上限量(1日)<br>※2020年版</div></div>
+    <div class="num-card orange-bg"><div class="big">約190<span class="unit">倍</span></div><div class="desc">市販の海藻で<br>ヨウ素の濃さの差<br>(16〜2,984μg/g)</div></div>
+    <div class="num-card purple-bg"><div class="big">89<span class="unit">%</span></div><div class="desc">世界で<br>ヨウ素添加塩を<br>使う人の割合</div></div>
+  </div>
+  <p style="font-size:.82rem;color:#666">※μg(マイクログラム)は1gの100万分の1。1,000μg=1mg。「約190倍」は米国NIHの資料にある濃さの範囲(1gあたり16〜2,984μg)から本記事で計算した目安で、<strong>海藻の種類・産地・加工で大きく変わる</strong>という意味です。日本の基準は2025年版で一部の考え方が見直されたとされ、最新の数値は厚生労働省の原典で確認してください。</p>
+</div>
+
+<div class="card">
+  <h2>🦋 ヨウ素と甲状腺:「少なすぎ」も「多すぎ」も乱れる</h2>
+  <div class="flow">
+    <div class="flow-step alt">🍙 食事でヨウ素をとる<br>(海藻・魚・だし など)</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">🦋 甲状腺が<br>ヨウ素を取りこむ</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step">⚙️ 甲状腺ホルモンを作る<br>→ 代謝・成長を支える</div>
+  </div>
+  <div class="matrix">
+    <div class="mx-cell ng"><div class="mx-head">⬇️ 少なすぎると</div>ホルモンが作れず、<strong>甲状腺がはれる(甲状腺腫)</strong>、機能低下が起きる。妊娠中に不足すると、<strong>赤ちゃんの脳の発達</strong>への影響が心配される。世界では今も大きな課題。</div>
+    <div class="mx-cell ng"><div class="mx-head">⬆️ 多すぎると</div>ふだんは体が<strong>「取りこみを減らす」ブレーキ</strong>で調整する。ただ、その調整がうまく働かない人では、<strong>機能低下</strong>などが起きることがある、と考えられている。</div>
+  </div>
+  <p style="font-size:.86rem">つまりヨウ素は「多いほど良い」栄養素ではなく、<strong>ちょうどいい幅</strong>がある栄養素です。この「幅」の中のどこにいるかは、食べ方や体質で人によってちがいます。</p>
+</div>
+
+<div class="card orange">
+  <h2>📏 日本人はどれくらいとっている?「測り方」で答えが変わる</h2>
+  <div class="compare4">
+    <div class="c3-col orange">
+      <h3>📚 文献から計算(2011年)</h3>
+      <ul>
+        <li>海藻を食べる量 × 海藻のヨウ素の濃さ などから推定</li>
+        <li>結果:<strong>1日 約1〜3mg</strong></li>
+        <li>濃さの仮定しだいで大きく動く</li>
+      </ul>
+    </div>
+    <div class="c3-col green">
+      <h3>📝 16日間の食事記録(2015年)</h3>
+      <ul>
+        <li>成人240人が<strong>四季ごとに4日ずつ</strong>記録</li>
+        <li>習慣的な量の中央値:<strong>女性229μg・男性273μg</strong></li>
+        <li>供給源:<strong>昆布 約60%・だし 約30%</strong></li>
+      </ul>
+    </div>
+    <div class="c3-col blue">
+      <h3>🧪 24時間の尿(2016年)</h3>
+      <ul>
+        <li>358人が食事記録と<strong>1日分の尿</strong>を提出</li>
+        <li>同じ日の記録と尿の関連は<strong>中くらい(r=0.37)</strong></li>
+        <li>主な決め手は<strong>昆布と魚</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><strong>💡 読み方のコツ:</strong>同じ「日本人の摂取量」でも、10倍近い差が出ることがあります。理由は、①海藻のヨウ素の濃さが<strong>品物によって大きくちがう</strong>、②昆布は<strong>毎日食べるとは限らない</strong>ため、日によって量がはね上がる、③食品成分表の値と実物がずれる、などです。数字を見たら<strong>「どうやって測ったか」</strong>をまず確認しましょう。</div>
+  <p style="font-size:.86rem">なお、全国規模の別の研究では、習慣的な摂取量が日本の耐容上限量を<strong>超えていた人が約1割</strong>いたと報告されています。中央値は控えめでも、<strong>昆布をよく食べる一部の人で量が大きくなる</strong>、という姿が見えてきます。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ 主な研究を「種類・人数」で並べる</h2>
+  <table class="ev-table">
+    <tr><th>研究</th><th>種類・人数</th><th>わかったこと</th></tr>
+    <tr><td>🌊 昆布の産地の海岸5地域<br>(J Clin Endocrinol Metab 1994)</td><td><span class="ev-badge ev-low">観察研究(横断)</span><br>成人1,061人</td><td>甲状腺の自己抗体がない人で、尿のヨウ素が多い群は<strong>機能低下が12.1%</strong>、ふつうの群は<strong>2.3%</strong>。機能亢進(はたらきすぎ)との関連は見られなかった。<strong>一時点の調査で、因果は言えない</strong>。</td></tr>
+    <tr><td>📝 16日間の食事記録<br>(Br J Nutr 2015)</td><td><span class="ev-badge ev-mid">観察研究(摂取量調査)</span><br>成人240人</td><td>多くの人は<strong>十分にとれている</strong>。年齢の高い世代では上限を超える人もいた。</td></tr>
+    <tr><td>👶 子どもの健康と環境に関する全国調査(エコチル調査)<br>(Nutrients 2022)</td><td><span class="ev-badge ev-low">観察研究(出生コホート)</span><br>全国の妊婦と子ども</td><td>妊娠中のヨウ素摂取が<strong>少ない</strong>群で、子どもの発達の一部の遅れが多い<strong>関連</strong>。日本でも「不足」側の人がいる可能性を示す。</td></tr>
+    <tr><td>👶 同調査:赤ちゃんの甲状腺<br>(Endocrine Journal 2022)</td><td><span class="ev-badge ev-low">観察研究(出生コホート)</span><br>全国の妊婦と子ども</td><td>海藻の摂取頻度、ヨウ素入りうがい薬などの消毒薬の使用を含めて検討。消毒薬は<strong>一時的な</strong>機能低下のリスク上昇と関連したが、<strong>1歳時点</strong>では関連は見られなかった。</td></tr>
+  </table>
+  <p style="font-size:.82rem;color:#666">※ヨウ素の量を人にわざと割り当てて長く比べる試験(RCT)は、倫理的にも難しく、日本人の「とりすぎ」の基準づくりは<strong>海外の研究や症例報告</strong>に頼っている部分がある、と専門家の総説でも指摘されています。</p>
+</div>
+
+<div class="card purple">
+  <h2>⚖️ 2つの見方を並べると</h2>
+  <div class="matrix">
+    <div class="mx-cell ng"><div class="mx-head">⚠️ 「とりすぎに注意」側</div>
+      <ul style="padding-left:1.1em">
+        <li>海藻産地で、尿ヨウ素の多い人に機能低下が多かった</li>
+        <li>上限を超える人が一定数いる</li>
+        <li>昆布だし・昆布の佃煮などは<strong>1回の量が大きくなりやすい</strong></li>
+      </ul>
+    </div>
+    <div class="mx-cell ok"><div class="mx-head">🙆 「過度に心配しすぎない」側</div>
+      <ul style="padding-left:1.1em">
+        <li>体には<strong>取りこみを減らす調整</strong>のしくみがある</li>
+        <li>食事記録の中央値は上限よりずっと低い</li>
+        <li>妊娠中は<strong>不足</strong>側のリスクも報告されている</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:.86rem">どちらか一方だけが正しいのではなく、<strong>「どのくらいの量を、どのくらい続けて、どんな体質の人が」</strong>とっているかで話が変わる、というのが今の研究から言えることです。まさに精密栄養学(個人差に合わせた栄養)のテーマです。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 ふだんの食事で考えたいこと</h2>
+  <ol class="step-list">
+    <li><div><strong>海藻を「やめる」必要はない</strong>:わかめ・のり・ひじきなども含め、海藻は食物繊維やミネラルの供給源。避けるより<strong>「毎日大量に、が続かない」</strong>ことを意識する。</div></li>
+    <li><div><strong>昆布は特に濃い</strong>:昆布そのもの・昆布だし・とろろ昆布など、<strong>昆布系の食品を毎日たくさん</strong>とる習慣があるなら、量を意識してみる。</div></li>
+    <li><div><strong>食品以外のヨウ素も</strong>:ヨウ素入りのうがい薬・消毒薬、海藻由来の成分を含むサプリなども、ヨウ素の量に加わる。</div></li>
+    <li><div><strong>甲状腺の病気がある人・妊娠中や授乳中の人は自己判断しない</strong>:とりすぎも不足も影響しうるため、量の調整は主治医・管理栄養士と相談する。</div></li>
+  </ol>
+  <div class="warn"><strong>🧭 まとめ:</strong>ヨウ素は「足りないと困る、でも多すぎても困る」栄養素。日本人は世界的に見て<strong>多めにとっている人が多い</strong>一方、量は<strong>人によって大きくちがう</strong>ことがわかってきました。気になる症状や持病がある人は、食事を極端に変える前に専門家に相談してください。</div>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>National Institutes of Health, Office of Dietary Supplements. Iodine: Fact Sheet for Health Professionals(海藻のヨウ素濃度16〜2,984μg/g、WHO等による妊婦250μg/日の推奨) <a href="https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/">https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/</a> ／ 一般向け版 <a href="https://ods.od.nih.gov/factsheets/Iodine-Consumer/">https://ods.od.nih.gov/factsheets/Iodine-Consumer/</a></li>
+    <li>厚生労働省「日本人の食事摂取基準(2020年版)」策定検討会報告書(成人推奨量130μg・耐容上限量3,000μg) <a href="https://www.mhlw.go.jp/stf/newpage_08517.html">https://www.mhlw.go.jp/stf/newpage_08517.html</a></li>
+    <li>厚生労働科学研究成果データベース:食事摂取基準(2025年版)策定に関する研究報告(鉄・亜鉛・マンガン・ヨウ素で指標値設定の考え方を変更) <a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202408059A-buntan6_2.pdf">https://mhlw-grants.niph.go.jp/system/files/report_pdf/202408059A-buntan6_2.pdf</a></li>
+    <li>Zava TT, Zava DT. Assessment of Japanese iodine intake based on seaweed consumption in Japan: A literature-based analysis. <em>Thyroid Res.</em> 2011;4:14. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3204293/">https://pmc.ncbi.nlm.nih.gov/articles/PMC3204293/</a></li>
+    <li>The average of dietary iodine intake due to the ingestion of seaweeds is 1.2 mg/day in Japan. <em>Thyroid.</em> 2008. PMID: 18578621 <a href="https://pubmed.ncbi.nlm.nih.gov/18578621/">https://pubmed.ncbi.nlm.nih.gov/18578621/</a></li>
+    <li>Katagiri R, et al.(四季16日間の食事記録による日本人成人240人の習慣的ヨウ素摂取量)<em>Br J Nutr.</em> 2015. <a href="https://pubmed.ncbi.nlm.nih.gov/26197981/">https://pubmed.ncbi.nlm.nih.gov/26197981/</a></li>
+    <li>Katagiri R, et al. Iodine Excretion in 24-hour Urine Collection and Its Dietary Determinants in Healthy Japanese Adults. <em>J Epidemiol.</em> 2016;26(12). <a href="https://www.jstage.jst.go.jp/article/jea/26/12/26_JE20150245/_article/-char/en">https://www.jstage.jst.go.jp/article/jea/26/12/26_JE20150245/_article/-char/en</a></li>
+    <li>Adequacy of iodine intake in three different Japanese adult dietary patterns: a nationwide study. <em>Nutr J.</em> 2015. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4696276/">https://pmc.ncbi.nlm.nih.gov/articles/PMC4696276/</a></li>
+    <li>Konno N, et al. Association between dietary iodine intake and prevalence of subclinical hypothyroidism in the coastal regions of Japan. <em>J Clin Endocrinol Metab.</em> 1994;78(2):393-397. PMID: 8106628 <a href="https://pubmed.ncbi.nlm.nih.gov/8106628/">https://pubmed.ncbi.nlm.nih.gov/8106628/</a></li>
+    <li>Hisada A, et al. Maternal Iodine Intake and Neurodevelopment of Offspring: The Japan Environment and Children's Study. <em>Nutrients.</em> 2022;14(9):1826. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9105063/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9105063/</a></li>
+    <li>Yokomichi H, et al.(エコチル調査:母親のヨウ素摂取・消毒薬と乳児の甲状腺機能低下)<em>Endocr J.</em> 2022;69(1). <a href="https://www.jstage.jst.go.jp/article/endocrj/69/1/69_EJ21-0168/_article">https://www.jstage.jst.go.jp/article/endocrj/69/1/69_EJ21-0168/_article</a></li>
+    <li>UNICEF Data: Iodine(世界で89%がヨウ素添加塩を使用) <a href="https://data.unicef.org/topic/nutrition/iodine/">https://data.unicef.org/topic/nutrition/iodine/</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限で、厚生労働省・PubMed・NIHのページ本文を直接開けず、書誌情報・要約を検索で照合して確認しました。日本の食事摂取基準2025年版のヨウ素の具体的な数値は確認できなかったため、記事中の数値は2020年版のものです。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。甲状腺の病気がある方、妊娠中・授乳中の方、甲状腺の薬などを使っている方は、食事やサプリ・うがい薬の使い方を変える前に、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。特定の食事制限・サプリ・断食などを安易に始めることはおすすめしません。
+</div>
+
+</div>
+</body>
+</html>
