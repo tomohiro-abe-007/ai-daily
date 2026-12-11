@@ -243,4 +243,5 @@
 
 - Anthropic が次の大型トレーニングを延期、OpenAI が Apple に反訴、Amazon がAIオフィスアプリ発表（2026年12月1〜7日のまとめ記事の記述・裏付け未確認）
 
-- 候補: Ai2 Molmo 3（オープンな画像理解モデル 4B/8B・リリーストラッカー情報のみ・要一次確認）／ Google Nano Banana 3（2026年12月8日とトラッカー掲載・要一次確認）／ Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
+- ~~Ai2 Molmo 3~~ ← 2026-12-12 解説済み
+- 候補: Google Nano Banana 3（2026年12月8日とトラッカー掲載・要一次確認）／ Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
