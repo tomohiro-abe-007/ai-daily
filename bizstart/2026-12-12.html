@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-12</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #5a4a7a 0%, #2e2445 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-12(土)・代表者のマインド＋生成AI活用（エバーグリーン／年末に1年をしめくくりたい社長へ）</div>
+  <h1>🔭 1人法人スタート 最新トピック 2026-12-12<br>年末の「1年ふりかえり」90分 ── 反省会ではなく、来年の作戦会議にする</h1>
+  <div class="desc">1人社長には、上司も会議もありません。だからこそ年に1回、<b>自分で自分の会社を見直す時間</b>が大切です。今日は、<b>3つの視点（数字・お客さん・自分）</b>で1年をふりかえり、<b>「続けること・やめること・ためすこと」</b>に分けて、11/22に作った<a href="2026-11-22.html" style="color:#fff">「1枚事業計画」</a>を来年用に書き直す90分の手順を、生成AIの使い方とあわせて紹介します。</div>
+  <div style="margin-top:10px"><span class="htag">#ふりかえり</span><span class="htag">#目標設定</span><span class="htag">#KPT</span><span class="htag">#1枚事業計画</span><span class="htag">#マインド</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">年末の1年ふりかえりは</div>
+    <div class="bv">90分 × 3つの視点 × 3つの箱</div>
+    <div class="bs">数字・お客さん・自分の3つで見て、<b>続ける／やめる／ためす</b>の3つの箱に分ける。<br>最後に「1枚事業計画」を来年版に書き直せば完成。</div>
+  </div>
+  <div class="info">🧭 大事なのは<span class="hl">「できなかったことを責める」のではなく「来年なにを変えるかを決める」</span>こと。ふりかえりのゴールは<b>反省文</b>ではなく、<b>来年1月からの行動リスト</b>です。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔍 ② ふりかえりの「3つの視点」</div>
+  <div class="matrix">
+    <div class="mx m"><div class="mh">💴 数字</div><div class="mb">会計ソフトの<b>試算表（しさんひょう：途中までの成績表）</b>で、売上・利益・手元のお金を見る。決算を待たなくてよい。</div></div>
+    <div class="mx k"><div class="mh">👥 お客さん・仕事</div><div class="mb">どのお客さん・どの仕事が<b>もうかったか／時間ばかりかかったか</b>。売上の上位3社と、紹介で来た仕事を書き出す。</div></div>
+    <div class="mx t"><div class="mh">🙋 自分（体・時間）</div><div class="mb">忙しすぎた月、体調をくずした時期、<b>楽しかった仕事</b>。社長が倒れると会社も止まるので、ここも立派な経営の数字。</div></div>
+    <div class="mx p"><div class="mh">🧾 守り（手続き）</div><div class="mb">税金・社会保険の<b>期限に遅れなかったか</b>。ヒヤッとした手続きは来年のカレンダーに先に書き込む。</div></div>
+  </div>
+  <p style="font-size:0.82rem">※4つ目の「守り」は、1人法人ならではのおまけの視点です。数字の良し悪しより先に、<b>期限を守れる仕組み</b>があるかを確認しましょう。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">📊 ③ 数字は「4つだけ」見ればいい</div>
+  <p>経理に慣れていなくても大丈夫。1年分の試算表から、まずは次の4つを<b>月ごとに並べる</b>だけで、会社の1年の形が見えてきます。</p>
+  <div class="stats-row">
+    <div class="stat"><div class="sl">いくら売れた？</div><div class="sv">売上</div><div class="su">一番多い月・少ない月</div></div>
+    <div class="stat"><div class="sl">いくら残った？</div><div class="sv">利益</div><div class="su">売上 − 経費</div></div>
+    <div class="stat now"><div class="sl">いま手元にいくら？</div><div class="sv">預金残高</div><div class="su">固定費の何か月分？</div></div>
+    <div class="stat"><div class="sl">どこから来た？</div><div class="sv">売上の内訳</div><div class="su">上位1社が何割？</div></div>
+  </div>
+  <div class="warn">⚠️ <b>「利益が出ている＝お金がある」ではありません。</b>売掛金（うりかけきん：まだ入金されていない売上）が多いと、利益があってもお金は足りなくなります。預金残高と売掛金は必ずセットで見ましょう（<a href="2026-12-08.html">12/8記事</a>）。また、<b>上位1社の売上が大部分</b>を占めているなら、その1社がいなくなったときの備えを来年の作戦に入れておくと安心です。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🪜 ④ 90分の手順 ── 4ステップ</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">📂</span><b>① 材料集め</b>20分<br>試算表・週次メモ・カレンダー</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🤖</span><b>② AIで下書き</b>20分<br>傾向と気づきを整理</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">🗂️</span><b>③ 3つの箱に分ける</b>30分<br>続ける／やめる／ためす</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🗺️</span><b>④ 1枚計画を更新</b>20分<br>来年のゴールと作戦3つ</div>
+  </div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>材料集め</b>：会計ソフトの<b>月次推移表</b>（1年分の数字が月ごとに並ぶ表）、<a href="2026-11-23.html">金曜15分の週次メモ</a>、カレンダーを手元に。メモがなくても、カレンダーを1月から眺めるだけで思い出せます。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>AIで下書き</b>：個人情報を伏せた数字とメモをAIに渡し、「よかった月・苦しかった月とその理由の候補」を出してもらう（⑥のお願い文）。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">3</div><div class="f-text"><b>3つの箱に分ける</b>：AIの下書きを読みながら、<b>自分の言葉で</b>⑤の3つの箱に書き分ける。ここだけはAIに任せず、自分で決める。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">4</div><div class="f-text"><b>1枚計画を更新</b>：「ためす」から来年の<b>作戦を3つまで</b>選び、「やめる」は計画の「やめること」欄へ。1月の最初の週にやることを<b>1つだけ</b>カレンダーに入れて終わり。</div></div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🗂️ ⑤ 3つの箱 ── 「反省会」と「作戦会議」のちがい</div>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">うまくいった・来年も</div><div class="sv">✅ 続ける</div><div class="su">例：紹介をお願いする習慣</div></div>
+    <div class="stat"><div class="sl">時間のわりに成果が小さい</div><div class="sv">🗑️ やめる</div><div class="su">例：相場より安い単発仕事</div></div>
+    <div class="stat now"><div class="sl">来年、小さく試す</div><div class="sv">🧪 ためす</div><div class="su">例：月1回の値上げ相談</div></div>
+  </div>
+  <p style="font-size:0.82rem">※この分け方は、ふりかえりの手法としてよく使われる「KPT（ケプト：Keep＝続ける／Problem＝問題／Try＝ためす）」を、1人社長向けに「やめる」中心に言いかえたものです。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>😣 反省会になると…</th><th>🧭 作戦会議にすると…</th></tr></thead>
+    <tbody>
+      <tr><th>問い</th><td>「なぜできなかった？」</td><td class="hi">「来年は何を変える？」</td></tr>
+      <tr><th>結果</th><td>反省文と後悔が残る</td><td class="hi">1月からの行動リストが残る</td></tr>
+      <tr><th>数字の役目</th><td>自分を責める材料</td><td class="hi">決めるための材料</td></tr>
+      <tr><th>量</th><td>課題を全部並べて疲れる</td><td class="hi">作戦は3つまでにしぼる</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑥ そのまま使えるお願い文（生成AI）</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：1年ふりかえりの下書き（コピーして使えます）</div>
+    あなたは1人で会社を経営する社長の相談相手です。次の<b>月ごとの売上・利益・預金残高</b>と<b>週次メモの要約</b>をもとに、①1年の流れを3行で要約、②よかった月・苦しかった月と<b>考えられる理由の候補</b>、③「続ける・やめる・ためす」の<b>候補</b>を各3つ、④来年の作戦の案を3つ出してください。<b>断定はせず「候補」として書き</b>、税金の計算や節税の提案はしないでください。最後に、私に確認したい質問を3つ書いてください。<br>
+    <span class="fill">（月ごとの数字の表・週次メモの要約を貼り付け。取引先名は「A社」「B社」に置きかえる）</span>
+  </div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：1枚事業計画の来年版</div>
+    次の「今年の1枚事業計画」と、私が決めた「続ける・やめる・ためす」をもとに、来年版の6マス（1年後のゴール／数字の目標／だれに・何を／主な作戦3つ／やめること／心配ごとと備え）の<b>たたき台</b>を作ってください。作戦は3つまで、1月第1週にやる最初の一歩も1つ添えてください。<br>
+    <span class="fill">（今年の1枚計画・3つの箱の中身を貼り付け）</span>
+  </div>
+  <div class="warn">⚠️ AIの答えは<b>下書き</b>です。理由の「候補」が本当に正しいかは、あなたにしかわかりません。取引先名・個人名・口座番号・マイナンバーなどは入力しないか、伏せ字にしましょう。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📆 ⑦ ふりかえりと一緒に、年明けの「守り」を予約する</div>
+  <p>来年の作戦を立てたら、<b>年明けすぐの期限</b>もカレンダーに入れておきましょう。1人社長がよく関係するものだけ、これまでの記事で確認した日付を再掲します（2026年12月〜2027年2月）。</p>
+  <div class="week">
+    <div class="day"><b>1/1(金)</b>防衛特別<br>所得税<br>スタート</div>
+    <div class="day"><b>1月支給</b>令和9年分<br>税額表へ<br>切替</div>
+    <div class="day fri"><b>1/20(水)</b>源泉<br>納期の特例<br>7〜12月分</div>
+    <div class="day"><b>2/1(月)</b>給与支払<br>報告書・<br>法定調書</div>
+    <div class="day"><b>2/10(水)</b>1月支給分の<br>源泉<br>（毎月納付）</div>
+  </div>
+  <p style="font-size:0.82rem">※1/20は源泉所得税の「納期の特例」の承認を受けている会社の場合（毎月納付の会社は翌月10日）。法定調書と給与支払報告書の本来の期限は1月31日ですが、2027年は日曜日のため2月1日(月)です。くわしくは<a href="2026-12-04.html">12/4記事（防衛特別所得税と年末年始カレンダー）</a>・<a href="2026-12-02.html">12/2記事（給与支払報告書）</a>・<a href="2026-12-10.html">12/10記事（払い忘れたら）</a>へ。</p>
+  <div class="info">📌 法人税の申告期限は、会社ごとの<b>決算月</b>で決まります。ふりかえりの日に「自分の会社の決算月と申告期限」をもう一度カレンダーで確認しておくと、年の後半があわてません。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：「1年よくやった」を先に書く</div>
+  <p>1人社長は、営業も制作も経理も全部ひとり。うまくいかなかったことばかり目につきがちです。ふりかえりの最初の5分は、<span class="hl">「今年、自分でえらかったと思うこと」を3つ書く</span>ところから始めましょう。会社を1年続けたこと自体が、ひとつの成果です。</p>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🌱 小さく決める</div><div class="mb">「来年は売上2倍」より<b>「毎月1件、紹介をお願いする」</b>。行動で書いた目標は、1月から動けます。</div></div>
+    <div class="mx t"><div class="mh">🗓️ 次の見直し日を決める</div><div class="mb">年1回で終わらせず、<b>3か月後に30分</b>の見直しを先にカレンダーへ。週次・月次と組み合わせれば、計画は生きたままになります。</div></div>
+  </div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>年末のふりかえりは<b>反省会ではなく作戦会議</b>。ゴールは1月からの行動リスト。</span></li>
+    <li><span class="n">2.</span><span>視点は<b>数字・お客さん・自分</b>（＋期限の守り）。数字は<b>売上・利益・預金残高・売上の内訳</b>の4つで十分。</span></li>
+    <li><span class="n">3.</span><span><b>材料集め → AIで下書き → 3つの箱 → 1枚計画の更新</b>の4ステップ、90分で終わらせる。</span></li>
+    <li><span class="n">4.</span><span>AIは「理由の候補」を出す係。<b>続ける・やめる・ためすは自分で決める</b>。個人情報は伏せる。</span></li>
+    <li><span class="n">5.</span><span>年明けの<b>1/20（納期の特例）・2/1（給与支払報告書・法定調書）</b>も、ふりかえりの日にカレンダーへ。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月12日時点。期限は令和8年分〈2027年1〜2月提出・納付分〉、防衛特別所得税は令和8年度税制改正にもとづく2027年1月1日以後の源泉徴収）：<br>
+    ・国税庁 タックスアンサーNo.2505「源泉所得税及び復興特別所得税の納付期限と納期の特例」（7〜12月分は翌年1月20日）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2505.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2505.htm</a><br>
+    ・国税庁「令和8年分 給与所得の源泉徴収票等の法定調書の作成と提出の手引」（提出期限）：<a href="https://www.nta.go.jp/publication/pamph/hotei/tebikihtml/2-2.htm">https://www.nta.go.jp/publication/pamph/hotei/tebikihtml/2-2.htm</a><br>
+    ・国税庁「令和9年分 源泉徴収税額表」関連ページ（2027年1月以後の源泉徴収）：<a href="https://www.nta.go.jp/publication/pamph/gensen/zeigakuhyo2027/01.htm">https://www.nta.go.jp/publication/pamph/gensen/zeigakuhyo2027/01.htm</a><br>
+    ・財務省「令和8年度税制改正の大綱」（防衛特別所得税）：<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.htm">https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.htm</a><br>
+    ※本日は国税庁のサイトへ直接接続できなかったため、期限・日付はこれまでの記事（12/2・12/4・12/9・12/10）で国税庁の一次情報にもとづき確認した内容を再掲しています。令和9年度税制改正大綱は本日時点で未公表のため、本記事には含めていません（公表後に続報予定）。<br>
+    ・「KPT」はふりかえりの一般的な手法名で、法令・公的制度ではありません。本記事の手順・時間配分は一例です。<br>
+    ・関連記事：<a href="2026-11-22.html">紙1枚の事業計画（11/22）</a>、<a href="2026-11-23.html">金曜15分の週次ふりかえり（11/23）</a>、<a href="2026-12-08.html">売掛金の年齢表と与信管理（12/8）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の決算月・納付方法・従業員の有無などによって、期限ややるべきことは変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。本記事の期限・制度は、2026年12月時点で確認できた法令・公的機関の情報（令和8年分の源泉徴収・法定調書、令和8年度税制改正）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
