@@ -94,12 +94,14 @@
 - 英語の天気の会話での使い方(small talk:Nice day, isn't it? / Lovely weather / It's freezing!、英国人と天気の話)── 12-10の続編
 - スペイン語の天気予報の聞き取り(chubascos/nubes y claros/máxima・mínima/probabilidad de lluvia、AEMETの用語)── 12-10の英語予報回の逆向きブリッジ
 
-- 英語で病院・薬局に行く(I have a sore throat / I feel dizzy / over-the-counter / prescription、米英の薬局 pharmacy・chemist の違い)── 12-11のスペイン語版の逆向きブリッジ
+- 英語の since と for の使い分け(since yesterday / for two days、現在完了 How long have you had it?)とスペイン語 desde / hace / llevar + 期間 ── 12-12の続編
+- 英語の ill / sick / unwell / poorly と sick 付きの決まり文句(call in sick, sick leave, sick note)── 12-12の米英差の続編
 - スペイン語の病院の予約と受付(pedir cita / centro de salud / tarjeta sanitaria / urgencias)── 12-11の続編、スペイン生活の実用
 - スペイン語の薬の説明を読む(cada ocho horas / en ayunas / después de las comidas / comprimido・jarabe)── 12-11の薬局の続編
 - スペイン語の「ニセの友だち」まとめ(constipado/embarazada/éxito/carpeta/librería)── 12-11の constipado の発展
 
 ## 解説済みテーマ
+- 2026-12-12: 英語で体調を伝える・薬局で薬を頼む(I have a ~ / My ~ hurts / I feel ~ の3型、-ache と a sore throat、a の付け忘れ・hurts/hurt、英国 sick=吐き気・迷ったら I don't feel well.、What seems to be the problem?/How long have you had it?/Since・For、I need something for…/prescription/OTC(FDA)、drugstore・chemist's、米911・英999/111、スペイン語 Tengo/Me duele/Estoy への対応、constipated/constipado)── 12-11のスペイン語版の逆向きブリッジ
 - 2026-12-10: 英語の天気の言い方と天気予報の聞き取り(天気の it と It's + 形容詞/-ing/It's a ~ day の3型、名詞+y で形容詞 sunny/cloudy/windy/foggy、It's raining/rainy/rain の区別(It's rain・It's sunning は×)、予報の high/low/chance of showers/partly cloudy、NWSの降水確率の定義、℉→℃(−32×5/9)と目安(−30÷2)、スペイン語 Hace/Está/Hay との対応)── 12-09のスペイン語天気の英語側
 - 2026-12-09: スペイン語の天気の言い方(4つの型 Hace + 名詞 calor/frío/sol/viento/fresco/buen・mal tiempo、動詞1語 Llueve/Nieva と Está lloviendo、Está nublado/despejado、Hay niebla/tormenta、mucho calor(muy にしない)、Hace frío/Tengo frío/Está frío の区別(Es frío・Soy frío は×)、¿Qué tiempo hace?、Estamos a 5 grados/bajo cero、va a llover、英語 It's cold/I'm cold との対応)── 12-07の ¡Qué calor! の続編
 - 2026-12-08: 英語の感嘆文(What a + 形容詞 + 単数名詞 / What + 複数・不可算 / How + 形容詞・副詞、a の判定フロー、How beautiful it is! の語順(疑問文にしない・後半省略可)、So…!/Such a…! への言いかえ(How↔so、What↔such)、スペイン語 qué との対応とイントネーション)── 12-07のスペイン語感嘆文の英語側
