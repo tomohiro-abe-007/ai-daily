@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-13</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2a6a6a 0%, #133838 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-13(日)・社会保険＋代表者のマインド（エバーグリーン／12/12記事「1年ふりかえり」の関連トピック）</div>
+  <h1>🩺 1人法人スタート 最新トピック 2026-12-13<br>社長が倒れたら会社はどうなる？ ── 「傷病手当金」と、休んでも回る会社の備え</h1>
+  <div class="desc">1人社長は「自分＝会社」。長く入院したら、売上も事務も止まってしまいます。今日は、会社の<b>健康保険（協会けんぽ等）</b>に入っている社長がもらえる可能性のある<b>「傷病手当金（しょうびょうてあてきん：病気で働けない間の生活費の助け）」</b>のしくみと、<b>役員ならではの落とし穴</b>、そして<b>社長が休んでも会社が止まらない備え</b>を、生成AIの使い方とあわせて解説します。</div>
+  <div style="margin-top:10px"><span class="htag">#傷病手当金</span><span class="htag">#健康保険</span><span class="htag">#役員報酬</span><span class="htag">#事業継続</span><span class="htag">#マインド</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">傷病手当金の目安（健康保険の被保険者が対象）</div>
+    <div class="bv">給料の約 2/3 × 通算 最長1年6か月</div>
+    <div class="bs">業務外の病気・けがで働けず、<b>給料（役員報酬）が出ない日</b>が対象。<br>ただし<b>社長が自分に役員報酬を満額払い続けると、原則もらえない</b>点に注意。</div>
+  </div>
+  <div class="info">🧭 1人社長の備えは<span class="hl">「公的な保険（傷病手当金）」＋「手元のお金」＋「自分がいなくても回る手順書」</span>の3点セット。元気な今のうちに準備しておくのがコツです。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">✅ ② もらえる4つの条件</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">🤒</span><b>① 業務外</b>仕事が原因<br>ではない<br>病気・けが</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🛏️</span><b>② 働けない</b>医師の意見などで<br>「仕事に就けない」<br>と判断される</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">📅</span><b>③ 連続3日休む</b>「待期（たいき）」<br>3日間はもらえない</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">💴</span><b>④ 給料なし</b>4日目以降で<br>給料が出ていない日<br>が支給対象</div>
+  </div>
+  <div class="warn">⚠️ <b>仕事中・通勤中のけがは対象外</b>です（本来は労災保険の分野）。ただし1人社長は原則として労災保険に入れないため、仕事中のけがに備えたい人は<b>「特別加入」</b>という制度を検討します（<a href="2026-08-29.html">8/29記事</a>）。</div>
+  <p style="font-size:0.82rem">※国民健康保険（自営業者などが入る保険）の人は、この傷病手当金の対象外と考えてください。対象は<b>会社の健康保険（協会けんぽ・健康保険組合）の被保険者</b>です。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🧮 ③ いくらもらえる？ ── 計算してみよう</div>
+  <p>1日あたりの金額は、<b>支給が始まる日より前の12か月間の「標準報酬月額（ひょうじゅんほうしゅうげつがく：社会保険料を決めるための区切りのよい給料額）」の平均</b>から計算します。</p>
+  <div class="info" style="text-align:center">📐 <b>1日あたり ＝ 標準報酬月額の平均 ÷ 30日 × 2/3</b></div>
+  <p style="font-size:0.85rem">例：役員報酬で標準報酬月額が<b>30万円</b>の社長が、業務外の病気で1か月休み、その間の役員報酬が0円だった場合（架空の例）</p>
+  <div class="stats-row">
+    <div class="stat"><div class="sl">標準報酬月額の平均</div><div class="sv">30万円</div><div class="su">過去12か月</div></div>
+    <div class="stat"><div class="sl">÷30日</div><div class="sv">10,000円</div><div class="su">10円未満四捨五入</div></div>
+    <div class="stat now"><div class="sl">×2/3＝1日あたり</div><div class="sv">6,667円</div><div class="su">1円未満四捨五入</div></div>
+    <div class="stat"><div class="sl">30日休んだら（待期3日除く27日）</div><div class="sv">約18万円</div><div class="su">6,667円×27日</div></div>
+  </div>
+  <p style="font-size:0.82rem">※加入期間が12か月に満たない人は、計算方法が変わります（設立1年目の社長は要確認）。協会けんぽの公式例では、平均17万円→1日3,780円と計算されています。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🪤 ④ 1人社長の落とし穴 ── 役員報酬との関係</div>
+  <p>傷病手当金は<b>「給料がもらえない間の助け」</b>です。社長は自分で自分の給料（役員報酬）を決められるので、ここがポイントになります。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>休んでいる間の役員報酬</th><th>傷病手当金</th><th>気をつけること</th></tr></thead>
+    <tbody>
+      <tr><th>満額払い続ける</th><td>出ない</td><td>会社のお金は減り続ける。売上が止まると資金繰りが苦しくなる</td></tr>
+      <tr><th>一部だけ払う</th><td class="hi">差額が出る</td><td>傷病手当金から、払われた報酬の分が差し引かれる</td></tr>
+      <tr><th>0円にする</th><td class="hi">全額出る</td><td>期の途中で役員報酬を変えるときは<b>法人税のルール</b>に注意（下）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">⚠️ <b>役員報酬は「毎月同じ額」が原則</b>（定期同額給与：ていきどうがくきゅうよ）。期の途中で下げると、税務上の扱いが問題になる場合があります。病気を理由に減額するときは、<b>株主総会の議事録を残す・減額の理由と時期を記録する</b>うえで、必ず<b>税理士に事前相談</b>してください（<a href="2026-05-30.html">5/30記事「役員報酬の決め方」</a>）。</div>
+  <div class="info">📌 休んでいても<b>社会保険料は自動では止まりません</b>。役員報酬を0円にしても、会社と本人の保険料の支払いが続く場合があります。資金計画に入れておきましょう。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">⏳ ⑤ もらえる期間 ── 「通算1年6か月」</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">🏥</span><b>休み始め</b>1〜3日目<br>待期（支給なし）</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">💴</span><b>4日目〜</b>支給スタート<br>ここから期間を数える</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">💼</span><b>途中で復帰</b>働いて報酬が出た<br>期間は数えない</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🏁</span><b>通算1年6か月</b>支給された日数の<br>合計で上限に</div>
+  </div>
+  <p>2022年1月1日から、支給期間は<span class="hl">「支給開始から暦の上で1年6か月」ではなく「支給された期間を通算して1年6か月」</span>になりました。治療しながら少し復帰して、また休む…という場合も、残りの期間を使えます。</p>
+  <p style="font-size:0.82rem">※同じ病気・けがについての話です。申請書は<b>本人記入欄・医師の意見欄・事業主の証明欄</b>があり、1人社長は事業主欄も自分（会社）で記入します。協会けんぽの記入ガイドでは、役員の場合は職種欄に「法人役員」と書くよう案内されています。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧰 ⑥ 「社長が休んでも回る会社」4つの備え</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">💰 お金の備え</div><div class="mb">会社の手元資金は<b>固定費の何か月分</b>あるか。傷病手当金は「生活費」の助けで、<b>会社の家賃や外注費は払ってくれません</b>。</div></div>
+    <div class="mx m"><div class="mh">📘 手順書（引き継ぎメモ）</div><div class="mb">取引先一覧・進行中の仕事・毎月の支払い・税金や社会保険の期限を<b>1冊</b>に。IDやパスワードそのものは書かず、<b>保管場所</b>だけ書く。</div></div>
+    <div class="mx t"><div class="mh">🤝 代わりに動ける人</div><div class="mb">家族・信頼できる外注仲間・顧問の税理士など、<b>「もしものとき連絡する人」</b>を決めて、本人にも伝えておく。</div></div>
+    <div class="mx p"><div class="mh">🛡️ 保険の点検</div><div class="mb">傷病手当金で足りない分を、民間の保険で補うかどうかを<b>中身と費用で比べて</b>判断。入るかどうかは必須ではありません。</div></div>
+  </div>
+  <p style="font-size:0.82rem">※ 12/12記事の「ふりかえり」で見た<b>4つ目の視点「自分（体・時間）」</b>の続きです。社長の健康も、立派な経営の数字です。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ そのまま使えるお願い文（生成AI）</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：「社長不在マニュアル」のたたき台</div>
+    あなたは1人で会社を経営する社長の事務アシスタントです。私が<b>1か月入院して連絡がとれない</b>と仮定して、家族や外注仲間が最低限やるべきことをまとめた「社長不在マニュアル」の<b>目次とチェックリスト</b>を作ってください。①取引先への連絡、②進行中の仕事の扱い、③毎月の支払い（家賃・外注費・社会保険料・源泉所得税）、④期限のある手続き、⑤連絡先リスト、の5章に分け、<b>私が埋めるべき空欄</b>を【　】で示してください。パスワードや口座番号そのものは書かず、「保管場所」を書く欄にしてください。<br>
+    <span class="fill">（業種・主な仕事の流れ・毎月の支払いの種類を、取引先名を伏せて貼り付け）</span>
+  </div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：休んだときの資金シミュレーション</div>
+    次の「毎月の固定費」と「会社の預金残高」をもとに、売上が<b>0円になった場合に何か月もつか</b>を、役員報酬を「満額払う／半分／0円」の3パターンで表にしてください。傷病手当金の金額は私が入力した値を使い、<b>税金の判断や節税の提案はしないで</b>ください。<br>
+    <span class="fill">（固定費の一覧・預金残高・傷病手当金の見込み日額を貼り付け）</span>
+  </div>
+  <div class="warn">⚠️ AIの答えは<b>下書き</b>です。傷病手当金がもらえるかどうか・金額の最終判断は協会けんぽ等の保険者が行います。病名などの健康情報、口座番号、マイナンバーはAIに入力しないでください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：「休む計画」も仕事のうち</div>
+  <p>1人社長は「自分が休んだら終わり」と思いがちです。でも、<span class="hl">本当に強い会社は「社長が休んでも数週間は止まらない会社」</span>。休む準備は、なまけではなく<b>お客さんへの責任</b>です。</p>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🩺 年1回の健康診断</div><div class="mb">社長自身の健診を<b>年間スケジュールに先に入れる</b>。早めに気づけば、休む期間も短くできます。</div></div>
+    <div class="mx t"><div class="mh">📆 手順書は年1回更新</div><div class="mb">年末のふりかえりと一緒に、<b>引き継ぎメモの見直し</b>を30分。取引先や支払いが変わっていないかを確認。</div></div>
+  </div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>会社の健康保険に入っている社長は、業務外の病気・けがで働けないとき<b>傷病手当金</b>の対象になりうる。</span></li>
+    <li><span class="n">2.</span><span>金額は<b>標準報酬月額の平均 ÷ 30 × 2/3</b>（1日あたり）。<b>待期3日</b>のあと4日目から。</span></li>
+    <li><span class="n">3.</span><span>期間は<b>通算1年6か月</b>（2022年1月から通算化）。途中で復帰した期間は数えない。</span></li>
+    <li><span class="n">4.</span><span><b>役員報酬を払い続けると出ない／一部なら差額</b>。期中の報酬変更は法人税のルールがあるので税理士に相談。</span></li>
+    <li><span class="n">5.</span><span>備えは<b>お金・手順書・代わりの人・保険の点検</b>の4つ。AIで「社長不在マニュアル」のたたき台を作ろう。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月13日時点で公表されている健康保険制度。支給期間の通算化は2022年〈令和4年〉1月1日施行）：<br>
+    ・協会けんぽ「傷病手当金」（支給要件・1日あたりの計算式・計算例・支給期間・継続給付）：<a href="https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/index.html">https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/index.html</a><br>
+    ・協会けんぽ よくあるご質問「病気やケガで会社を休んだとき（傷病手当金）」：<a href="https://www.kyoukaikenpo.or.jp/faq/benefit/002/index.html">https://www.kyoukaikenpo.or.jp/faq/benefit/002/index.html</a><br>
+    ・協会けんぽ「健康保険 傷病手当金 支給申請書 記入の手引き」（2026年3月版、役員は「法人役員」と記入）：<a href="https://www.kyoukaikenpo.or.jp/assets/k_shoute_guide2603.pdf">https://www.kyoukaikenpo.or.jp/assets/k_shoute_guide2603.pdf</a><br>
+    ・厚生労働省「令和4年1月1日から健康保険の傷病手当金の支給期間が通算化されます」：<a href="https://www.mhlw.go.jp/stf/newpage_22308.html">https://www.mhlw.go.jp/stf/newpage_22308.html</a><br>
+    ※本日は協会けんぽ・国税庁のサイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。12か月未満の加入者の計算方法、役員報酬を期中で変更する場合の法人税の扱い（定期同額給与）は、本記事では断定していません。ご自身のケースは加入先の協会けんぽ支部・健康保険組合と税理士で確認してください。例の金額は架空です。<br>
+    ・令和9年度税制改正大綱は本日時点で未公表のため、本記事には含めていません（公表後に続報予定）。<br>
+    ・関連記事：<a href="2026-12-12.html">年末の1年ふりかえり（12/12）</a>、<a href="2026-08-29.html">労災保険の特別加入（8/29）</a>、<a href="2026-11-22.html">紙1枚の事業計画（11/22）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務・社会保険の個別アドバイスではありません。加入している健康保険の種類、加入期間、役員報酬の支払い状況などによって、受給できるかどうかや金額は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家や、加入先の保険者（協会けんぽ支部・健康保険組合）にご相談ください。本記事の制度は、2026年12月時点で確認できた公的機関の情報（傷病手当金の支給期間通算化：2022年1月1日施行）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
