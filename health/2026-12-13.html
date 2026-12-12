@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-13</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 食べる時間と体重</div>
+  <h1>健康・栄養 最新トピック 2026-12-13 ── 「朝型」と「昼〜夜型」、食べる時間帯で変わる? 10代の時間制限食をくらべた試験を読む</h1>
+  <div class="subtitle">2026年12月、<strong>肥満のある12〜20歳</strong>を対象に「食べてよい8時間」を<strong>朝寄り(7〜15時)</strong>と<strong>昼〜夜寄り(12〜20時)</strong>に分けてくらべたRCTが、米国の医学誌 <em>JAMA Network Open</em> に載りました。結果は「どちらでもBMIは下がったが、差ははっきりしない」。そして<strong>「続けやすさ」では夜寄りに軍配</strong>。数字と、この試験で言えないことを整理します。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>94人をくじ引きで2つに分け、24週間(約6か月)、<strong>カロリー制限なし</strong>で「食べる時間だけ」を決めた試験。</li>
+    <li>BMIの指標は<strong>両方のグループで下がった</strong>。朝寄りのほうが数字は大きかったが、<strong>グループ間の差は統計的に確かとは言えなかった</strong>。</li>
+    <li>守れた日数は<strong>夜寄りのほうが多かった</strong>。朝寄りは家族の夕食や放課後の予定とぶつかりやすい。<strong>「何もしないグループ」がないため、効果そのものは確かめられていない</strong>。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">⏰ 時間制限食(TRE)</div>1日のうち<strong>食べてよい時間を決め</strong>、それ以外は食べない(水などはOK)方法。何を食べるかより「いつ食べるか」に注目する。</div>
+    <div class="def-item"><div class="dterm">🌅 早い時間制限食(eTRE)</div>食べる時間を<strong>朝〜午後早め</strong>に寄せるやり方。今回は7時〜15時。</div>
+    <div class="def-item"><div class="dterm">🌇 遅い時間制限食(lTRE)</div>食べる時間を<strong>昼〜夜</strong>に寄せるやり方。今回は12時〜20時。</div>
+    <div class="def-item"><div class="dterm">📈 BMIパーセンタイル</div>子ども・10代は成長中なので、BMIを<strong>同じ年齢・性別の子の中で何番目くらいか</strong>(100人中の順位)で見る。95以上が「肥満」の目安。</div>
+    <div class="def-item"><div class="dterm">🎲 RCT(ランダム化比較試験)</div>参加者を<strong>くじ引きでグループに分けて</strong>くらべる試験。グループ間の差を「やり方のちがい」のせいと考えやすい。</div>
+    <div class="def-item"><div class="dterm">🧭 探索的(たんさくてき)</div>「結論を出す」より<strong>「次に確かめるべきことを探す」</strong>段階の結果、という意味。</div>
+  </div>
+</div>
+
+<div class="card orange">
+  <h2>🕐 2つのグループの「食べてよい時間」</h2>
+  <div style="font-size:.8rem;display:flex;justify-content:space-between;margin:10px 0 2px 100px;color:#888"><span>0時</span><span>6時</span><span>12時</span><span>18時</span><span>24時</span></div>
+  <div class="rtm-row"><span class="lbl">🌅 朝寄り<br>(48人)</span>
+    <div class="rtm-track"><div style="position:absolute;top:0;bottom:0;left:29.2%;width:33.3%;background:#e09040;border-radius:6px;color:#fff;font-size:.72rem;line-height:26px;text-align:center">7〜15時</div></div></div>
+  <div class="rtm-row"><span class="lbl">🌇 昼〜夜寄り<br>(46人)</span>
+    <div class="rtm-track"><div style="position:absolute;top:0;bottom:0;left:50%;width:33.3%;background:#2a80bf;border-radius:6px;color:#fff;font-size:.72rem;line-height:26px;text-align:center">12〜20時</div></div></div>
+  <p style="font-size:.86rem;margin-top:10px">どちらも<strong>8時間</strong>。量やカロリーの制限は指示されていません。報道によると、両グループとも栄養についての短い個別相談(30分ほど)を1回受けています。ちがうのは<strong>「時間帯」だけ</strong>、という作りです。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 試験の流れ</h2>
+  <div class="flow">
+    <div class="flow-step">👥 12〜20歳<br>BMI 95パーセンタイル以上<br><strong>94人</strong></div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">🎲 くじ引き<br>朝寄り48人<br>昼〜夜寄り46人</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">📅 24週間<br>それぞれの<br>時間帯で生活</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">📋 最後まで測定<br><strong>74人</strong>(78.7%)</div>
+  </div>
+  <p style="font-size:.84rem;color:#666">途中でやめた人は朝寄り11人・昼〜夜寄り9人。理由は予定が合わない、連絡が取れない、肥満の薬を始めたい、など。米国の小児病院1か所で行われた試験です(試験登録番号 NCT05740254)。</p>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る結果(24週)</h2>
+  <div class="num-row">
+    <div class="num-card orange-bg"><div class="big">−4.7</div><div class="desc">🌅 朝寄り<br>BMIパーセンタイルの<br>平均の下がり幅(%ポイント)</div></div>
+    <div class="num-card blue-bg"><div class="big">−2.8</div><div class="desc">🌇 昼〜夜寄り<br>BMIパーセンタイルの<br>平均の下がり幅(%ポイント)</div></div>
+    <div class="num-card gray-bg"><div class="big">差は<br>不確か</div><div class="desc">2グループの差は<br>統計的に有意ではない</div></div>
+  </div>
+  <div class="num-row">
+    <div class="num-card orange-bg"><div class="big">5.0<span class="unit">日/週</span></div><div class="desc">🌅 朝寄りで<br>時間を守れた日数<br>(中央値)</div></div>
+    <div class="num-card blue-bg"><div class="big">6.0<span class="unit">日/週</span></div><div class="desc">🌇 昼〜夜寄りで<br>時間を守れた日数<br>(中央値)</div></div>
+    <div class="num-card"><div class="big">0<span class="unit">件</span></div><div class="desc">重い有害事象<br>(深刻な副作用・<br>体調トラブル)</div></div>
+  </div>
+  <p style="font-size:.86rem">「中央値(ちゅうおうち)」は、全員を小さい順に並べた<strong>真ん中の人の値</strong>。前もって決めておいた「続けられたと言える基準」を満たしたのは、<strong>昼〜夜寄りだけ</strong>でした。体重の変化率(何%減ったか)では朝寄りが有意に有利だったと報じられていますが、これは主な評価項目ではなく、補助的な結果です。著者らは、食べ方の問題行動(過食など)が増えた証拠は見られなかったとしています。</p>
+</div>
+
+<div class="card purple">
+  <h2>⚖️ 朝寄り vs 昼〜夜寄り:どっちがいい?</h2>
+  <div class="compare4">
+    <div class="c3-col orange">
+      <h3>🌅 朝寄り(7〜15時)</h3>
+      <ul>
+        <li>➕ BMIや体重の数字は<strong>やや大きく下がった</strong></li>
+        <li>➕ 大人のメタ分析でも、早い時間のほうが体重が減りやすい傾向</li>
+        <li>➖ 家族の夕食・部活・塾と<strong>ぶつかりやすい</strong></li>
+        <li>➖ 守れた日数が少なく、ばらつきが大きい</li>
+      </ul>
+    </div>
+    <div class="c3-col blue">
+      <h3>🌇 昼〜夜寄り(12〜20時)</h3>
+      <ul>
+        <li>➕ <strong>続けやすかった</strong>(週6日が中央値)</li>
+        <li>➕ 家族と夕食をとれる</li>
+        <li>➖ 数字の下がり方はやや小さめ</li>
+        <li>➖ 朝ごはんを抜く形になる</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><strong>💡 ここが大事:</strong>「理屈の上で効きそうな方法」と「生活の中で続けられる方法」は、ちがうことがあります。個人差に合わせる精密栄養学の考え方では、<strong>体内時計への効果</strong>だけでなく、<strong>家庭・学校の時間割に合うか</strong>も同じくらい大事な「個人差」です。</div>
+</div>
+
+<div class="card">
+  <h2>🌍 大人の研究ではどうだった?(2026年のネットワークメタ分析)</h2>
+  <p style="font-size:.86rem">2026年1月に <em>BMJ Medicine</em> に出た分析は、大人を対象にした<strong>41件のRCT・2,287人</strong>をまとめ、食べる時間帯や時間の長さのちがいを同時に比べました(ネットワークメタ分析=直接くらべていない方法どうしも、共通の比較相手を通じて間接的にくらべる方法)。</p>
+  <div class="num-row">
+    <div class="num-card orange-bg"><div class="big">−1.15<span class="unit">kg</span></div><div class="desc">早い時間制限食は<br>遅い時間制限食より<br>体重が減った(平均)</div></div>
+    <div class="num-card purple-bg"><div class="big">41<span class="unit">件</span></div><div class="desc">まとめたRCTの数<br>(合計2,287人)</div></div>
+  </div>
+  <p style="font-size:.84rem;color:#666">95%信頼区間(本当の値がありそうな幅)は −1.86〜−0.45 kg。差はあるが<strong>約1kgと小さめ</strong>で、対象は大人です。この結果を<strong>そのまま10代に当てはめることはできません</strong>。今回の10代の試験でも、朝寄りの数字は大きめだったものの、差ははっきりしませんでした。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ 研究を「種類・人数」で並べる</h2>
+  <table class="ev-table">
+    <tr><th>研究</th><th>種類・人数</th><th>わかったこと</th></tr>
+    <tr><td>10代の早い vs 遅い時間制限食<br>(JAMA Netw Open 2026)</td><td><span class="ev-badge ev-mid">RCT(1施設)</span><br>12〜20歳 94人<br>(完了74人)</td><td>どちらもBMIパーセンタイル低下、差は有意でない。続けやすさは昼〜夜寄りが上。</td></tr>
+    <tr><td>時間帯・長さの比較<br>(BMJ Medicine 2026)</td><td><span class="ev-badge ev-high">RCTのネットワークメタ分析</span><br>41件・2,287人(大人)</td><td>早い時間制限食は遅いものより体重 −1.15kg。証拠の確かさは約6割が「中〜高」と評価。</td></tr>
+  </table>
+</div>
+
+<div class="card red">
+  <h2>🔍 この試験で「言えること」と「言えないこと」</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">🙆 言えること</div>
+      <ul style="padding-left:1.1em">
+        <li>10代でも、8時間の時間制限食を<strong>6か月、多くの人が続けられた</strong></li>
+        <li>この試験の範囲では、<strong>重い有害事象はなかった</strong></li>
+        <li>時間帯によって<strong>守りやすさが変わる</strong></li>
+      </ul>
+    </div>
+    <div class="mx-cell ng"><div class="mx-head">🙅 言えないこと</div>
+      <ul style="padding-left:1.1em">
+        <li><strong>「時間制限食でやせる」</strong>:ふつうの食事のグループ(対照群)がないので、自然な変化や相談の効果と区別できない</li>
+        <li><strong>「朝寄りのほうが効く」</strong>:差は統計的に確かではない</li>
+        <li><strong>日本の10代にも同じ結果</strong>:米国の1施設・約100人の結果</li>
+        <li><strong>長い目での成長・健康への影響</strong>:期間は24週間</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:.86rem">著者ら自身も、標準的な治療をするグループがないため<strong>結果は「探索的」</strong>だと位置づけています。また、途中で約2割が抜けているので、<strong>最後まで残った人は「続けやすかった人」に偏っている</strong>可能性もあります。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 読み取りのまとめ</h2>
+  <ol class="step-list">
+    <li><div><strong>「いつ食べるか」は研究が進んでいる分野</strong>。大人では、早い時間帯のほうが体重が少し減りやすいという分析がある。</div></li>
+    <li><div><strong>10代では、まだ「比べてみた」段階</strong>。どちらの時間帯でも数字は下がったが、効果そのものを確かめるには対照群のある試験が必要。</div></li>
+    <li><div><strong>続けやすさも結果の一部</strong>。家族の生活リズムとぶつかる方法は、数字上よくても続かないことがある。</div></li>
+    <li><div><strong>成長期の食事制限は自己流でしない</strong>。この試験も医療チームの管理下で行われたもの。体重が気になるときは、まず小児科・かかりつけ医・管理栄養士に相談を。</div></li>
+  </ol>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Early vs Late Time-Restricted Eating in Youths With Obesity: A Randomized Clinical Trial. <em>JAMA Netw Open.</em> 2026年12月掲載(9巻12号) <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2857288">https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2857288</a> ／ PubMed <a href="https://pubmed.ncbi.nlm.nih.gov/43131048/">https://pubmed.ncbi.nlm.nih.gov/43131048/</a> ／ PMC <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13835198">https://pmc.ncbi.nlm.nih.gov/articles/PMC13835198</a></li>
+    <li>ClinicalTrials.gov. Early vs. Late Time-Restricted Eating in Adolescents With Obesity (EL TREA). NCT05740254 <a href="https://clinicaltrials.gov/study/NCT05740254">https://clinicaltrials.gov/study/NCT05740254</a></li>
+    <li>Chen ら. Effects of timing and eating duration of time restricted eating on metabolic outcomes: systematic review and network meta-analysis. <em>BMJ Medicine.</em> 2026;5(1):e001071. doi:10.1136/bmjmed-2024-001071 <a href="https://doi.org/10.1136/bmjmed-2024-001071">https://doi.org/10.1136/bmjmed-2024-001071</a> ／ PMC <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12829361">https://pmc.ncbi.nlm.nih.gov/articles/PMC12829361</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限で、JAMA Network・PubMed・PMC・ClinicalTrials.gov のページ本文を直接開けず、書誌情報・要約を検索で照合して確認しました。著者名・正確な掲載日・資金源・信頼区間など、本文でしか確認できない情報は載せていません。「30分ほどの栄養相談」と「体重の変化率で朝寄りが有意」は報道(AJMC、News-Medical 2026-12-08)の要約に基づく記述です。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。特に成長期の子ども・10代、糖尿病の治療中の方(低血糖のおそれ)、摂食障害の経験がある方、妊娠・授乳中の方は、食べる時間の制限を自己判断で始めないでください。実践の前に、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。特定の食事制限・サプリ・断食などを安易に始めることはおすすめしません。
+</div>
+
+</div>
+</body>
+</html>
