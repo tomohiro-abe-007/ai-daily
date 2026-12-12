@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-13: Google Nano Banana 3（2026年12月8日発表と報道・物単位編集/レイヤー/1K・2K生成と4K・8K拡大/SynthID・料金と提供範囲は報道で食い違い・公式ブログ未接続で検索要約のみ）
 - 2026-12-11: Google Gemini 4 Live / Live Translate（2026年12月2日発表と報道・最初の音まで0.39秒はGoogle発表・70以上の言語・日本語対応/料金は未確認・VentureBeat/Neowin/MarkTechPost/Google公式X投稿の検索要約のみ・一次ページ未確認）
 - 2026-12-10: 偽Claude Codeスキル TrojanPony/MopsStealer（AIR Security調べ・2026年11月26日時点で487リポジトリと報道・感染台数は未公表・二次報道のみ・Notebookcheck/Daily Security Review/Let's Data Science・公式で要確認）
 - 2026-12-09: EU AI法 ヌーディファイア（同意なき性的画像生成AI）禁止（2026年5月7日に暫定合意と報道・欧州議会が賛成423/反対57/棄権174で承認と報道・開始は2026年12月2日とTech Policy Press・各国の執行権限は不足と指摘・実際の運用は未確認・公式サイト接続不可のため検索要約のみ・官報等で要確認）
@@ -244,4 +245,5 @@
 - Anthropic が次の大型トレーニングを延期、OpenAI が Apple に反訴、Amazon がAIオフィスアプリ発表（2026年12月1〜7日のまとめ記事の記述・裏付け未確認）
 
 - ~~Ai2 Molmo 3~~ ← 2026-12-12 解説済み
-- 候補: Google Nano Banana 3（2026年12月8日とトラッカー掲載・要一次確認）／ Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
+- ~~Google Nano Banana 3~~ ← 2026-12-13 解説済み
+- 候補: Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
