@@ -96,11 +96,14 @@
 
 - 英語の since と for の使い分け(since yesterday / for two days、現在完了 How long have you had it?)とスペイン語 desde / hace / llevar + 期間 ── 12-12の続編
 - 英語の ill / sick / unwell / poorly と sick 付きの決まり文句(call in sick, sick leave, sick note)── 12-12の米英差の続編
-- スペイン語の病院の予約と受付(pedir cita / centro de salud / tarjeta sanitaria / urgencias)── 12-11の続編、スペイン生活の実用
+- 英語で病院の予約・受付をする(I'd like to make an appointment / I have an appointment at ~ / register as a new patient / GP・walk-in・urgent care・A&E)── 12-13のスペイン語版の逆向きブリッジ
+- スペイン語で役所の cita previa を取る(empadronamiento・NIE の窓口予約、¿Qué documentos necesito?)── 12-13の pedir cita の発展、スペイン生活の実用
+- スペイン語の reservar と pedir cita と quedar の使い分け(店・人に会う予約・友だちとの約束)── 12-13のワナの発展
 - スペイン語の薬の説明を読む(cada ocho horas / en ayunas / después de las comidas / comprimido・jarabe)── 12-11の薬局の続編
 - スペイン語の「ニセの友だち」まとめ(constipado/embarazada/éxito/carpeta/librería)── 12-11の constipado の発展
 
 ## 解説済みテーマ
+- 2026-12-13: スペイン語で病院の予約・受付をする(centro de salud/médico de familia/tarjeta sanitaria(TSI・バレンシアはSIP)、受診の流れ4ステップ、マドリード州の予約に必要な3情報、Quería pedir cita の丁寧な線過去、hueco/¿Le viene bien?/Es urgente、受付 Tengo cita a las ~/Le llamarán/anular、cita・consulta・pedir vs reservar のワナ、英語 make an appointment/GP/referral/A&E との対応表)── 12-11の続編
 - 2026-12-12: 英語で体調を伝える・薬局で薬を頼む(I have a ~ / My ~ hurts / I feel ~ の3型、-ache と a sore throat、a の付け忘れ・hurts/hurt、英国 sick=吐き気・迷ったら I don't feel well.、What seems to be the problem?/How long have you had it?/Since・For、I need something for…/prescription/OTC(FDA)、drugstore・chemist's、米911・英999/111、スペイン語 Tengo/Me duele/Estoy への対応、constipated/constipado)── 12-11のスペイン語版の逆向きブリッジ
 - 2026-12-10: 英語の天気の言い方と天気予報の聞き取り(天気の it と It's + 形容詞/-ing/It's a ~ day の3型、名詞+y で形容詞 sunny/cloudy/windy/foggy、It's raining/rainy/rain の区別(It's rain・It's sunning は×)、予報の high/low/chance of showers/partly cloudy、NWSの降水確率の定義、℉→℃(−32×5/9)と目安(−30÷2)、スペイン語 Hace/Está/Hay との対応)── 12-09のスペイン語天気の英語側
 - 2026-12-09: スペイン語の天気の言い方(4つの型 Hace + 名詞 calor/frío/sol/viento/fresco/buen・mal tiempo、動詞1語 Llueve/Nieva と Está lloviendo、Está nublado/despejado、Hay niebla/tormenta、mucho calor(muy にしない)、Hace frío/Tengo frío/Está frío の区別(Es frío・Soy frío は×)、¿Qué tiempo hace?、Estamos a 5 grados/bajo cero、va a llover、英語 It's cold/I'm cold との対応)── 12-07の ¡Qué calor! の続編
