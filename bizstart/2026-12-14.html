@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-14</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #5a4a8a 0%, #2e2350 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-14(月)・経理・債権管理（エバーグリーン／12/8記事「売掛金の年齢表」の続編）</div>
+  <h1>⏳ 1人法人スタート 最新トピック 2026-12-14<br>払ってもらえない請求書の「時効」を止める ── 「完成猶予」と「更新」のちがい</h1>
+  <div class="desc">売掛金（うりかけきん：あとで払ってもらう約束の売上）は、ずっと放っておくと<b>「消滅時効（しょうめつじこう：一定期間たつと請求できなくなるしくみ）」</b>にかかってしまいます。今日は、<b>時効を一時ストップする「完成猶予」</b>と、<b>ゼロから数え直す「更新」</b>のちがいを図で整理し、1人社長がふだんの仕事の中でできる「記録の残し方」を、生成AIの使い方とあわせて解説します。</div>
+  <div style="margin-top:10px"><span class="htag">#売掛金</span><span class="htag">#消滅時効</span><span class="htag">#民法</span><span class="htag">#債権管理</span><span class="htag">#マインド</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">売掛金の消滅時効（2020年4月1日以後に生じた債権の原則・民法166条）</div>
+    <div class="bv">知った時から 5年</div>
+    <div class="bs">（権利を使える時から10年、のどちらか早いほう）<br>会社どうしの請求書なら、ふつうは<b>「支払期日から5年」</b>と考えておけばOK。</div>
+  </div>
+  <div class="warn">⚠️ <b>請求書や督促メールを何度送っても、それだけでは時効は「リセット」されません。</b>リセット（更新）するには、相手に<b>「払う義務がある」と認めてもらう（承認）</b>か、<b>裁判所の手続き</b>が必要です。</div>
+  <div class="info">🧭 1人社長の作戦は<span class="hl">「早めに相手に認めてもらい、その証拠を残す」</span>。一部入金・分割払いの約束・残高確認書は、すべて大切な証拠になります。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔤 ② 2つの言葉を区別しよう</div>
+  <div class="matrix">
+    <div class="mx t"><div class="mh">⏸️ 完成猶予（かんせいゆうよ）</div><div class="mb">＝ <b>「ゴールの手前で一時停止」</b><br>決められた期間、時効が完成しない。<br>ただし、期間が終わればまた進む。<br>（昔の言葉では「停止」）</div></div>
+    <div class="mx k"><div class="mh">🔄 更新（こうしん）</div><div class="mb">＝ <b>「ゼロから数え直し」</b><br>それまでの経過期間は消えて、<br>その時からまた5年がスタート。<br>（昔の言葉では「中断」）</div></div>
+  </div>
+  <p style="font-size:0.84rem">2020年4月1日施行の改正民法で、<b>「中断」→「更新」、「停止」→「完成猶予」</b>と言葉が整理されました。古い解説記事を見るときは、言葉のちがいに注意しましょう。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗂️ ③ 時効を止める4つの方法（比較表）</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>方法</th><th>どんなこと？</th><th>効き目</th><th>注意点</th></tr></thead>
+    <tbody>
+      <tr><th>📮 催告（さいこく）<br><small>民法150条</small></th><td>「払ってください」と請求する（内容証明郵便など）</td><td>完成猶予<br><b>6か月</b></td><td>猶予中に<b>もう一度催告しても延びない</b>。6か月の間に次の手を打つ</td></tr>
+      <tr><th>🤝 協議の合意<br><small>民法151条</small></th><td>「支払いについて話し合う」と<b>書面（電子データも可）</b>で合意する</td><td>完成猶予<br><b>原則1年</b>まで</td><td>くり返し合意できるが<b>通算5年</b>が上限。催告による猶予中にした合意は効き目なし</td></tr>
+      <tr><th>✍️ 承認（しょうにん）<br><small>民法152条</small></th><td>相手が「払う義務がある」と認める（一部入金・支払い猶予のお願い・残高確認書への記名など）</td><td class="hi">更新<br>（ゼロから）</td><td>口頭だと証拠が残らない。<b>メール・書面で残す</b></td></tr>
+      <tr><th>⚖️ 裁判所の手続き<br><small>民法147条</small></th><td>支払督促・訴訟など</td><td>手続き中は完成猶予<br>権利が確定すれば<b>更新</b></td><td>費用と手間がかかる。弁護士・司法書士に相談</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="info">📌 ポイントは、<span class="hlg">1人社長がふだんの仕事の中でいちばん使いやすいのは「承認」</span>だということ。相手が少しでも払ってくれた、「来月まで待って」と返信してくれた ── それが証拠になります。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📈 ④ 図で見る：時効の「進み方」</div>
+  <p style="font-size:0.85rem">例：支払期日が<b>2026年1月31日</b>の売掛金（架空の例・日付はおおよその目安）</p>
+  <div class="flow">
+    <div class="fb"><span class="ic">📅</span><b>支払期日</b>2026/1/31<br>ここから5年を<br>数え始める</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">📧</span><b>督促メール</b>何通送っても<br>時効は<br>進み続ける</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">💴</span><b>一部入金</b>2027/6/30<br>＝承認 → 更新<br>ここから5年</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🏁</span><b>新しいゴール</b>2032/6/30ごろ<br>それまでに<br>回収・次の手</div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">何もしない場合</div><div class="sv">2031/1/31ごろ</div><div class="su">時効完成の目安</div></div>
+    <div class="stat"><div class="sl">内容証明で催告</div><div class="sv">＋6か月</div><div class="su">1回だけ・延長不可</div></div>
+    <div class="stat now"><div class="sl">一部入金（承認）</div><div class="sv">ゼロから5年</div><div class="su">いちばん強い</div></div>
+  </div>
+  <p style="font-size:0.8rem">※期間の正確な数え方（初日を数えるかなど）は個別の事情で変わります。時効が近い債権は、早めに専門家へ相談してください。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🛠️ ⑤ 1人社長の実務：4ステップで「証拠」を残す</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>年齢表で「遅れ」を見つける</b>：月1回、売掛金を期日からの日数で区分（<a href="2026-12-08.html">12/8記事</a>）。61日以上は要注意。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>相手の「返事」をもらう</b>：電話だけで終わらせず、「○月○日までに○円お支払いいただけるとのこと、承知しました」と<b>メールで確認</b>を送り、返信をもらう。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>分割払いなら「合意書」に</b>：残高・回数・各回の金額・期日を書き、相手の記名をもらう（電子契約サービスでも可）。<b>残高を認める一文</b>が入っているかを確認。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">4</div><div class="f-text"><b>止まったら早めに専門家へ</b>：連絡がとれない・「払わない」と言われたら、<b>内容証明（催告）で6か月の時間を確保</b>しつつ、支払督促などを弁護士・司法書士に相談。</div></div>
+  <ul class="check-list" style="margin-top:12px">
+    <li><span class="ck">✔</span><span>証拠は<b>「売掛金ごと」</b>にフォルダ分け（請求書・やりとりのメール・入金記録・合意書）</span></li>
+    <li><span class="ck">✔</span><span>一部入金があった日は、会計ソフトのメモ欄に<b>「承認：○年○月○日」</b>と書いておく</span></li>
+    <li><span class="ck-bad">✖</span><span>電話で「払います」と言われただけ ── 記録がないと、あとで証明しにくい</span></li>
+  </ul>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🕰️ ⑥ 古い売掛金は要注意 ── 2020年4月より前の契約</div>
+  <p>改正民法には<b>経過措置（けいかそち：古いケースには古いルールを使う決まり）</b>があります。<span class="hlo">2020年4月1日より前に生じた債権（その前に結んだ契約から生じたものを含む）</span>は、時効の期間について<b>改正前のルール</b>が使われます。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>債権が生じた時期</th><th>使うルール</th><th>ひとこと</th></tr></thead>
+    <tbody>
+      <tr><th>2020/4/1 以後（契約も以後）</th><td class="hi">改正民法（原則5年）</td><td>設立したばかりの会社は、ほぼこちら</td></tr>
+      <tr><th>2020/3/31 以前<br>（または契約がそれ以前）</th><td>改正前の民法</td><td>業種によって1〜3年などの「短い時効」があった。とくに<b>個人事業から法人へ引き継いだ古い売掛金</b>は専門家に確認</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ そのまま使えるお願い文（生成AI）</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：時効の目安カレンダーを作る</div>
+    次の売掛金リスト（取引先はA社・B社のように伏せています）について、<b>支払期日・最後に入金や「支払いを待ってほしい」という連絡があった日</b>から、消滅時効の目安日（原則5年）を計算し、<b>目安日が近い順</b>に表にしてください。「最後に相手が認めた日」が無いものは支払期日から数えてください。<b>法的な判断はせず</b>、「要専門家確認」の列を付けてください。<br>
+    <span class="fill">（取引先記号・金額・支払期日・最後の入金日や返信日を貼り付け）</span>
+  </div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：分割払いの確認メールのたたき台</div>
+    取引先から「残り○円を3回に分けて払いたい」と連絡がありました。相手との関係を大切にしつつ、<b>①現在の残高、②各回の金額と期日、③遅れた場合の連絡のお願い</b>を確認する、ていねいなメールの下書きを作ってください。相手に<b>「残高に間違いがないか」を返信で確認してもらう一文</b>を入れてください。強い言葉やおどし文句は使わないでください。
+  </div>
+  <div class="warn">⚠️ AIの答えは<b>下書き</b>です。時効が完成しているかどうか、合意書の文言が十分かどうかは、弁護士・司法書士に確認してください。取引先の実名・口座番号・個人の情報はAIに入力しないでください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：「待つ」より「記録」</div>
+  <p>1人社長は「催促すると関係が悪くなるかも…」と遠慮しがちです。でも、<span class="hl">きちんと確認するのは、相手を責めることではなく「お互いの約束をはっきりさせること」</span>。ていねいな確認メールは、むしろ信頼につながります。</p>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">📆 月1回の「売掛金デー」</div><div class="mb">月末30分チェック（<a href="2026-10-31.html">10/31記事</a>）に、<b>遅れている売掛金の「最後の承認日」</b>の確認を追加。</div></div>
+    <div class="mx p"><div class="mh">🚪 損切りの線も決めておく</div><div class="mb">回収コストが金額を上回るなら、専門家・税理士と相談のうえ<b>貸倒れ処理</b>も選択肢。ずるずる悩む時間も費用です。</div></div>
+  </div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>売掛金の時効は原則<b>知った時から5年／使える時から10年</b>（2020年4月1日以後に生じた債権）。</span></li>
+    <li><span class="n">2.</span><span><b>完成猶予＝一時停止、更新＝ゼロから数え直し</b>。請求書・督促メールだけでは更新されない。</span></li>
+    <li><span class="n">3.</span><span>催告は<b>6か月の猶予が1回だけ</b>。書面の協議合意は<b>原則1年・通算5年まで</b>。</span></li>
+    <li><span class="n">4.</span><span>一部入金・支払い猶予のお願いなど相手の<b>「承認」で更新</b>。メール・書面で証拠を残す。</span></li>
+    <li><span class="n">5.</span><span>2020年4月より前の債権は<b>改正前のルール</b>。迷ったら早めに専門家へ。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月14日時点の民法〈2017年改正・2020年〈令和2年〉4月1日施行〉）：<br>
+    ・民法150条（催告による時効の完成猶予：6箇月・再度の催告は効力なし）条文：<a href="https://ja.wikibooks.org/wiki/%E6%B0%91%E6%B3%95%E7%AC%AC150%E6%9D%A1">https://ja.wikibooks.org/wiki/民法第150条</a><br>
+    ・民法151条（協議を行う旨の合意：書面・1年・通算5年・電磁的記録も可）条文：<a href="https://ja.wikibooks.org/wiki/%E6%B0%91%E6%B3%95%E7%AC%AC151%E6%9D%A1">https://ja.wikibooks.org/wiki/民法第151条</a><br>
+    ・民法147条（裁判上の請求等による時効の完成猶予及び更新）条文：<a href="https://ja.wikibooks.org/wiki/%E6%B0%91%E6%B3%95%E7%AC%AC147%E6%9D%A1">https://ja.wikibooks.org/wiki/民法第147条</a><br>
+    ・法務省「民法（債権法）改正」関係資料（消滅時効の期間・経過措置）：<a href="https://www.moj.go.jp/content/001259610.pdf">https://www.moj.go.jp/content/001259610.pdf</a><br>
+    ・政府広報 法務省パンフレット「民法（債権関係）が改正されます」：<a href="https://www.gov-online.go.jp/assets/moj_minpo_saikenkankei_kaisei.pdf">https://www.gov-online.go.jp/assets/moj_minpo_saikenkankei_kaisei.pdf</a><br>
+    ・厚生労働省資料（改正民法附則10条4項の経過措置の具体例）：<a href="https://www.mhlw.go.jp/content/10900000/000538380.pdf">https://www.mhlw.go.jp/content/10900000/000538380.pdf</a><br>
+    ・国土交通省資料（施行日前に生じた債権は原則として改正前民法を適用）：<a href="https://www1.mlit.go.jp:8088/common/001286070.pdf">https://www1.mlit.go.jp:8088/common/001286070.pdf</a><br>
+    ※本日は e-Gov法令検索・法務省・国税庁のサイトへ直接接続できず、上記ページの検索結果に表示された条文・記載をもとにまとめています。正式な条文は<a href="https://laws.e-gov.go.jp/">e-Gov法令検索</a>の民法でご確認ください。支払督促・訴訟の細かな手続き、時効の期間の具体的な数え方、時効完成後の扱いは本記事では断定していません。例の日付・金額は架空です。<br>
+    ・令和9年度税制改正大綱は本日時点で未公表のため、本記事には含めていません（公表後に続報予定）。<br>
+    ・関連記事：<a href="2026-12-08.html">売掛金の年齢表と与信管理（12/8）</a>、<a href="2026-10-27.html">生成AIで入金確認と催促メール（10/27）</a>、<a href="2026-10-31.html">月末の30分チェック（10/31）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。契約の内容、債権が生じた時期、相手とのやりとりの記録などによって、時効の期間や完成猶予・更新の有無は変わります。具体的な判断は、弁護士・司法書士・税理士などの専門家にご相談ください。本記事の制度は、2026年12月時点の民法（2020年4月1日施行の改正民法）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
