@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-14</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 腸内細菌と睡眠</div>
+  <h1>健康・栄養 最新トピック 2026-12-14 ── よく眠れる高齢者の腸には「ある菌」が多い? 869人の“一度だけ測った”研究を読む</h1>
+  <div class="subtitle">米国の高齢者を長く追いかけている研究(ボルチモア加齢縦断研究)のデータで、<strong>睡眠と腸内細菌の関係</strong>を調べた論文が、睡眠の専門誌 <em>SLEEP</em> に載りました(2026年8月オンライン公開、11月号)。12月10日には大学が紹介記事を出しています。見えたのは<strong>「ある1種類の菌」との関連</strong>。ただしこれは<strong>ある時点の“スナップ写真”</strong>で、菌が眠りを良くするとまでは言えません。論文と報道の言い方のずれも含めて読み解きます。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>869人の高齢者の<strong>便(うんち)の遺伝子</strong>と、<strong>睡眠のアンケート</strong>(うち332人は腕時計型の睡眠計も)を一度に調べた<strong>横断研究</strong>。</li>
+    <li>アンケートでも睡眠計でも、睡眠の乱れは<strong>同じ1種類の菌「<em>Eubacterium</em> sp. CAG:251」が少ないこと</strong>と関連していた。</li>
+    <li>腸の菌の「多様さ」の結果は<strong>ばらばらで一貫しなかった</strong>。著者ら自身が「<strong>探索的</strong>(仮説を探す段階)」と書いており、<strong>菌を増やせば眠れる、とは言えない</strong>。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🦠 腸内細菌(腸内細菌叢)</div>腸にすむ、たくさんの種類の細菌の集まり。食事・薬・年齢などで顔ぶれが変わる。</div>
+    <div class="def-item"><div class="dterm">🧬 メタゲノム解析</div>便に含まれる<strong>細菌の遺伝子をまるごと読んで</strong>、どんな菌がどれだけいるかを調べる方法。</div>
+    <div class="def-item"><div class="dterm">⌚ アクチグラフィ</div>手首につける<strong>動きのセンサー</strong>で、寝ている・起きているを推定する方法。アンケートより客観的。</div>
+    <div class="def-item"><div class="dterm">😴 睡眠効率</div>布団に入っていた時間のうち、<strong>実際に眠っていた割合</strong>。高いほど「よく眠れた」。</div>
+    <div class="def-item"><div class="dterm">🌙 中途覚醒</div>眠ったあと、<strong>夜中に目が覚めてしまう</strong>こと。</div>
+    <div class="def-item"><div class="dterm">📸 横断研究</div>ある<strong>一時点だけ</strong>を測ってくらべる研究。「どちらが先か」はわからない。</div>
+  </div>
+</div>
+
+<div class="card orange">
+  <h2>🌈 「多様性」は2つの物差しでできている</h2>
+  <p style="font-size:.86rem">腸内細菌の「多様性(いろいろな菌がいること)」は、ふつう2つの見方を合わせて考えます。花だんにたとえると:</p>
+  <div class="compare4">
+    <div class="c3-col green">
+      <h3>🔢 豊かさ(リッチネス)</h3>
+      <p>何<strong>種類</strong>の花が咲いているか。<br>🌷🌼🌻🌹🌸 = 5種類</p>
+    </div>
+    <div class="c3-col blue">
+      <h3>⚖️ 均等さ(イーブンネス)</h3>
+      <p>それぞれの花が<strong>同じくらいずつ</strong>咲いているか。<br>🌷🌷🌼🌼🌻🌻 は均等<br>🌷🌷🌷🌷🌷🌼 はかたより</p>
+    </div>
+    <div class="c3-col purple">
+      <h3>🧮 シャノン指数</h3>
+      <p>「種類の数」と「均等さ」の<strong>両方をまとめた</strong>点数。どちらが高くても点数が上がる。</p>
+    </div>
+  </div>
+  <p style="font-size:.84rem;color:#666">一般に「多様性が高い腸は健康的」と言われがちですが、<strong>いつも「高いほど良い」とは限らない</strong>ことが、今回の結果からも見えてきます(下で説明)。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 研究の流れ</h2>
+  <div class="flow">
+    <div class="flow-step">👥 ボルチモア加齢縦断研究<br>の参加者<br><strong>869人</strong></div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">💩 便の遺伝子を解析<br>+<br>📝 睡眠アンケート</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">⌚ うち<strong>332人</strong>は<br>睡眠計も装着</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">📊 睡眠の項目と<br>菌の多様性・<br>1つ1つの菌を照合</div>
+  </div>
+  <p style="font-size:.84rem;color:#666">報道によると、参加者の平均年齢は約71歳。米国の地域に住む、比較的元気な高齢者が中心の研究です。</p>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る</h2>
+  <div class="num-row">
+    <div class="num-card"><div class="big">869<span class="unit">人</span></div><div class="desc">アンケート+<br>便の解析をした人</div></div>
+    <div class="num-card blue-bg"><div class="big">332<span class="unit">人</span></div><div class="desc">睡眠計でも<br>測った人</div></div>
+    <div class="num-card purple-bg"><div class="big">1<span class="unit">種</span></div><div class="desc">アンケートと睡眠計の<br>両方で関連が出た菌<br>(<em>Eubacterium</em> sp. CAG:251)</div></div>
+    <div class="num-card gray-bg"><div class="big">1<span class="unit">回</span></div><div class="desc">測った回数<br>(時間を追った<br>変化は見ていない)</div></div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>🔬 わかったこと:3つの結果</h2>
+  <ol class="step-list">
+    <li><div><strong>同じ菌に「両方から」行き着いた</strong><br>夜中に目が覚めることが多いと答えた人ほど、<em>Eubacterium</em> sp. CAG:251 が<strong>いない・少ない</strong>傾向。睡眠計で<strong>睡眠効率が高い</strong>人ほど、この菌が<strong>いる・多い</strong>傾向。主観(本人の感じ方)と客観(機械)の別々の物差しが同じ菌を指した点が、この研究のいちばんの見どころです。</div></li>
+    <li><div><strong>「寝つきが悪い人ほど多様性が高い」という意外な向き</strong><br>週5回以上寝つけないと答えた人は、シャノン指数(β=0.41標準偏差、95%信頼区間 0.09〜0.73)と均等さが<strong>高かった</strong>。種類の数(豊かさ)とは関連なし。</div></li>
+    <li><div><strong>睡眠計の結果と多様性は関連なし</strong><br>睡眠計で測った睡眠の項目は、どれも多様性の指標と関連していませんでした。著者らは「多様性全体の結果は限られていて、一貫しない」とまとめています。</div></li>
+  </ol>
+  <div class="warn"><strong>💡 「CAG:251」ってなに?</strong> 名前に番号がついているのは、<strong>遺伝子データから見つかったものの、まだ正式な種の名前がついていない菌のグループ</strong>だからです。どんな働きをする菌なのかは、まだよくわかっていません。</div>
+</div>
+
+<div class="card red">
+  <h2>📰 論文と報道、言い方のずれに注意</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">📄 論文の要約では</div>
+      <ul style="padding-left:1.1em">
+        <li>均等さ(と多様性)が高いのは<strong>「寝つきが悪い」人</strong>のほう</li>
+        <li>睡眠計の睡眠とは関連なし</li>
+        <li>多様性の結果は<strong>「限られ、一貫しない」</strong></li>
+        <li>結果は<strong>探索的</strong>で、時間を追った研究での再確認が必要</li>
+      </ul>
+    </div>
+    <div class="mx-cell ng"><div class="mx-head">🗞️ 大学の紹介記事(12/10)では</div>
+      <ul style="padding-left:1.1em">
+        <li>「種類の数より<strong>均等さのほうが睡眠の質と強く関係</strong>」という見出し寄りの表現</li>
+        <li>読み手は「均等な腸=よく眠れる」と受け取りやすい</li>
+        <li>※記事も「さらに研究が必要」とは書いている</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:.86rem">報道の文章はうそではなくても、<strong>関連の「向き」や「どの測り方で出たか」</strong>が抜け落ちることがあります。気になる話題は、<strong>論文の要約(アブストラクト)にもどって確かめる</strong>のが安全です。</p>
+</div>
+
+<div class="card orange">
+  <h2>🔄 「菌 → 睡眠」とは限らない:4つの可能性</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>① 菌 ➡ 睡眠</h3><p>菌が作る物質が、脳や体内時計に働いて眠りに影響する(研究者が考える仮説)。</p></div>
+    <div class="c3-col blue"><h3>② 睡眠 ➡ 菌</h3><p>眠りが乱れると、食べる時間や量が変わり、腸の菌が変わる(<strong>逆の因果</strong>)。</p></div>
+    <div class="c3-col purple"><h3>③ 共通の原因</h3><p>食事・運動量・持病・<strong>薬</strong>(睡眠薬や胃薬など)が、睡眠と菌の両方に影響している(<strong>交絡</strong>)。</p></div>
+    <div class="c3-col red"><h3>④ たまたま</h3><p>何百種類もの菌を一度に調べると、<strong>偶然の「当たり」</strong>も出やすい(多重検定)。別の集団での再現が必要。</p></div>
+  </div>
+  <p style="font-size:.84rem;color:#666">横断研究では、これらを<strong>区別できません</strong>。①を確かめるには、同じ人を時間を追って測る研究や、菌を変える介入試験(RCT)が必要です。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ この研究の「エビデンスの強さ」</h2>
+  <table class="ev-table">
+    <tr><th>項目</th><th>内容</th><th>評価</th></tr>
+    <tr><td>研究の種類</td><td>観察研究(横断研究)</td><td><span class="ev-badge ev-low">因果は言えない</span></td></tr>
+    <tr><td>人数</td><td>869人(睡眠計は332人)</td><td><span class="ev-badge ev-mid">中くらい</span></td></tr>
+    <tr><td>対象</td><td>米国の地域に住む高齢者</td><td><span class="ev-badge ev-mid">若い人・日本人に<br>そのまま当てはまらない</span></td></tr>
+    <tr><td>強み</td><td>遺伝子レベルの菌の解析+主観・客観の両方の睡眠評価</td><td><span class="ev-badge ev-high">方法はていねい</span></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>🧭 読み取りのまとめ</h2>
+  <ol class="step-list">
+    <li><div><strong>「よく眠れる人の腸には、ある菌が多い」</strong>という<strong>関連</strong>が見つかった。次の研究で確かめるべき候補が1つ絞られた、という意味が大きい。</div></li>
+    <li><div><strong>「多様性が高い=よく眠れる」ではなかった</strong>。むしろ一部では逆向き。単純な「多様性信仰」には注意。</div></li>
+    <li><div><strong>この菌を増やすサプリや食品は、今のところない</strong>。「睡眠に効く腸活」をうたう商品を、この研究を根拠に選ぶのは早い。</div></li>
+    <li><div><strong>眠りの悩みが続くときは、まず原因を調べる</strong>。睡眠時無呼吸・うつ・薬の影響などが隠れていることもあるので、医師に相談を。</div></li>
+  </ol>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Tilves ら. Associations of self-reported and actigraphic sleep with gut microbiome composition and diversity among older adults. <em>SLEEP.</em> 2026;49(11):zsag217(2026年8月オンライン公開). doi:10.1093/sleep/zsag217 <a href="https://doi.org/10.1093/sleep/zsag217">https://doi.org/10.1093/sleep/zsag217</a> ／ <a href="https://academic.oup.com/sleep/article/49/11/zsag217/8756962">https://academic.oup.com/sleep/article/49/11/zsag217/8756962</a> ／ PubMed <a href="https://pubmed.ncbi.nlm.nih.gov/42570316/">https://pubmed.ncbi.nlm.nih.gov/42570316/</a> ／ PMC <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13747337">https://pmc.ncbi.nlm.nih.gov/articles/PMC13747337</a></li>
+    <li>University of Colorado Anschutz. Gut microbiome and sleep(紹介記事、2026-12-10) <a href="https://news.cuanschutz.edu/medicine/gut-microbiome-and-sleep">https://news.cuanschutz.edu/medicine/gut-microbiome-and-sleep</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限で、論文・PubMed・大学ページの本文を直接開けず、書誌情報と要約を検索で照合して確認しました。著者の全員の名前・資金源・調整した要因の一覧・菌の関連の効果量など、本文でしか確認できない情報は載せていません。「平均年齢 約71歳」は報道(2026年9月の二次記事)の記述です。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。眠れない状態が続く、日中ひどく眠い、いびきや呼吸の停止を指摘された、といった場合は自己判断せず受診してください。プロバイオティクスなどのサプリや食事制限を始める前には、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。特定のサプリ・食事制限・断食などを安易に始めることはおすすめしません。
+</div>
+
+</div>
+</body>
+</html>
