@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-14: Siri AI 1日利用上限（iOS 27.3ベータ・基本プラン320→20回/約94%減と報道・測定は外部研究者pdfu・Apple未公表・2TBは1台20回+共有80回・UK/EU/韓国/ブラジルは増量対象外と報道・ベータのバグの可能性・9to5Mac 2026/11/18/MacObserver/gori.me/iThinkDiff検索要約のみ・公式で要確認）
 - 2026-12-13: Google Nano Banana 3（2026年12月8日発表と報道・物単位編集/レイヤー/1K・2K生成と4K・8K拡大/SynthID・料金と提供範囲は報道で食い違い・公式ブログ未接続で検索要約のみ）
 - 2026-12-11: Google Gemini 4 Live / Live Translate（2026年12月2日発表と報道・最初の音まで0.39秒はGoogle発表・70以上の言語・日本語対応/料金は未確認・VentureBeat/Neowin/MarkTechPost/Google公式X投稿の検索要約のみ・一次ページ未確認）
 - 2026-12-10: 偽Claude Codeスキル TrojanPony/MopsStealer（AIR Security調べ・2026年11月26日時点で487リポジトリと報道・感染台数は未公表・二次報道のみ・Notebookcheck/Daily Security Review/Let's Data Science・公式で要確認）
