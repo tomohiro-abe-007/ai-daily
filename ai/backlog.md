@@ -248,3 +248,5 @@
 - ~~Ai2 Molmo 3~~ ← 2026-12-12 解説済み
 - ~~Google Nano Banana 3~~ ← 2026-12-13 解説済み
 - 候補: Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
+- ~~Interoperable Context（4社の相互運用イニシアチブ）~~ ← 2026-12-15 解説済み（Anthropicの参加有無・仕様の続報は未着手）
+- 候補: Midjourney V9（2026年12月9〜10日ごろ・ライブプレビュー/4Kアップスケーラ/Thinking mode・二次報道のみ・要一次確認）／ FLUX 3.1 Video／Ideogram 4.6 Dev（トラッカー掲載・要確認）
