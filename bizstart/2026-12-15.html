@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-15</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #1e6a6a 0%, #0f3a3e 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-15(火)・経理・契約の基本（エバーグリーン／12/8「売掛金の年齢表」・12/14「時効」の続編）</div>
+  <h1>🧾 1人法人スタート 最新トピック 2026-12-15<br>請求書・契約書の「支払条件」の書き方 ── 締め日・支払サイト・振込手数料・遅延損害金</h1>
+  <div class="desc">「いつ・いくら・どうやって払ってもらうか」を書いたものが<b>支払条件（しはらいじょうけん）</b>です。ここがあいまいだと、入金が遅れても強く言えず、資金繰り（しきんぐり：手元のお金のやりくり）が苦しくなります。今日は、<b>決めておくべき5つの項目</b>と、<b>決めなかったときに民法ではどうなるか</b>を図で整理し、そのまま使える書き方の例と生成AIのお願い文を紹介します。</div>
+  <div style="margin-top:10px"><span class="htag">#請求書</span><span class="htag">#契約書</span><span class="htag">#支払サイト</span><span class="htag">#遅延損害金</span><span class="htag">#法定利率</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">契約で利率を決めていないときの遅延損害金（ちえんそんがいきん：遅れたことへの埋め合わせのお金）の利率</div>
+    <div class="bv">法定利率 年3%</div>
+    <div class="bs">2026年（令和8年）4月1日〜2029年（令和11年）3月31日の期間（民法404条・法務省告示）<br>3年ごとに見直されるしくみ。今回は<b>据え置き</b>。</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="sl">利率を契約で決めない</div><div class="sv">年3%</div><div class="su">法定利率（民法419条）</div></div>
+    <div class="stat"><div class="sl">相手が消費者のとき<br>遅延の違約金の上限</div><div class="sv">年14.6%</div><div class="su">超える部分は無効</div></div>
+    <div class="stat"><div class="sl">振込手数料を<br>決めない</div><div class="sv">払う側</div><div class="su">原則（民法485条）</div></div>
+    <div class="stat now"><div class="sl">個人フリーランスに<br>発注するとき</div><div class="sv">60日以内</div><div class="su">受け取った日から</div></div>
+  </div>
+  <div class="info">🧭 1人社長の作戦は<span class="hl">「最初の見積書・契約書の段階で、支払条件の5点セットを書いておく」</span>。あとから言い出すより、ずっとラクで角も立ちません。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧩 ② 支払条件の「5点セット」</div>
+  <div class="matrix">
+    <div class="mx m"><div class="mh">📅 1. 締め日（しめび）</div><div class="mb">何日までの仕事を1回分にまとめて請求するか。<br>例：<b>毎月末日締め</b></div></div>
+    <div class="mx t"><div class="mh">⏱️ 2. 支払期日・支払サイト</div><div class="mb">支払サイト＝締め日から支払日までの期間。<br>例：<b>翌月末日払い</b>（約30日）</div></div>
+    <div class="mx k"><div class="mh">🏦 3. 支払方法・振込先</div><div class="mb">銀行振込／口座名義（会社名）。<br>名義は<b>会社の口座</b>に統一（社長個人の口座はNG）</div></div>
+    <div class="mx m"><div class="mh">💸 4. 振込手数料の負担</div><div class="mb">決めないと原則は<b>払う側</b>の負担。<br>「振込手数料は貴社負担」と明記</div></div>
+    <div class="mx p"><div class="mh">⚠️ 5. 遅延損害金</div><div class="mb">期日に遅れたときの利率。<br>書かなければ<b>法定利率 年3%</b></div></div>
+    <div class="mx t"><div class="mh">➕ おまけ：前払い・着手金</div><div class="mb">大きい案件・初めての相手は<br><b>「着手時50%・納品時50%」</b>なども検討</div></div>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">➡️ ③ 図で見る：「月末締め・翌月末払い」のお金の流れ</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">🛠️</span><b>仕事・納品</b>11月中<br>（例：11/10納品）</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">📌</span><b>締め日</b>11/30<br>11月分をまとめる</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🧾</span><b>請求書発行</b>12月初め<br>締め後すぐ送る</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">💴</span><b>入金</b>12/31<br>納品から約50日後</div>
+  </div>
+  <p style="font-size:0.85rem">支払サイトが長いほど、<b>働いてからお金が入るまでの「待ち時間」</b>が延びます（同じ11/10納品の場合の目安・架空例）。</p>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">月末締め・翌月末払い</div><div class="sv">約50日</div><div class="su">よくある形</div></div>
+    <div class="stat"><div class="sl">月末締め・翌々月末払い</div><div class="sv">約80日</div><div class="su">手元資金に余裕が必要</div></div>
+    <div class="stat now"><div class="sl">納品後14日以内払い</div><div class="sv">14日</div><div class="su">小さな会社には助かる</div></div>
+  </div>
+  <div class="info">📌 相手のルール（「当社は翌々月払いです」など）に合わせるときは、<span class="hlg">その分の資金繰りを先に確認</span>（<a href="2026-11-01.html">11/1記事「資金繰り3か月先読み」</a>）。交渉できるなら「初回だけでも短く」をお願いしてみましょう。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">⚖️ ④ 比較表：決めておかないと、民法ではどうなる？</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>契約・請求書で決めていない場合（民法の原則）</th><th>決めておいた場合</th></tr></thead>
+    <tbody>
+      <tr><th>支払期日</th><td>期限を決めていない代金は、<b>「払ってください」と請求を受けた時から</b>遅れ扱い（民法412条3項）</td><td class="hi">決めた日の翌日から遅れ扱い。ハッキリする</td></tr>
+      <tr><th>遅延損害金</th><td><b>法定利率 年3%</b>（民法404条・419条）</td><td>決めた利率（法定利率より高い場合はそちら）。ただし相手が消費者なら<b>年14.6%</b>を超える部分は無効</td></tr>
+      <tr><th>振込手数料</th><td>支払う費用は<b>払う側（債務者）</b>の負担（民法485条）</td><td>合意した負担者。「差し引いて振り込まれた」トラブルを防げる</td></tr>
+      <tr><th>支払う場所</th><td>原則は受け取る側の住所に持参（民法484条）── 実務ではピンとこない</td><td>「下記口座へ振込」と書けばスッキリ</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.82rem">※2020年3月まであった「会社どうしの取引は年6%（商事法定利率）」は、2020年4月1日施行の改正で<b>廃止</b>され、民法の法定利率に一本化されています。古いひな形に「商事法定利率6%」とあれば書き直しを。</p>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧮 ⑤ 計算してみよう：遅延損害金はいくら？</div>
+  <p style="font-size:0.86rem">例：売掛金 <b>100万円</b> が <b>30日</b> 遅れた場合（1年＝365日で日割り・架空例）</p>
+  <div class="stats-row c2">
+    <div class="stat"><div class="sl">法定利率 年3%</div><div class="sv">約2,466円</div><div class="su">100万円 × 3% × 30/365</div></div>
+    <div class="stat now"><div class="sl">約定 年14.6%</div><div class="sv">12,000円</div><div class="su">100万円 × 14.6% × 30/365</div></div>
+  </div>
+  <div class="warn">💡 金額だけ見ると小さいですよね。遅延損害金の本当の役目は<b>「期日を守ってもらう目印」</b>です。条文に書いてあるだけで、相手の支払いの優先順位が上がることもあります。実際に請求するかどうかは、相手との関係を見て判断しましょう。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">✍️ ⑥ そのまま使える書き方の例</div>
+  <div class="prompt-box">
+    <div class="ph">🧾 請求書の下の方に書く例</div>
+    お支払期限：<span class="fill">2027年1月31日</span><br>
+    お振込先：<span class="fill">○○銀行 ○○支店 普通 1234567 カ）○○</span><br>
+    ※恐れ入りますが、振込手数料は貴社にてご負担ください。<br>
+    ※お支払期限を過ぎた場合、年<span class="fill">○</span>%の遅延損害金をご請求する場合があります（ご契約書第○条）。
+  </div>
+  <div class="prompt-box">
+    <div class="ph">📄 業務委託契約書の「支払条件」条項の例</div>
+    第○条（報酬の支払）<br>
+    1. 甲は、乙に対し、毎月末日締めで当月分の報酬を計算し、<b>翌月末日</b>までに乙の指定する銀行口座に振り込む方法により支払う。振込手数料は甲の負担とする。<br>
+    2. 甲が前項の支払を怠ったときは、支払期日の翌日から支払済みまで、<b>年○%</b>の割合による遅延損害金を支払う。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span><span>見積書・発注書・契約書・請求書で<b>同じ条件</b>になっているか（書類ごとにバラバラはトラブルのもと）</span></li>
+    <li><span class="ck">✔</span><span>遅延損害金の条項は<b>契約書（合意）</b>で決めるのが基本。請求書に初めて書くだけでは、合意があったと言いにくい</span></li>
+    <li><span class="ck">✔</span><span>インボイス登録している会社は、適格請求書の記載事項も忘れずに（<a href="2026-11-04.html">11/4記事</a>）</span></li>
+    <li><span class="ck-bad">✖</span><span>「支払期日：別途相談」「なるべく早めに」── 期日があいまいで、遅れても言いにくい</span></li>
+  </ul>
+</div>
+
+<div class="card red">
+  <div class="sec-title">👥 ⑦ 相手によって気をつけること</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>場面</th><th>ポイント</th></tr></thead>
+    <tbody>
+      <tr><th>🏢 会社に請求する<br>（BtoB）</th><td>基本は契約自由。相手の「支払規程」に合わせることが多いので、<b>見積の段階で支払サイトを確認</b>。</td></tr>
+      <tr><th>🙋 個人のお客さんに請求する<br>（消費者）</th><td>消費者契約法9条により、遅延の違約金・損害賠償額の予定は<b>年14.6%を超える部分が無効</b>。高い利率を書いても意味がありません。</td></tr>
+      <tr><th>🧑‍💻 自社が個人のフリーランスに外注する<br>（払う側）</th><td>フリーランス法により、報酬の支払期日は<b>給付を受け取った日から60日以内のできるだけ短い期間</b>で定め、その日までに払う必要があります（<a href="2026-11-21.html">11/21記事</a>）。相手が中小企業なら取適法の確認も（<a href="2026-09-20.html">9/20記事</a>）。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑧ 生成AIのお願い文</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：手持ちの書類の支払条件チェック</div>
+    次の見積書・契約書・請求書の文面（会社名・口座番号は伏せています）を読み、<b>①締め日 ②支払期日 ③支払方法 ④振込手数料の負担 ⑤遅延損害金</b>の5項目について、<b>書いてある／書いていない／書類どうしで食い違っている</b>を表にしてください。法的な有効性の判断はせず、気になる点は「要専門家確認」としてください。<br>
+    <span class="fill">（文面を貼り付け）</span>
+  </div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：支払サイトを短くしてもらう交渉メール</div>
+    取引先から「月末締め・翌々月末払い」を提示されました。小さな会社なので、<b>初回取引のみ「翌月末払い」</b>にしてもらえないか、ていねいにお願いするメールの下書きを作ってください。相手の事情に配慮し、断られても関係が悪くならない書き方にしてください。
+  </div>
+  <div class="warn">⚠️ AIの答えは<b>下書き</b>です。契約書の条項は、弁護士などの専門家に確認してから使いましょう。取引先の実名・口座番号・個人情報はAIに入力しないでください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑨ 社長のマインド：「お金の話」は最初にするほどやさしい</div>
+  <p>「お金の話を最初にするのは失礼かな…」と感じる人は多いです。でも、<span class="hl">条件を先に決めておくのは、相手が迷わず払えるようにする「親切」</span>。あいまいなまま始めて、遅れたときに初めて言い出すほうが、ずっと気まずくなります。</p>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">📋 自社の「標準条件」を1枚に</div><div class="mb">締め日・支払サイト・手数料・遅延損害金を決めて、見積書のひな形に最初から入れておく。</div></div>
+    <div class="mx t"><div class="mh">🔁 年1回見直す</div><div class="mb">法定利率は3年ごとに見直し（次は2029年4月の期間から）。ひな形の古い表記も年1回チェック。</div></div>
+  </div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑩ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>支払条件は<b>締め日・支払期日・支払方法・振込手数料・遅延損害金</b>の5点セットで書く。</span></li>
+    <li><span class="n">2.</span><span>利率を決めていない遅延損害金は<b>法定利率 年3%</b>（2026年4月1日〜2029年3月31日の期間・据え置き）。</span></li>
+    <li><span class="n">3.</span><span>振込手数料は、決めなければ原則<b>払う側</b>の負担（民法485条）。明記してトラブル防止。</span></li>
+    <li><span class="n">4.</span><span>相手が消費者なら遅延の違約金は<b>年14.6%</b>が上限。個人フリーランスへの外注は<b>60日以内</b>に支払期日を。</span></li>
+    <li><span class="n">5.</span><span>見積書・契約書・請求書で<b>条件をそろえる</b>。お金の話は最初にするほどやさしい。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月15日時点の民法〈2020年〈令和2年〉4月1日施行の改正民法〉・2026年度〈令和8年度〉の法定利率）：<br>
+    ・法務省「令和8年4月1日以降の法定利率について」（第3期〈令和8年4月1日〜令和11年3月31日〉も年3%・基準割合0.4%）：<a href="https://www.moj.go.jp/MINJI/minji07_00366.html">https://www.moj.go.jp/MINJI/minji07_00366.html</a><br>
+    ・法務省「令和5年4月1日以降の法定利率について」：<a href="https://www.moj.go.jp/MINJI/minji07_00317.html">https://www.moj.go.jp/MINJI/minji07_00317.html</a><br>
+    ・民法404条（法定利率・3年ごとの見直し）：<a href="https://ja.wikibooks.org/wiki/%E6%B0%91%E6%B3%95%E7%AC%AC404%E6%9D%A1">https://ja.wikibooks.org/wiki/民法第404条</a><br>
+    ・民法412条（履行期と履行遅滞）：<a href="https://ja.wikibooks.org/wiki/%E6%B0%91%E6%B3%95%E7%AC%AC412%E6%9D%A1">https://ja.wikibooks.org/wiki/民法第412条</a><br>
+    ・民法419条（金銭債務の特則）：<a href="https://ja.wikibooks.org/wiki/%E6%B0%91%E6%B3%95%E7%AC%AC419%E6%9D%A1">https://ja.wikibooks.org/wiki/民法第419条</a><br>
+    ・民法484条・485条（弁済の場所・弁済の費用）：<a href="https://ja.wikibooks.org/wiki/%E6%B0%91%E6%B3%95%E7%AC%AC485%E6%9D%A1">https://ja.wikibooks.org/wiki/民法第485条</a><br>
+    ・消費者契約法9条（遅延の違約金等は年14.6%を超える部分を無効）：<a href="https://ja.wikibooks.org/wiki/%E6%B6%88%E8%B2%BB%E8%80%85%E5%A5%91%E7%B4%84%E6%B3%95%E7%AC%AC9%E6%9D%A1">https://ja.wikibooks.org/wiki/消費者契約法第9条</a>／解説：<a href="https://www.businesslawyers.jp/practices/263">https://www.businesslawyers.jp/practices/263</a><br>
+    ・公正取引委員会 フリーランス法特設サイト（報酬の支払期日は受領日から60日以内のできる限り短い期間）：<a href="https://www.jftc.go.jp/freelancelaw_2024/">https://www.jftc.go.jp/freelancelaw_2024/</a><br>
+    ※本日は法務省・e-Gov法令検索のサイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。正式な条文は<a href="https://laws.e-gov.go.jp/">e-Gov法令検索</a>でご確認ください。条項・請求書の文例は一般的な例で、そのまま使える有効性を保証するものではありません。計算例・日付・金額は架空です。<br>
+    ・令和9年度税制改正大綱は本日時点で未公表のため、本記事には含めていません（公表後に続報予定）。<br>
+    ・関連記事：<a href="2026-12-14.html">売掛金の時効（12/14）</a>、<a href="2026-12-08.html">売掛金の年齢表（12/8）</a>、<a href="2026-11-04.html">請求書に書くこと（11/4）</a>、<a href="2026-11-21.html">フリーランス法の基礎（11/21）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。契約の内容、取引の相手（会社か消費者か、個人フリーランスか）、業種などによって、適用されるルールや結論は変わります。契約書の作成・見直しや個別の判断は、弁護士・司法書士・税理士などの専門家にご相談ください。本記事の制度・利率は、2026年12月時点の民法（2020年4月1日施行の改正民法）と、2026年（令和8年）4月1日〜2029年（令和11年）3月31日の法定利率（年3%）を基準としています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
