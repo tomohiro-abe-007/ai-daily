@@ -1,5 +1,12 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-15)
+
+- (12-15に「APOE4と糖質/脂質比・認知機能(SNAC-K 15年追跡)」を新着回として使用:Norgren ら Am J Clin Nutr 2026 doi:10.1016/j.ajcnut.2026.101658 PMID 43103470・KI news 2026-12・COGNIFOOD NCT06105320・Farrer ら JAMA 1997・WHO 2019 認知症リスク低減ガイドライン・MIND食RCT Barnes ら NEJM 2023)の続報候補 ── 正確なオンライン公開日、調整要因、男性での数値、資金源、食物繊維の逆向き関連の食品源、COGNIFOOD の結果公表。pubmed・news.ki.se・clinicaltrials.gov・sciencedirect はネットワーク制限で本文未確認
+- 同じSNAC-Kの「APOE4と肉の摂取・認知症」研究(Norgren ら JAMA Netw Open 2026年3月、2,100人超)── 今回と合わせて「APOE型別の食事」シリーズにできる。書誌の確認が必要
+- 台湾HALSTコホートのAPOE4×栄養素と認知(Nutrients 2026;18(1):106 doi:10.3390/nu18010106 PMC12788161)── アジア人での再現性の比較材料
+- 「APOE検査を受けるべき?」── 消費者向け遺伝子検査でのAPOE結果の扱い、遺伝カウンセリング、REVEAL試験(APOE結果開示の心理的影響)を基礎回に
+
 ## 未使用テーマ(追記:2026-12-14)
 
 - (12-14に「腸内細菌と高齢者の睡眠(BLSA横断研究)」を新着回として使用:Tilves ら SLEEP 2026;49(11):zsag217 PMID 42570316 PMC13747337・CU Anschutz 2026-12-10)の続報候補 ── 本文の調整要因(食事・薬・BMI)、Eubacterium sp. CAG:251 の効果量、資金源、同じ菌を報告した他コホートでの再現、縦断解析。oup・pubmed・pmc・cuanschutz・medicalxpress はネットワーク制限で本文未確認

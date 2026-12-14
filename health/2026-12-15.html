@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-15</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 遺伝子と食事(精密栄養学)</div>
+  <h1>健康・栄養 最新トピック 2026-12-15 ── 「糖質を減らして脂質を増やす」と頭の衰えがゆるやか? ただし“ある遺伝子型”の人だけ。15年追跡の観察研究を読む</h1>
+  <div class="subtitle">スウェーデンのカロリンスカ研究所のチームが、ストックホルムの高齢者 <strong>1,680人</strong>を最長 <strong>15年</strong>追いかけた研究を、栄養学の専門誌 <em>American Journal of Clinical Nutrition</em> に発表しました(大学の紹介記事は2026年12月)。見えたのは、アルツハイマー病になりやすい遺伝子型 <strong>APOE4</strong> を持つ人、とくに<strong>女性</strong>で、<strong>糖質にくらべて脂質が多い食事</strong>の人ほど認知機能の下がり方がゆるやかだった、という<strong>関連</strong>です。「遺伝子で合う食事が違う」という精密栄養学らしい話ですが、<strong>観察研究</strong>であり、食事を変えれば防げると証明されたわけではありません。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>60歳以上・認知症のない <strong>1,680人</strong>の食事をアンケートで調べ、<strong>最長15年</strong>、認知機能テストの変化を追った<strong>観察研究(前向きコホート研究)</strong>。</li>
+    <li><strong>APOE4を持つ女性</strong>では、「糖質÷脂質」の比が高い(糖質寄り)ほど、<strong>10年間の認知機能の低下が大きかった</strong>。男性や、APOE4を持たない女性では、はっきりした関連なし。</li>
+    <li>「関連」であって「原因」ではない。食事の量を一度アンケートで聞く方法にも限界がある。答えを出すには<strong>無作為化比較試験(RCT)</strong>が必要で、同じグループが小さな試験を進めている。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉の意味を</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🧬 APOE(アポイー)遺伝子</div>血液の中で<strong>脂質(コレステロールなど)を運ぶたんぱく質</strong>の設計図。ε2・ε3・ε4 の3つの型があり、両親から1つずつ受け継ぐ。</div>
+    <div class="def-item"><div class="dterm">⚠️ APOE4(ε4)</div>アルツハイマー病に<strong>なりやすさ</strong>と関係する型。持っていても必ず発症するわけではなく、持っていなくても発症することはある。</div>
+    <div class="def-item"><div class="dterm">⚖️ 糖質/脂質比(CFr)</div>食事の<strong>糖質の量を脂質の量で割った値</strong>。高いほど「ごはん・パン寄り」、低いほど「油・脂寄り」の食事。</div>
+    <div class="def-item"><div class="dterm">🔭 前向きコホート研究</div>最初に生活習慣を調べ、その後<strong>何年も追いかけて</strong>変化を見る観察研究。原因と結果の順番はわかるが、因果の証明にはならない。</div>
+    <div class="def-item"><div class="dterm">📋 食物摂取頻度調査(FFQ)</div>「○○をどのくらいの頻度で食べるか」を答える<strong>食事アンケート</strong>。手軽だが、記憶ちがいや答え方のくせが入る。</div>
+    <div class="def-item"><div class="dterm">🔀 効果修飾(交互作用)</div>ある要因と結果の関係が、<strong>別の条件(ここでは遺伝子型・性別)によって変わる</strong>こと。「人によって効き方が違う」を統計で見る方法。</div>
+  </div>
+</div>
+
+<div class="card orange">
+  <h2>🧬 APOEの型の組み合わせ(ざっくり)</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>ε3/ε3</h3><p>いちばん多い組み合わせ。比べるときの<strong>基準</strong>にされることが多い。</p></div>
+    <div class="c3-col orange"><h3>ε3/ε4(1つ持つ)</h3><p>1997年の大規模なまとめ(主に白人)では、ε3/ε3 にくらべアルツハイマー病の<strong>オッズ(なりやすさの目安)が約3倍</strong>。</p></div>
+    <div class="c3-col red"><h3>ε4/ε4(2つ持つ)</h3><p>同じまとめで<strong>約15倍</strong>。ただし人種や年齢で数字は変わる。</p></div>
+  </div>
+  <p style="font-size:.84rem;color:#666">今回の研究では、参加者の <strong>26%</strong> が ε3/ε4 か ε4/ε4 でした。論文ではこの2つをまとめて「APOE34/44」と呼んでいます。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 研究の流れ</h2>
+  <div class="flow">
+    <div class="flow-step">👥 SNAC-K<br>(ストックホルムの<br>高齢者研究)<br><strong>1,680人</strong></div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">📋 食事アンケート<br>(FFQ)<br>+ 🧬 APOE型</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">🧠 認知機能テストを<br>くり返し実施<br>(最長<strong>15年</strong>)</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step warn2">📊 遺伝子型・性別ごとに<br>「糖質/脂質比」と<br>認知の変化を比較</div>
+  </div>
+</div>
+
+<div class="card blue">
+  <h2>🔢 数字で見る</h2>
+  <div class="num-row">
+    <div class="num-card"><div class="big">1,680<span class="unit">人</span></div><div class="desc">60歳以上・<br>認知症なしで参加</div></div>
+    <div class="num-card blue-bg"><div class="big">15<span class="unit">年</span></div><div class="desc">最長の追跡期間</div></div>
+    <div class="num-card orange-bg"><div class="big">26<span class="unit">%</span></div><div class="desc">APOE4を持つ人<br>(ε3/ε4・ε4/ε4)</div></div>
+    <div class="num-card purple-bg"><div class="big">70<span class="unit">歳</span></div><div class="desc">平均年齢<br>(±9歳)、<br>女性63%</div></div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>🔬 わかったこと:グループ別に見ると</h2>
+  <table class="ev-table">
+    <tr><th>グループ</th><th>「糖質寄り」の食事と、10年間の認知機能の変化</th></tr>
+    <tr><td>👩 APOE4を持つ<strong>女性</strong></td><td><strong>糖質/脂質比が高いほど低下が大きい</strong>(β=−0.17、95%信頼区間 −0.29〜−0.05)。遺伝子型による違いの検定 P=0.006</td></tr>
+    <tr><td>👨 APOE4を持つ<strong>男性</strong></td><td>人と人をくらべた解析では<strong>はっきりした関連なし</strong></td></tr>
+    <tr><td>👩👨 APOE4を<strong>持たない</strong>人</td><td><strong>はっきりした関連なし</strong></td></tr>
+    <tr><td>🔁 同じ人の中での変化(APOE4を持つ人、男女とも)</td><td>同じ人が糖質寄り→脂質寄りに変わった時期のほうが認知が良い、という向き</td></tr>
+  </table>
+  <div class="warn"><strong>💡 食物繊維の意外な結果</strong> APOE4を持つ人では、同じ人の中で<strong>食物繊維が多い時期ほど認知の点が低い</strong>という逆向きの関連も出ました。著者らは「どの食品から繊維をとっていたかを調べる必要がある」と書いています。一般には体に良いとされる栄養素でも逆の結果が出ることがあり、<strong>1つの観察研究の数字を食事のルールにしない</strong>ことが大切です。たんぱく質は、どのグループでもはっきりした関連がなかったと報じられています。</div>
+  <p style="font-size:.82rem;color:#666">※β(ベータ)は、比が1単位(標準化した単位)違うと、認知機能の点数(全体の平均からのずれで表した z 得点)がどれだけ違うかの目安。信頼区間が0をまたいでいないので「偶然だけでは説明しにくい」とされます。</p>
+</div>
+
+<div class="card orange">
+  <h2>🤔 なぜAPOE4の人だけ? 研究者の仮説</h2>
+  <div class="flow">
+    <div class="flow-step">🧬 APOE4</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step alt">🍚 脳がブドウ糖(糖)を<br>エネルギーとして<br>使いにくい?</div>
+    <div class="flow-arrow">➡</div>
+    <div class="flow-step purp">🥑 脂質からできる<br>別の燃料(ケトン体)が<br>助けになる?</div>
+  </div>
+  <p style="font-size:.84rem">これは<strong>まだ仮説</strong>です。似た話はマウスの実験でも報告されていますが、<strong>動物の結果は人にそのまま当てはまりません</strong>。また、研究グループは以前から「APOE4と脂質寄りの食事」の仮説を追っており、<strong>同じ仮説を支持する方向の結果が出やすい</strong>可能性も、読む側は頭に置いておきたいところです。</p>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 反対側の見方も:食事と認知のこれまでの証拠</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">🟢 今回の研究が示すこと</div>
+      <ul style="padding-left:1.1em">
+        <li>「みんなに同じ食事」ではなく、<strong>遺伝子型で合う食事が違うかも</strong>という仮説</li>
+        <li>著者は「一般的な食事のすすめが、一部の人には合わない可能性」を指摘</li>
+      </ul>
+    </div>
+    <div class="mx-cell ng"><div class="mx-head">🔴 慎重に見るべき点</div>
+      <ul style="padding-left:1.1em">
+        <li>認知症予防の<strong>WHOガイドライン(2019)</strong>は、地中海食のような<strong>バランスの良い食事</strong>をすすめている(根拠の確かさは低〜中)</li>
+        <li>食事で認知を守れるかを確かめた<strong>MIND食のRCT(604人・3年)</strong>では、対照の食事との<strong>差ははっきりしなかった</strong></li>
+        <li>脂質を増やすと<strong>LDLコレステロールが上がる人</strong>もいて、心臓・血管への影響も考える必要がある</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:.86rem">つまり、「食事で認知症を防ぐ」こと自体が、<strong>大きなRCTではまだはっきり示せていない難しいテーマ</strong>です。今回の結果は、その中で「遺伝子型で分けて調べる価値がある」という<strong>次の問い</strong>を出した、と読むのが落ち着いた見方です。</p>
+</div>
+
+<div class="card">
+  <h2>🔄 「糖質が少ない → 頭が守られる」とは限らない理由</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>① 交絡</h3><p>脂質寄りの食事の人は、<strong>収入・教育・運動・持病</strong>など他の点でも違うかもしれない。</p></div>
+    <div class="c3-col blue"><h3>② 逆の因果</h3><p>認知が少し落ち始めた人が、<strong>甘いもの・食べやすいもの</strong>を多くとるようになった可能性。</p></div>
+    <div class="c3-col purple"><h3>③ 測り方のぶれ</h3><p>食事アンケートは<strong>記憶に頼る</strong>。認知機能が下がると答えの正確さも下がりうる。</p></div>
+    <div class="c3-col red"><h3>④ 細かく分けすぎ</h3><p>遺伝子型×性別×栄養素と<strong>分け方が多いほど、偶然の「当たり」</strong>が混じりやすい。別の集団での再現が必要。</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🧪 次の一歩:食事を入れかえる小さな試験</h2>
+  <ol class="step-list">
+    <li><div><strong>COGNIFOOD(コグニフード)試験</strong>:カロリンスカ大学病院の<strong>予備的な試験(パイロット)</strong>。登録情報では、アルツハイマー病の<strong>ごく初期の段階</strong>の人 約40人(予定)が対象。</div></li>
+    <li><div><strong>同じ人が2つの食事を順番に</strong>(クロスオーバー):低糖質・高脂質(糖質 エネルギーの10〜25%)を12週、高糖質・低脂質(糖質 50〜60%)を12週。順番はくじ引きで決める。</div></li>
+    <li><div><strong>測るもの</strong>:血液の神経の傷みのマーカー、代謝のマーカー、持続血糖測定(CGM)など。人数が少ないので、<strong>効果の有無を決める試験ではなく、本番の大きな試験の準備</strong>という位置づけ。</div></li>
+  </ol>
+  <p style="font-size:.84rem;color:#666">※登録サイトでは状況が「不明(最後に確認できたのは募集中)」となっており、結果はまだ公表されていません(2026年12月時点の検索で確認)。</p>
+</div>
+
+<div class="card">
+  <h2>🗂️ この研究の「エビデンスの強さ」</h2>
+  <table class="ev-table">
+    <tr><th>項目</th><th>内容</th><th>評価</th></tr>
+    <tr><td>研究の種類</td><td>観察研究(前向きコホート)</td><td><span class="ev-badge ev-low">因果は言えない</span></td></tr>
+    <tr><td>人数</td><td>1,680人(APOE4を持つ女性はその一部)</td><td><span class="ev-badge ev-mid">全体は中くらい・<br>小グループは少なめ</span></td></tr>
+    <tr><td>追跡期間</td><td>最長15年、くり返し測定</td><td><span class="ev-badge ev-high">長い</span></td></tr>
+    <tr><td>対象</td><td>ストックホルム中心部の高齢者</td><td><span class="ev-badge ev-mid">日本人の食事<br>(ごはん中心)にそのまま<br>当てはまるか不明</span></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>🧭 読み取りのまとめ</h2>
+  <ol class="step-list">
+    <li><div><strong>「遺伝子型によって、食事と脳の関係が違うかもしれない」</strong>という仮説を支える観察データが1つ増えた。精密栄養学の考え方そのもの。</div></li>
+    <li><div><strong>はっきり出たのは「APOE4を持つ女性」という一部のグループ</strong>。全員に当てはまる話ではない。</div></li>
+    <li><div><strong>自分のAPOE型を調べて食事を変える段階ではない</strong>。APOE型を知ること自体、心の負担や保険などの問題もあり、遺伝カウンセリングを受けて考えるもの。</div></li>
+    <li><div><strong>極端な糖質制限・高脂質食を自己判断で始めない</strong>。持病(糖尿病・脂質異常症・腎臓病など)や薬によっては危険なこともある。</div></li>
+  </ol>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Norgren ら. Apolipoprotein E genotype modifies associations of macronutrient parameters with cognitive change: 15-year follow-up of the Swedish National Study on Aging and Care in Kungsholmen cohort. <em>Am J Clin Nutr.</em> 2026. doi:10.1016/j.ajcnut.2026.101658 <a href="https://www.sciencedirect.com/science/article/pii/S0002916526004673">https://www.sciencedirect.com/science/article/pii/S0002916526004673</a> ／ PubMed <a href="https://pubmed.ncbi.nlm.nih.gov/43103470">https://pubmed.ncbi.nlm.nih.gov/43103470</a></li>
+    <li>Karolinska Institutet. The best diet for brain health may depend on your genes(紹介記事、2026年12月) <a href="https://news.ki.se/the-best-diet-for-brain-health-may-depend-on-your-genes">https://news.ki.se/the-best-diet-for-brain-health-may-depend-on-your-genes</a></li>
+    <li>COGNIFOOD – Changing the Carbohydrate/Fat-ratio to Prevent Cognitive Decline and Alzheimer Pathology: A Pilot Study. ClinicalTrials.gov NCT06105320 <a href="https://clinicaltrials.gov/study/NCT06105320">https://clinicaltrials.gov/study/NCT06105320</a></li>
+    <li>Farrer ら. Effects of age, sex, and ethnicity on the association between apolipoprotein E genotype and Alzheimer disease: a meta-analysis. <em>JAMA.</em> 1997;278(16):1349-1356 <a href="https://pubmed.ncbi.nlm.nih.gov/9343467/">https://pubmed.ncbi.nlm.nih.gov/9343467/</a></li>
+    <li>World Health Organization. Risk reduction of cognitive decline and dementia: WHO guidelines(2019) <a href="https://www.who.int/publications/i/item/9789241550543">https://www.who.int/publications/i/item/9789241550543</a></li>
+    <li>Barnes ら. Trial of the MIND diet for prevention of cognitive decline in older persons. <em>N Engl J Med.</em> 2023;389(7):602-611. doi:10.1056/NEJMoa2302368 <a href="https://doi.org/10.1056/NEJMoa2302368">https://doi.org/10.1056/NEJMoa2302368</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限で、論文・PubMed・大学ページ・試験登録の本文を直接開けず、書誌情報・要約・登録内容を検索で照合して確認しました。オンライン公開の正確な日付は情報源によって食い違うため載せていません。著者の全員の名前・資金源・調整した要因の一覧・男性での詳しい数値など、本文でしか確認できない情報は載せていません。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。物忘れが気になる場合や、遺伝子検査を考えている場合は、自己判断せず医師や遺伝カウンセラーに相談してください。糖質制限・高脂質食などの食事法や、サプリメントを始める前には、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。特定の食事制限・サプリ・断食などを安易に始めることはおすすめしません。
+</div>
+
+</div>
+</body>
+</html>
