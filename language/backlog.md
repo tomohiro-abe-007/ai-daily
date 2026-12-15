@@ -101,11 +101,14 @@
 - スペイン語の「ニセの友だち」まとめ(constipado/embarazada/éxito/carpeta/librería)── 12-11の constipado の発展
 - 英語の urgent care・walk-in・NHS 111 の電話で聞かれる質問(Is it an emergency? / How long have you had…?)の聞き取り ── 12-14の発展
 - 英語の「予約」動詞の使い分け(book / reserve / make an appointment / schedule)と米英差 ── 12-14のワナの発展
-- 英語で役所・窓口の手続きをする(I have an appointment at ~ / What documents do I need? / proof of address / fill in a form)── 12-15のスペイン語 cita previa の逆向きブリッジ
 - スペイン語の書類・申請書の記入欄を読む(nombre/apellidos/fecha de nacimiento/nacionalidad/domicilio/firma、primer・segundo apellido)── 12-15の続編
 - スペイン語の銀行口座開設の会話(abrir una cuenta/IBAN/domiciliar/comisiones)── 12-15の役所手続きの次の生活ステップ
 
+- 英語の銀行口座開設の会話(open an account/sort code・routing number/debit card/direct debit)── 12-16の窓口回の続編、スペイン語の銀行回と対になる
+- 英語の「〜しに来た」I'm here to ~ / I've come to ~ / I'm here for ~ の使い分けとスペイン語 Vengo a + 原形 / Vengo por ── 12-16の発展
+
 ## 解説済みテーマ
+- 2026-12-16: 英語で役所・窓口の手続きをする(council/city hall・counter・ticket・form・proof of ~、窓口4ステップ I have an appointment at ~ → I'm here to + 原形(register/apply for/pick up) → What documents do I need? → Where do I sign?、Here's ~/Is ~ OK?、proof of address=utility bill/bank statement/council tax bill(英の例:直近3か月・携帯請求書不可の自治体も)、米REAL IDは州DMVで2点・期限60日/90日/12か月など州ごと、fill in(英)/fill out(米)/complete、用紙欄 First name/Surname/DOB/BLOCK CAPITALS、DD/MM と MM/DD、お助け Is anything missing?/original or copy/Could you write it down?、スペイン語 Vengo a/rellenar/firma との対応)── 12-15の cita previa の逆向きブリッジ
 - 2026-12-15: スペイン語で役所の予約 cita previa を取る(ayuntamiento/comisaría/oficina de extranjería/trámite/huellas/justificante、empadronamiento=市役所・TIE=国の予約システム→警察の2つの予約先、TIEは原則入国1か月以内(外務省案内)、マドリード市010、予約画面 provincia→trámite→N.I.E./pasaporte→Solicitar cita→justificante と no hay citas disponibles/anular/consultar、expedición/renovación/recogida、窓口 Tengo cita previa a las ~/Vengo a empadronarme/¿Qué documentos necesito?/¿Me falta algún documento?、NIE=番号・TIE=カード、original/copia、caducado、reservar/pedir cita/quedar、英語 appointment/register/fingerprinting/-tion→-ción)── 12-13の pedir cita の発展
 - 2026-12-14: 英語で病院の予約・受付をする(GP surgery/doctor's office、NHS GP登録で住所証明・ID・在留資格は不要(イングランド)、I'd like to make an appointment/the earliest/Does that work for you?、受付 I have an appointment at ~/check in/reschedule/new patient/interpreter、急ぎの行き先 GP→111・UTC/urgent care→999・A&E/911・ER、surgery=英で診療所のワナ、make vs have と pedir vs tener の対応表)── 12-13の逆向きブリッジ
 - 2026-12-13: スペイン語で病院の予約・受付をする(centro de salud/médico de familia/tarjeta sanitaria(TSI・バレンシアはSIP)、受診の流れ4ステップ、マドリード州の予約に必要な3情報、Quería pedir cita の丁寧な線過去、hueco/¿Le viene bien?/Es urgente、受付 Tengo cita a las ~/Le llamarán/anular、cita・consulta・pedir vs reservar のワナ、英語 make an appointment/GP/referral/A&E との対応表)── 12-11の続編
