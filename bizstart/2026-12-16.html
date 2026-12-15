@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-16</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #3a3f7a 0%, #1c1f45 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-16(水)・税金と社会保険のスケジュール（エバーグリーン＋2026→2027年の日付あてはめ／12/9「預り金」・12/15「支払条件」の関連）</div>
+  <h1>🎍 1人法人スタート 最新トピック 2026-12-16<br>年末年始は「期限がずれる」── 2026→2027年の支払い・納付カレンダー</h1>
+  <div class="desc">年末年始は、銀行も税務署も年金事務所もお休み。すると<b>「期限の日が休み → 次に開いている日へずれる」</b>ということが、まとめて起こります。ずれて<b>ラクになる期限</b>もあれば、休み前に<b>終わらせないと間に合わない振込</b>もあります。今日は、1人社長が年末年始に押さえる日付を、カレンダーと表で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#年末年始</span><span class="htag">#納期限</span><span class="htag">#社会保険料</span><span class="htag">#源泉所得税</span><span class="htag">#住民税</span><span class="htag">#資金繰り</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">年末年始のお休み（2026年12月31日〜2027年1月3日など）明けの最初の平日</div>
+    <div class="bv">2027年1月4日（月）</div>
+    <div class="bs">期限が休みの日に当たると、<b>次の開いている日</b>が期限になるルールがあります。<br>年末年始に重なった期限は、この日に<b>まとめて</b>やってきます。</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">年内に振込を<br>終える目安</div><div class="sv">12/30(水)</div><div class="su">多くの銀行の年内最終営業日</div></div>
+    <div class="stat"><div class="sl">11月分 社会保険料<br>（本来12/31）</div><div class="sv">1/4(月)</div><div class="su">休日→次の営業日</div></div>
+    <div class="stat"><div class="sl">12月給与の源泉税<br>（本来1/10）</div><div class="sv">1/12(火)</div><div class="su">1/10日曜・1/11成人の日</div></div>
+    <div class="stat"><div class="sl">源泉税 納期の特例<br>（7〜12月分）</div><div class="sv">1/20(水)</div><div class="su">平日なのでずれない</div></div>
+  </div>
+  <div class="info">🧭 1人社長の作戦は<span class="hl">「払うお金は12/30までに用意、出ていくお金は1/4〜1/20に集中すると知っておく」</span>。期限がずれても、<b>お金が出ていくこと自体は変わりません</b>。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">📜 ② ルールのキホン：「期限が休みなら、次の日」</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">📅</span><b>本来の期限</b>例：12/31</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🚪</span><b>その日がお休み？</b>土日・祝日・年末年始</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">⏭️</span><b>翌日もお休み？</b>なら、さらに次の日へ</div>
+    <div class="fa">→</div>
+    <div class="fb me"><span class="ic">✅</span><b>最初の開いている日</b>＝本当の期限</div>
+  </div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>種類</th><th>休みに当たったときのルール</th></tr></thead>
+    <tbody>
+      <tr><th>🏛️ 国税<br>（法人税・消費税・源泉所得税）</th><td>期限が日曜・祝日・土曜・<b>12月29〜31日</b>などに当たると<b>その翌日</b>が期限（国税通則法10条2項・同施行令2条2項）。<b>1月2日・3日</b>も「一般の休日」として扱われます（国税庁 通則法基本通達）。</td></tr>
+      <tr><th>🏥 社会保険料<br>（健康保険・厚生年金）</th><td>期限は<b>対象月の翌月末日</b>。末日が休日なら<b>翌日以降の最初の営業日</b>（日本年金機構）。口座振替の引き落としもその日。</td></tr>
+      <tr><th>🏙️ 地方税<br>（住民税の特別徴収など）</th><td>法律で決まった期限が土日・祝日などに当たると<b>その翌日</b>（地方税法の規定。各自治体も案内）。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.82rem">※「納期限（のうきげん）」＝税金や保険料を払う最後の日。「営業日」＝銀行や役所が開いている日。</p>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🗓️ ③ 図で見る：2026→2027年の年末年始カレンダー</div>
+  <div class="cal">
+    <div class="cd"><b>12/28</b>月<br>税務署は<br>年内最終日</div>
+    <div class="cd"><b>12/29</b>火<br>役所は休み<br>銀行は営業</div>
+    <div class="cd last"><b>12/30</b>水<br>銀行の<br>年内最終日</div>
+    <div class="cd off"><b>12/31</b>木<br>休み</div>
+    <div class="cd off"><b>1/1</b>金<br>元日</div>
+    <div class="cd off"><b>1/2</b>土<br>休み</div>
+    <div class="cd off"><b>1/3</b>日<br>休み</div>
+    <div class="cd due"><b>1/4</b>月<br>仕事始め<br>期限が集中</div>
+  </div>
+  <p style="font-size:0.84rem">🟩＝年内に済ませる最後のチャンス　⬜＝お休み　🟧＝ずれた期限がやってくる日<br>※税務署・年金事務所などの行政機関は12/29〜1/3が休み。銀行は多くが12/31〜1/3休み（取引銀行の案内で確認を）。</p>
+  <div class="warn">💡 <b>ネットバンキングは年末年始も操作できても、実際の着金は1/4以降</b>になることがあります。「12/31に振り込んだつもり」が相手には1/4着金、ということも。期日のある振込は<b>12/30の早い時間</b>までに。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📋 ④ 一覧表：1人社長が年末年始に関わる主な期限（2026年12月〜2027年2月）</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>何の支払い・提出？</th><th>本来の期限</th><th>実際の期限</th></tr></thead>
+    <tbody>
+      <tr><th>🏥 社会保険料 11月分<br>（口座振替なら引き落とし日）</th><td>12/31(木)</td><td class="hi">2027/1/4(月)</td></tr>
+      <tr><th>🏛️ 法人税・消費税の申告納付<br>（10月決算の会社）</th><td>12/31(木)</td><td class="hi">2027/1/4(月)</td></tr>
+      <tr><th>🧾 源泉所得税 12月支払分<br>（毎月納付の会社）</th><td>1/10(日)</td><td class="hi">1/12(火)</td></tr>
+      <tr><th>🏙️ 住民税 特別徴収 12月分<br>（毎月納付の会社）</th><td>1/10(日)</td><td class="hi">1/12(火)</td></tr>
+      <tr><th>🧾 源泉所得税 7〜12月分<br>（納期の特例の会社）</th><td>1/20(水)</td><td>1/20(水)（ずれない）</td></tr>
+      <tr><th>🏥 社会保険料 12月分</th><td>1/31(日)</td><td class="hi">2/1(月)</td></tr>
+      <tr><th>📮 給与支払報告書・法定調書・償却資産申告</th><td>1/31(日)</td><td class="hi">2/1(月)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.82rem">※住民税の納期の特例（12〜5月分は6/10）を使っている会社は、1月の住民税納付はありません（<a href="2026-12-03.html">12/3記事</a>）。源泉所得税も特例の会社は1/20の1回にまとまります。<br>※社会保険料の日付は日本年金機構の「翌月末日・休日なら次の営業日」のルールを2026年のカレンダーにあてはめたものです。<b>実際の期限は、毎月届く納入告知書（のうにゅうこくちしょ：払う金額と期限が書かれた紙）で必ず確認</b>してください。前年（2024年11月分）は、同じしくみで2025年1月6日（月）が期限でした。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">⚖️ ⑤ 比較：「ずれてラクになる」と「ずれて困る」</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">😌 ずれてラクになるもの（払う側）</div><div class="mb">・社会保険料、税金の期限は<b>後ろへ</b>ずれる<br>・年末にあわてて納付しなくてよい<br>・ただし<b>1/4〜1/20に支払いが集中</b>する</div></div>
+    <div class="mx p"><div class="mh">😣 ずれて困るもの（もらう側）</div><div class="mb">・取引先からの入金が<b>12/30（前倒し）か1/4（後ろ倒し）か</b>は、契約や相手の社内ルールしだい<br>・1/4にずれると、<b>年内に使えるお金が減る</b></div></div>
+    <div class="mx t"><div class="mh">⚠️ 口座振替の残高不足</div><div class="mb">社会保険料の引き落とし日（1/4）に<b>残高が足りないと納付できません</b>。休み明けの朝に引き落とされる前提で、<b>12/30までに入金</b>しておくと安心。</div></div>
+    <div class="mx m"><div class="mh">🤝 自社が払う側の外注費</div><div class="mb">「月末払い」の約束で12/31が休みのとき、<b>前営業日（12/30）に払うのか、翌営業日（1/4）か</b>。契約書に書いていなければ、相手と<b>早めに確認</b>（<a href="2026-12-15.html">12/15記事</a>）。</div></div>
+  </div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">✅ ⑥ 年末までにやる5ステップ</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>12/28（月）まで</b>：税務署で紙の手続きがあれば済ませる（年内の窓口は12/28まで）。e-Taxなら年末年始でも送信できる場合が多いが、メンテナンス日を事前に確認。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">2</div><div class="f-text"><b>入金予定を確認</b>：12月末に入るはずの売掛金が「12/30」か「1/4」か、取引先ごとにチェック。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>12/30（水）の午前まで</b>：期日のある振込（家賃・外注費・12月給与など）を済ませる。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>引き落とし口座に残高を用意</b>：1/4の社会保険料、1/12・1/20の源泉税や住民税の分を、<b>預り金</b>（あずかりきん：社員や役員から預かっている税金・保険料）として確保（<a href="2026-12-09.html">12/9記事</a>）。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">5</div><div class="f-text"><b>1/4（月）の朝に確認</b>：引き落としができたか、入金が来ているかを通帳・ネットバンキングでチェック。</div></div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIのお願い文</div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：年末年始の支払いカレンダーづくり</div>
+    私は従業員のいない1人社長の会社です。<span class="fill">2026年12月20日〜2027年2月5日</span>の間に、<b>入ってくるお金</b>と<b>出ていくお金</b>を日付順の表にしたいです。下のメモを、「日付・内容・金額・入金/出金・残高見込み」の表にしてください。休日に当たる日付には印をつけ、<b>「実際の日付は告知書・契約書で要確認」</b>と注記してください。税金の期限は推測で決めず、私のメモにある日付だけを使ってください。<br>
+    <span class="fill">（例：12/30 家賃 ○円、1/4 社会保険料 ○円、1/20 源泉所得税 ○円、売掛金 A社 ○円 12/30 or 1/4？…）</span>
+  </div>
+  <div class="prompt-box">
+    <div class="ph">📝 プロンプト例：取引先への入金日の確認メール</div>
+    取引先に、12月末の支払いが年末年始の休みでいつになるか（12/30か1/4か）を、ていねいに確認するメールの下書きを作ってください。催促に聞こえない、短い文面にしてください。
+  </div>
+  <div class="warn">⚠️ AIは日付や曜日をまちがえることがあります。<b>期限は必ず納入告知書・納付書・国税庁などの公式情報で確認</b>し、AIは「表づくり係」として使いましょう。口座番号や取引先の実名は入力しないでください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：「期限が延びた ＝ お金が増えた」ではない</div>
+  <p>期限が後ろにずれると、なんとなく余裕ができた気がします。でも、<span class="hl">払うお金は1円も減っていません</span>。むしろ1月の前半に支払いが重なるので、<b>1月の通帳残高がいちばん細くなる</b>こともあります。</p>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🧺 「休み前に用意、休み明けに払う」</div><div class="mb">年内にお金を確保しておけば、休み中も安心して休めます。社長が休めることも、立派な経営です。</div></div>
+    <div class="mx t"><div class="mh">📆 来年のカレンダーに先に書く</div><div class="mb">今日の表の日付を、スマホのカレンダーに「納付」としてまとめて登録。毎年12月にこの記事の作業を繰り返せばOK。</div></div>
+  </div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>税金も社会保険料も、期限が休みに当たると<b>次の開いている日</b>が期限になる。</span></li>
+    <li><span class="n">2.</span><span>2026→2027年は、12/31の期限（11月分社会保険料・10月決算の申告納付）が<b>1/4（月）</b>へ。</span></li>
+    <li><span class="n">3.</span><span>1/10の期限（12月分の源泉税・住民税）は<b>1/12（火）</b>、納期の特例の源泉税は<b>1/20（水）</b>のまま。</span></li>
+    <li><span class="n">4.</span><span>期日のある振込は<b>12/30（水）</b>の早めまでに。入金が12/30か1/4かも確認。</span></li>
+    <li><span class="n">5.</span><span>期限がずれても<b>払う金額は同じ</b>。1月前半の残高に余裕を。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：2026年12月16日時点の制度・2026年〈令和8年〉12月〜2027年〈令和9年〉2月のカレンダー）：<br>
+    ・国税通則法10条2項（期限が休日等に当たるときは翌日）：<a href="https://www.japaneselawtranslation.go.jp/en/laws/view/1945/ja">https://www.japaneselawtranslation.go.jp/en/laws/view/1945/ja</a>／同施行令2条2項（土曜日・12月29〜31日）の解説：<a href="https://www.deloitte.com/content/dam/Deloitte/jp/Documents/tax/it/jp-it-junkankeiri-1january2019.pdf">Deloitte資料</a><br>
+    ・国税庁 国税通則法基本通達 第3節「期間および期限」（1月2日・3日は「一般の休日」）：<a href="https://www.nta.go.jp/law/tsutatsu/kihon/tsusoku/01/03/10.htm">https://www.nta.go.jp/law/tsutatsu/kihon/tsusoku/01/03/10.htm</a><br>
+    ・日本年金機構「厚生年金保険料等の納付」（納付期限は翌月末日・休日なら翌日以降の最初の営業日）：<a href="https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/nofu.html">https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/nofu.html</a><br>
+    ・日本年金機構 事業所向け広報（令和6年11月分の納付期限が令和7年1月6日〈月〉となった例）：<a href="https://www.nenkin.go.jp/service/kounen/info/oshirase/backnumber.files/tokyo202412.pdf">https://www.nenkin.go.jp/service/kounen/info/oshirase/backnumber.files/tokyo202412.pdf</a><br>
+    ・徳島県 税目別納期限一覧（地方税の納期限が土日祝日に当たるときは翌日）：<a href="https://www.pref.tokushima.lg.jp/file/attachment/938158.pdf">https://www.pref.tokushima.lg.jp/file/attachment/938158.pdf</a><br>
+    ・税務署の年末年始2026-2027（民間解説・12/28まで、1/4から）：<a href="https://curythm.com/blog/nenmatsu-nenshi-zeimusho/">https://curythm.com/blog/nenmatsu-nenshi-zeimusho/</a><br>
+    ※本日は国税庁・日本年金機構のサイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。2027年1月の具体的な日付は、上記ルールを2026〜2027年のカレンダーにあてはめたもので、公式の個別告知を確認したものではありません。実際の期限は納入告知書・納付書・e-Taxのお知らせ・取引銀行の案内でご確認ください。<br>
+    ・令和9年度税制改正大綱は本日時点で未公表のため、本記事には含めていません（公表後に続報予定）。<br>
+    ・関連記事：<a href="2026-12-15.html">支払条件の書き方（12/15）</a>、<a href="2026-12-09.html">預り金の管理（12/9）</a>、<a href="2026-12-03.html">住民税の納期の特例（12/3）</a>、<a href="2026-12-02.html">給与支払報告書（12/2）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の決算月、納期の特例の有無、口座振替の設定、取引先との契約、自治体や金融機関の営業日などによって、期限や結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または税務署・年金事務所・市区町村にご相談ください。本記事の制度は2026年（令和8年）12月時点のルールを基準とし、日付は2026年12月〜2027年（令和9年）2月のカレンダーにあてはめたものです。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
