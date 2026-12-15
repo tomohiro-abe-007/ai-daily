@@ -1,5 +1,13 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-16)
+
+- (12-16に「ビタミンD・B12と睡眠(BLSA 460人の横断研究)」を新着回として使用:J Gerontol A Biol Sci Med Sci 2026;81(11):glag212 PMID 42696426 PMC13577193・JHSPH 紹介記事・介入研究メタ分析 PMC8912284・RCT二次解析 PMID 34881361・閉経後女性 PMC5118122・NIH ODS)の続報候補 ── 著者名、欠乏/不足の正確な区切り値、各群の人数、調整要因、資金源、人種別の数値。oup・pubmed・pmc・publichealth.jhu.edu・eurekalert・sciencedaily はネットワーク制限で本文未確認
+- 日中の光(明るさ)と睡眠:University of Manchester の観察研究(npj Biological Timing and Sleep 2026年7月)と、昼間の高照度光の実験研究 ── 書誌・人数の確認が必要
+- ビタミンD3の毎日 vs 週1回投与と睡眠の質のRCT(欠乏の成人、PubMed 42619227)── 人数・効果量の確認が必要
+- 大麻の使用と睡眠の分断(数十年追跡、2026年12月報道)── 一次論文の特定が必要
+- 間欠的断食でマウスの糖尿病が改善(2026年12月報道、動物実験)── 一次論文の特定が必要。「動物実験の読み方」回の素材に
+
 ## 未使用テーマ(追記:2026-12-15)
 
 - (12-15に「APOE4と糖質/脂質比・認知機能(SNAC-K 15年追跡)」を新着回として使用:Norgren ら Am J Clin Nutr 2026 doi:10.1016/j.ajcnut.2026.101658 PMID 43103470・KI news 2026-12・COGNIFOOD NCT06105320・Farrer ら JAMA 1997・WHO 2019 認知症リスク低減ガイドライン・MIND食RCT Barnes ら NEJM 2023)の続報候補 ── 正確なオンライン公開日、調整要因、男性での数値、資金源、食物繊維の逆向き関連の食品源、COGNIFOOD の結果公表。pubmed・news.ki.se・clinicaltrials.gov・sciencedirect はネットワーク制限で本文未確認
