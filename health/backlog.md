@@ -1,5 +1,12 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-17)
+
+- (12-17に「植物性食品の食事の質 × 超加工度と心血管疾患・2型糖尿病・死亡(ハーバード3コホート 203,275人)」を07-29回の続報(査読論文版)として使用:Wang X ら European Heart Journal 2026 DOI 10.1093/eurheartj/ehag957・HSPH 2026-12-13 発表・UK SMC 専門家コメント・Satija ら PLoS Med 2016・Monteiro ら PHN 2019・Hall ら Cell Metab 2019・AJPH 2026 DOI 10.2105/AJPH.2026.308499)の続報候補 ── 追跡年数、発症数、資金源、調整要因、不健康PDIのUPF/非UPF別の正確なHR(報道で食いちがい)、死亡の数値。oup・hsph・news-medical・sciencemediacentre はネットワーク制限で本文未確認
+- オメガ3脂肪酸の多い食事とがん免疫療法(Cornell 2026-12-16 発表、マウス・前臨床モデル)──「動物実験の読み方」回の素材に。一次論文の特定が必要
+- WHO・FAO・UNICEF の各国食事調査ガイダンス(2026-12-02、29食品群・3年/10年の監視サイクル)──「食事調査はどう行われるか」基礎回の候補。一次資料の確認が必要
+- 日中の光と睡眠(既出候補の書誌確認済み):Didikoglu A ら npj Biological Timing and Sleep 2026-07-10、DOI 10.1038/s44323-026-00087-z、英国成人89人・手首の光センサー・観察研究
+
 ## 未使用テーマ(追記:2026-12-16)
 
 - (12-16に「ビタミンD・B12と睡眠(BLSA 460人の横断研究)」を新着回として使用:J Gerontol A Biol Sci Med Sci 2026;81(11):glag212 PMID 42696426 PMC13577193・JHSPH 紹介記事・介入研究メタ分析 PMC8912284・RCT二次解析 PMID 34881361・閉経後女性 PMC5118122・NIH ODS)の続報候補 ── 著者名、欠乏/不足の正確な区切り値、各群の人数、調整要因、資金源、人種別の数値。oup・pubmed・pmc・publichealth.jhu.edu・eurekalert・sciencedaily はネットワーク制限で本文未確認
