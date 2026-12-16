@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-17</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-17(木)・税務の実務（【11/12「償却資産の申告」の続報・訂正】＋申告書の書き方 実務編）</div>
+  <h1>🖥️ 1人法人スタート 最新トピック 2026-12-17<br>償却資産の申告、令和9年度分は「免税点180万円」に ── 申告書の書き方と2/1(月)までの段取り</h1>
+  <div class="desc">会社のパソコンや机にかかる市町村の税金「固定資産税（償却資産）」。11/12の記事では、税金がかからないライン（免税点）を<b>150万円</b>と紹介しましたが、<b>2027年1月に出す申告（令和9年度分）から180万円に引き上げ</b>られることが、東京都などの最新の手引きで確認できました。今日はその訂正とあわせて、<b>申告書のどこに何を書くか</b>を図で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#固定資産税</span><span class="htag">#償却資産</span><span class="htag">#免税点</span><span class="htag">#eLTAX</span><span class="htag">#前回からのアップデート</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">償却資産の免税点（めんぜいてん＝この金額より下なら税金がかからないライン）</div>
+    <div class="bv">150万円 → 180万円</div>
+    <div class="bs"><b>令和9年度課税分から</b>（＝2027年1月1日に持っている資産を、2027年1月〜2月1日に申告する分から）<br>同じ市町村にある償却資産の「課税標準額」の合計が180万円未満なら、税金は0円</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="sl">基準になる日<br>（賦課期日）</div><div class="sv">1/1(金)</div><div class="su">2027年1月1日に持っている物</div></div>
+    <div class="stat now"><div class="sl">申告の期限<br>（東京都の案内）</div><div class="sv">2/1(月)</div><div class="su">1/31が日曜のため</div></div>
+    <div class="stat"><div class="sl">標準の税率</div><div class="sv">1.4%</div><div class="su">課税標準額にかける</div></div>
+    <div class="stat"><div class="sl">新しい免税点</div><div class="sv">180万円</div><div class="su">令和9年度分から</div></div>
+  </div>
+  <div class="info">🧭 1人社長の作戦は<span class="hl">「税金が0円になりそうでも、案内が来たら申告は出す」</span>。免税点は<b>税金がかかるかどうか</b>のラインで、<b>申告しなくてよいライン</b>ではありません（申告義務は地方税法383条。多くの市町村が、免税点未満でも申告を求めています）。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🔄 ② 前回（11/12記事）からのアップデート</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>11/12記事の記載</th><th>今日の確認結果</th></tr></thead>
+    <tbody>
+      <tr><th>免税点</th><td>150万円（一次情報で見直しを確認できず）</td><td class="hi">令和9年度課税分から180万円（東京都主税局・さいたま市の案内）</td></tr>
+      <tr><th>申告の期限</th><td>1月31日（2027年は日曜のため自治体の案内で確認を）</td><td class="hi">東京都は2027年2月1日（月）と案内</td></tr>
+      <tr><th>申告書の様式</th><td>（記載なし）</td><td>令和8年4月1日から新様式。東京都では<b>改正前・改正後どちらの様式も使える</b>（改正前様式は令和13年3月31日まで）</td></tr>
+      <tr><th>税率・対象資産・評価の計算</th><td>1.4%／少額特例の資産は対象 など</td><td>変更なし（そのまま使えます）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.82rem">※さいたま市の案内では、家屋の免税点も20万円→30万円に引き上げ（施行日：令和9年4月1日、令和9年度以後の年度分の固定資産税に適用）。11/12記事をお読みの方は「150万円」を「180万円」に読み替えてください。</p>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧮 ③ 計算例：免税点が変わると、どうなる？（1人社長のモデル）</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>資産（仮の例）</th><th>買った時期・金額</th><th>令和9年度の評価額</th></tr></thead>
+    <tbody>
+      <tr><th>💻 パソコン<br>（少額特例で一度に経費）</th><td>2026年・35万円<br>耐用年数4年（減価率0.438）</td><td>35万 ×（1−0.438÷2）<br>＝<b>273,350円</b></td></tr>
+      <tr><th>🖨️ 業務用の複合機</th><td>2026年・60万円<br>耐用年数5年（減価率0.369）</td><td>60万 ×（1−0.369÷2）<br>＝<b>489,300円</b></td></tr>
+      <tr><th>🛠️ 事務所の内装工事</th><td>2025年・130万円<br>耐用年数10年と仮定（減価率0.206）</td><td>1年目：1,166,100円<br>2年目：×（1−0.206）＝<b>925,883円</b></td></tr>
+      <tr><th>合計（課税標準額）</th><td></td><td class="hi">1,688,533円 → 1,688,000円<br>（1,000円未満切り捨て）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="matrix">
+    <div class="mx p"><div class="mh">📏 前のルール（免税点150万円）なら</div><div class="mb">150万円<b>以上</b>なので課税。<br>1,688,000円 × 1.4% ＝ 約<b>23,600円</b>（100円未満切り捨て）</div></div>
+    <div class="mx k"><div class="mh">📏 令和9年度（免税点180万円）では</div><div class="mb">180万円<b>未満</b>なので<br>税金は<b>0円</b>。<br>ただし<b>申告書は出す</b>。</div></div>
+  </div>
+  <p style="font-size:0.82rem">※計算式は「買った年＝取得価額×(1−減価率÷2)、2年目以降＝前年の評価額×(1−減価率)、取得価額の5%が下限」（固定資産評価基準。11/12記事と同じ）。減価率は耐用年数ごとの表の値、内装工事の耐用年数は工事の内容で変わります。数字はあくまで説明用の仮の例です。実際の税額は市町村から届く納税通知書で決まります。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">📦 ④ 申告書は「3点セット」でできている</div>
+  <div class="flow">
+    <div class="fb"><span class="ic">📄</span><b>償却資産申告書</b>（第26号様式）会社の情報と<br>資産の合計を書く「表紙」</div>
+    <div class="fa">＋</div>
+    <div class="fb me"><span class="ic">📋</span><b>種類別明細書<br>（増加資産・全資産用）</b>1つ1つの資産を書く一覧</div>
+    <div class="fa">＋</div>
+    <div class="fb"><span class="ic">🗑️</span><b>種類別明細書<br>（減少資産用）</b>売った・捨てた物を書く一覧</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">📮</span><b>提出</b>窓口・郵送・<br>eLTAX（電子申告）</div>
+  </div>
+  <div class="matrix">
+    <div class="mx t"><div class="mh">🐣 はじめて申告する会社（設立1年目など）</div><div class="mb">1月1日に持っている<b>対象の資産を全部</b>、「増加資産・全資産用」の明細書に書く。<br>減少資産用は不要（まだ前回の申告がないため）。</div></div>
+    <div class="mx m"><div class="mh">🔁 2回目以降の会社</div><div class="mb">前年の申告から<b>増えた物だけ</b>を「増加資産」に、<b>減った物だけ</b>を「減少資産用」に書く。<br>変化がなければ、表紙に「増減なし」等と書いて出す（書き方は自治体の手引きに従う）。</div></div>
+  </div>
+  <p style="font-size:0.82rem">※ここで説明しているのは、多くの1人会社が使う「一般方式」（市町村が評価額を計算してくれる方式）の考え方です。会計ソフトで評価額まで計算して全資産を出す「電算処理方式」もあります。</p>
+</div>
+
+<div class="card">
+  <div class="sec-title">✍️ ⑤ 明細書の書き方：迷いやすい欄だけ押さえる</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>資産の種類</b>：構築物・機械及び装置・船舶・航空機・車両及び運搬具・工具器具及び備品の6種類から選ぶ。<b>パソコン・机・複合機は「工具器具及び備品」</b>が多い。</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>取得年月・取得価額・耐用年数</b>：固定資産台帳（または購入品リスト）からそのまま写す。少額特例で一度に経費にした物も、<b>買った金額</b>をそのまま書く。</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>増加事由</b>：「1 新品取得／2 中古品取得／3 移動による受け入れ／4 その他」から1つに○（東京都の手引き）。</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>減少した物</b>：減少資産用に、前年に申告した資産のうち<b>売った・壊れて捨てた（滅失）・別の市町村へ移した</b>物を、その理由とともに書く。</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num opt">5</div><div class="f-text"><b>合計欄</b>：資産の種類ごとに件数と金額を合計。課税標準額の合計は<b>1,000円未満を切り捨て</b>（東京都の手引き）。</div></div>
+  <div class="warn">⚠️ 令和8年度から、減少資産の書き方を変えた自治体もあります（宮崎市など）。<b>様式と記入ルールは、資産がある市町村（東京23区は都税事務所）の令和9年度版の手引き</b>に必ず合わせてください。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🗓️ ⑥ 今日から2/1(月)までの段取り</div>
+  <div class="cal">
+    <div class="cd"><b>12月中</b>台帳を<br>最新に</div>
+    <div class="cd"><b>〜12/31</b>買う・捨てる<br>を記録</div>
+    <div class="cd off"><b>1/1</b>金<br>この日の<br>持ち物で判定</div>
+    <div class="cd"><b>1/4〜</b>申告書が<br>届いたか確認</div>
+    <div class="cd"><b>1月中旬</b>明細書を<br>書く</div>
+    <div class="cd"><b>1月下旬</b>eLTAX<br>または郵送</div>
+    <div class="cd"><b>控え</b>保存して<br>来年に使う</div>
+    <div class="cd due"><b>2/1</b>月<br>期限<br>（東京都）</div>
+  </div>
+  <div class="info">💻 <b>eLTAX（エルタックス）</b>＝地方税をネットで申告・納付できる仕組み。複数の市町村へまとめて出せ、控えもデータで残ります。郵送の場合は、控え用にもう1部コピーと返信用封筒を同封するのが一般的です。</div>
+  <p style="font-size:0.82rem">※設立したばかりで申告書が届かない場合も、1月1日に対象の資産を持っていれば申告が必要です。市町村の償却資産担当（東京23区は都税事務所の償却資産班）に様式を問い合わせましょう。2/1の期限は東京都の案内で、ほかの市町村も同じルール（期限が休日なら翌日）になるのが一般的ですが、届いた案内で確認してください。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIで「明細書の下書き」を作る</div>
+  <p>会計ソフトから固定資産台帳をCSVで出し、AIに明細書の形に並べ替えてもらうと、転記ミスが減ります。</p>
+  <div class="prompt-box">
+    <div class="ph">▶ AIに貼るプロンプト例</div>
+    以下は私の会社（1人法人）の固定資産台帳です（品名・取得年月・取得価額・耐用年数・法人税での処理）。<br>
+    <span class="fill">ここに台帳を貼る（会社名・取引先名・口座情報は消す）</span><br>
+    固定資産税（償却資産）の申告用に、<br>
+    ①申告の対象／対象外（10万円未満の経費処理・一括償却資産・ソフトウェア・自動車は対象外）に分け、<br>
+    ②対象の資産を「資産の種類（6区分）・取得年月・取得価額・耐用年数・増加事由」の表にし、<br>
+    ③前年の申告リスト<span class="fill">（あれば貼る）</span>と比べて、増えた物・減った物を一覧にしてください。<br>
+    判断に迷うものは「要確認」として理由を書いてください。評価額の計算はしなくてかまいません。
+  </div>
+  <div class="warn">⚠️ AIの表は<b>下書き</b>です。資産の種類や耐用年数の判断、減価率の値は、市町村の手引きか顧問税理士で最終確認を。AIに「免税点はいくら？」と聞くと、古い150万円で答えることがあるので、<b>金額は必ず手引きで確認</b>しましょう。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🌱 ⑧ チェックリスト</div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span><span>免税点を<b>180万円（令和9年度分）</b>で考えている</span></li>
+    <li><span class="ck">✔</span><span>少額特例で一度に経費にしたパソコン等を、申告に入れた</span></li>
+    <li><span class="ck">✔</span><span>2回目以降なら、前年の申告の控えと見比べて「増えた・減った」を書いた</span></li>
+    <li><span class="ck">✔</span><span>資産がある市町村（東京23区は都税事務所）と、令和9年度版の様式を確認した</span></li>
+    <li><span class="ck">✔</span><span>提出した申告書の控え（またはeLTAXのデータ）を保存した</span></li>
+    <li><span class="ck-bad">✖</span><span>「180万円未満で0円だから、申告は出さなくていい」と決めつける</span></li>
+    <li><span class="ck-bad">✖</span><span>法人税の申告（税務署）と同じところに出せば済むと思い込む</span></li>
+  </ul>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📌 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>【訂正】償却資産の免税点は<b>令和9年度分から180万円</b>（前は150万円）。</span></li>
+    <li><span class="n">2.</span><span>2027年1月1日に持っている資産を、東京都では<b>2027年2月1日（月）</b>までに申告。</span></li>
+    <li><span class="n">3.</span><span>申告書は「表紙＋増加・全資産用の明細書＋減少資産用の明細書」の3点セット。</span></li>
+    <li><span class="n">4.</span><span>はじめての会社は全部、2回目以降は<b>増えた物・減った物</b>だけを書く（一般方式）。</span></li>
+    <li><span class="n">5.</span><span>税金が0円でも申告は出す。様式・書き方は市町村の令和9年度版の手引きに合わせる。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：令和9年度〈2027年1月1日賦課期日〉の固定資産税〈償却資産〉。2026年12月17日時点で確認）：<br>
+    ・東京都主税局「令和9年度 固定資産税（償却資産）申告の手引き」（提出期限 令和9年2月1日〈月〉、令和9年度課税分より免税点150万円→180万円、増加事由、合計欄の1,000円未満切り捨て、新旧様式の扱い）：<a href="https://www.tax.metro.tokyo.lg.jp/documents/d/tax/R9_shinkokutebiki_1page">https://www.tax.metro.tokyo.lg.jp/documents/d/tax/R9_shinkokutebiki_1page</a>／<a href="https://www.tax.metro.tokyo.lg.jp/documents/d/tax/r9_shinkokutebiki_mihiraki">見開き版</a><br>
+    ・東京都主税局 固定資産税（償却資産）の様式：<a href="https://www.tax.metro.tokyo.lg.jp/shomei/index-z10.html">https://www.tax.metro.tokyo.lg.jp/shomei/index-z10.html</a><br>
+    ・さいたま市（家屋の免税点20万円→30万円、償却資産の免税点150万円→180万円、施行日 令和9年4月1日・令和9年度以後の年度分）：<a href="https://www.city.saitama.lg.jp/001/153/004/001/p131495.html">https://www.city.saitama.lg.jp/001/153/004/001/p131495.html</a><br>
+    ・神戸市「償却資産の評価」（取得価額×(1−減価率/2)の計算例）：<a href="https://www.city.kobe.lg.jp/a03858/kurashi/tax/kotei/shokyakushisan/syokyaku_hyoka.html">https://www.city.kobe.lg.jp/a03858/kurashi/tax/kotei/shokyakushisan/syokyaku_hyoka.html</a><br>
+    ・宮崎市 償却資産申告の手引き（令和8年度から減少資産の記入方法を変更）：<a href="https://www.city.miyazaki.miyazaki.jp/fs/8/6/2/6/9/7/_/862697.pdf">https://www.city.miyazaki.miyazaki.jp/fs/8/6/2/6/9/7/_/862697.pdf</a><br>
+    ・地方税法（e-Gov法令検索）第383条（申告義務）・第350条（標準税率1.4%）・第351条（免税点）：<a href="https://laws.e-gov.go.jp/law/325AC0000000226">https://laws.e-gov.go.jp/law/325AC0000000226</a><br>
+    ・eLTAX（地方税ポータルシステム）：<a href="https://www.eltax.lta.go.jp/">https://www.eltax.lta.go.jp/</a><br>
+    ※本日も官公庁・自治体のサイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。免税点引き上げの根拠となる改正法の名称・公布日は、本日は一次情報で確認できていません。期限・様式・記入方法は、資産がある市町村の令和9年度版の手引きで必ずご確認ください。<br>
+    ・令和9年度税制改正大綱は本日時点で未公表のため、本記事には含めていません（公表後に続報予定）。<br>
+    ・関連記事：<a href="2026-11-12.html">償却資産の申告の基礎（11/12）</a>、<a href="2026-12-16.html">年末年始の期限カレンダー（12/16）</a>、<a href="2026-07-10.html">少額減価償却資産の特例40万円（7/10）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の資産の内容・所在地・市町村の取り扱いなどによって、申告の要否や税額は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または資産がある市町村（東京23区は都税事務所）にご相談ください。本記事の制度・税率・金額は令和9年度（2027年1月1日賦課期日）の固定資産税（償却資産）を基準とし、2026年12月17日時点で確認できた情報にもとづいています。計算例は説明用の仮の数字です。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
