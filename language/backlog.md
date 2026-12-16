@@ -102,9 +102,11 @@
 - 英語の urgent care・walk-in・NHS 111 の電話で聞かれる質問(Is it an emergency? / How long have you had…?)の聞き取り ── 12-14の発展
 - 英語の「予約」動詞の使い分け(book / reserve / make an appointment / schedule)と米英差 ── 12-14のワナの発展
 - スペイン語の書類・申請書の記入欄を読む(nombre/apellidos/fecha de nacimiento/nacionalidad/domicilio/firma、primer・segundo apellido)── 12-15の続編
-- スペイン語の銀行口座開設の会話(abrir una cuenta/IBAN/domiciliar/comisiones)── 12-15の役所手続きの次の生活ステップ
 
 - 英語の銀行口座開設の会話(open an account/sort code・routing number/debit card/direct debit)── 12-16の窓口回の続編、スペイン語の銀行回と対になる
+- スペイン語の数字の1けた読み・2けた読み(電話番号・IBAN・郵便番号の読み上げと聞き取り)── 12-17の IBAN 読み上げの発展
+- スペイン語の請求書 recibo/factura を読む(importe/fecha de cargo/titular/periodo de facturación)── 12-17の domiciliar los recibos の続編
+- スペイン語のお金のトラブル対応(Me han cobrado dos veces / He perdido la tarjeta / bloquear la tarjeta)── 12-17の銀行回の続編
 - 英語の「〜しに来た」I'm here to ~ / I've come to ~ / I'm here for ~ の使い分けとスペイン語 Vengo a + 原形 / Vengo por ── 12-16の発展
 
 ## 解説済みテーマ
@@ -311,3 +313,4 @@
 - 2026-11-14: スペイン語の señor/señora・don/doña(敬称・呼びかけ)── 08-03の続編
 
 - 2026-12-11: スペイン語で体調を伝える(Me duele/Tengo fiebre/Estoy resfriado の3つの型、体の部位、¿Desde cuándo?、薬局 Necesito algo para…、当番薬局・112、constipado のニセの友だち)── 12-04の doler の発展
+- 2026-12-17: スペイン語で銀行口座を開く(Quería abrir una cuenta、IBAN 24文字の読み方、domiciliar el alquiler/la nómina、comisión、cuenta de pago básica)── 12-15の役所手続きの次の生活ステップ
