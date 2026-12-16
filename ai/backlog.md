@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-17: Black Forest Labs FLUX 3.1 Video（2026年12月9日公開と報道・最大8入力の参照→動画・5〜20秒/最大4K/音声つき・12/9〜12/23は50%割引と報道・速度2.4倍/28秒/Design Arena 1位は会社発表・重みの扱いは資料で食い違い・Dataconomy/Unite.AI/AlphaSignal検索要約のみ・公式で要確認）
 - 2026-12-16: OpenAI GPT-6.3 Astra（2026年12月11日公開と報道・音声/動画のネイティブ入力・24時間Persistentモード・API $8/$40（100万トークン）・Plus/Pro/Business利用量約3倍・性能比較はOpenAI主張・MacRumors/VentureBeat/DataCamp検索要約のみ・公式で要確認）
 - 2026-12-14: Siri AI 1日利用上限（iOS 27.3ベータ・基本プラン320→20回/約94%減と報道・測定は外部研究者pdfu・Apple未公表・2TBは1台20回+共有80回・UK/EU/韓国/ブラジルは増量対象外と報道・ベータのバグの可能性・9to5Mac 2026/11/18/MacObserver/gori.me/iThinkDiff検索要約のみ・公式で要確認）
 - 2026-12-13: Google Nano Banana 3（2026年12月8日発表と報道・物単位編集/レイヤー/1K・2K生成と4K・8K拡大/SynthID・料金と提供範囲は報道で食い違い・公式ブログ未接続で検索要約のみ）
@@ -199,6 +200,8 @@
 - 2026-11-21: Dataland（ロサンゼルスのAIアート美術館・2026年6月20日開館報道）
 
 ## 未解説の候補トピック（今後の参考）
+
+- 候補: Anthropic Claude Duet 研究プレビュー終了・150カ国以上で正式提供／Claude Tag（Slack向け）正式版（2026年12月中旬と報道・まとめ記事のみ・要一次確認）／ Google DeepMind Gemini Transcribe 1（音声認識専用・要一次確認）
 
 - 候補: Alibaba Qwen4-35B-A3B・MiniMax M4・Google MedGemma 2（2026年12月4日と報じるまとめサイトあり／追加検索で裏付け取れず・要一次確認）
 
