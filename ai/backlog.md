@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-18: Tidal 完全AI生成曲の削除（2026年11月下旬発表・12月9日開始・約2,900万曲見込みと報道・数字は記事で差・実施結果は未確認・Engadget/The Next Web/TechCrunch検索要約のみ・公式で要確認）
 - 2026-12-17: Black Forest Labs FLUX 3.1 Video（2026年12月9日公開と報道・最大8入力の参照→動画・5〜20秒/最大4K/音声つき・12/9〜12/23は50%割引と報道・速度2.4倍/28秒/Design Arena 1位は会社発表・重みの扱いは資料で食い違い・Dataconomy/Unite.AI/AlphaSignal検索要約のみ・公式で要確認）
 - 2026-12-16: OpenAI GPT-6.3 Astra（2026年12月11日公開と報道・音声/動画のネイティブ入力・24時間Persistentモード・API $8/$40（100万トークン）・Plus/Pro/Business利用量約3倍・性能比較はOpenAI主張・MacRumors/VentureBeat/DataCamp検索要約のみ・公式で要確認）
 - 2026-12-14: Siri AI 1日利用上限（iOS 27.3ベータ・基本プラン320→20回/約94%減と報道・測定は外部研究者pdfu・Apple未公表・2TBは1台20回+共有80回・UK/EU/韓国/ブラジルは増量対象外と報道・ベータのバグの可能性・9to5Mac 2026/11/18/MacObserver/gori.me/iThinkDiff検索要約のみ・公式で要確認）
@@ -254,3 +255,5 @@
 - 候補: Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
 - ~~Interoperable Context（4社の相互運用イニシアチブ）~~ ← 2026-12-15 解説済み（Anthropicの参加有無・仕様の続報は未着手）
 - 候補: Midjourney V9（2026年12月9〜10日ごろ・ライブプレビュー/4Kアップスケーラ/Thinking mode・二次報道のみ・要一次確認）／ FLUX 3.1 Video／Ideogram 4.6 Dev（トラッカー掲載・要確認）
+
+- 候補: Google Cloud Gemini Enterprise系エージェントの全世界展開（12月9日開始と報道・MarketingProfs要約のみ・要一次確認）／Search Console APIにAI Overviews等のデータ追加（要一次確認）
