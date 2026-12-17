@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-18</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #5a4a8a 0%, #2c2250 100%);">
+  <div class="meta">2026-12-18(金)・税務の基礎（エバーグリーン＋令和9年分の変更点／12/4「防衛特別所得税と令和9年分の税額表」の関連トピック）</div>
+  <h1>📝 1人法人スタート 最新トピック 2026-12-18<br>社長も自分の会社に出す「扶養控除等申告書」── 令和9年分の書き方と、出さないと損するしくみ</h1>
+  <div class="desc">社長も、自分の会社から役員報酬（やくいんほうしゅう：社長の給料）をもらう「給与所得者」です。だから毎年1回、<b>自分の会社あてに「給与所得者の扶養控除等（異動）申告書」</b>を出します。家族がいない社長も対象です。出さないと、毎月天引きされる税金が<b>高いほうの欄（乙欄）</b>で計算されてしまいます。今日は、<b>令和9年分（2027年分）の変更点</b>と<b>家族の状況別の書き方</b>を図で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#扶養控除等申告書</span><span class="htag">#源泉徴収</span><span class="htag">#甲欄と乙欄</span><span class="htag">#特定親族</span><span class="htag">#令和9年分</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">令和9年分の扶養控除等申告書を、社長 → 自分の会社へ出す期限</div>
+    <div class="bv">2027年 最初の給与日の前日まで</div>
+    <div class="bs">例：毎月25日払いなら、2027年1月24日までに書いて会社で保管<br>（税務署には出さない。会社が保管し、税務署から求められたら見せる書類）</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">扶養に入れる家族の<br>所得の上限</div><div class="sv">62万円</div><div class="su">以下（令和8・9年分）</div></div>
+    <div class="stat"><div class="sl">給与だけの家族なら<br>収入でいうと</div><div class="sv">136万円</div><div class="su">以下</div></div>
+    <div class="stat"><div class="sl">19〜22歳の家族の<br>「特定親族」</div><div class="sv">62万超<br>123万以下</div><div class="su">所得で判定</div></div>
+    <div class="stat"><div class="sl">会社での<br>保存期間</div><div class="sv">7年</div><div class="su">提出期限の翌年1/10の翌日から</div></div>
+  </div>
+  <div class="info">🧭 1人社長の作戦は<span class="hl">「家族がいなくても、毎年1枚、自分の会社に出して保管する」</span>。前の年と中身が何も変わっていなければ、氏名・住所・マイナンバーを書いて「異動がない」と書くだけの<b>簡易な申告書</b>でも出せます（ただし、使えない条件があります → ⑤）。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">💡 ② ことばの整理（3つだけ）</div>
+  <div class="matrix">
+    <div class="mx m"><div class="mh">🧾 源泉徴収（げんせんちょうしゅう）</div><div class="mb">給料を払う会社が、あらかじめ所得税を<b>天引き</b>して国に納めるしくみ。1人法人では、社長自身の役員報酬から天引きします。</div></div>
+    <div class="mx k"><div class="mh">📋 扶養控除等申告書</div><div class="mb">「私の家族はこうです」と<b>給料を払う会社に知らせる書類</b>。これをもとに、天引きする税額が決まります。</div></div>
+    <div class="mx t"><div class="mh">🅰️ 甲欄（こうらん）</div><div class="mb">申告書を<b>出した人</b>に使う税額表の欄。家族の人数に応じて税額が下がり、<b>年末調整</b>（ねんまつちょうせい：1年分の税金の精算）も受けられます。</div></div>
+    <div class="mx p"><div class="mh">🅱️ 乙欄（おつらん）</div><div class="mb">申告書を<b>出していない人</b>に使う欄。甲欄より<b>高い税額</b>で天引きされ、年末調整の対象にもなりません。</div></div>
+  </div>
+  <p style="font-size:0.84rem">※「所得（しょとく）」は、収入から経費（給与なら給与所得控除）を引いた<b>もうけ</b>のこと。「収入」とはちがいます。</p>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔁 ③ 1人法人では「書く人」と「受け取る人」が同じ</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">🙋</div><b>社長（本人）</b>家族の状況を書く</div>
+    <div class="fa">➡</div>
+    <div class="fb me"><div class="ic">🏢</div><b>自分の会社</b>（給与の支払者）受け取って内容を確認</div>
+    <div class="fa">➡</div>
+    <div class="fb"><div class="ic">🧮</div><b>毎月の天引き</b>甲欄で税額を計算</div>
+    <div class="fa">➡</div>
+    <div class="fb"><div class="ic">🗄️</div><b>会社で保管</b>7年間。税務署へは出さない</div>
+  </div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>📝 出した（甲欄）</th><th>🚫 出していない（乙欄）</th></tr></thead>
+    <tbody>
+      <tr><th>毎月の天引き</th><td class="hi">家族の人数に応じて計算（少なめ）</td><td>甲欄より高い税額</td></tr>
+      <tr><th>年末調整</th><td class="hi">受けられる（会社で1年分を精算）</td><td>受けられない → 自分で確定申告して精算</td></tr>
+      <tr><th>家族の控除</th><td>毎月の天引きと年末調整に反映</td><td>確定申告まで反映されない</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">⚠️ 申告書は<b>給与をもらう会社のうち1か所だけ</b>に出します。社長が別の会社からも給与をもらっている場合、出すのは「主な給与」の会社1か所。もう一方は乙欄で天引きされ、確定申告で精算します。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🆕 ④ 令和9年分（2027年分）の用紙で変わったところ</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>令和8年分の用紙</th><th>令和9年分の用紙</th></tr></thead>
+    <tbody>
+      <tr><th>扶養親族などの所得の上限</th><td>58万円以下</td><td class="hi">62万円以下</td></tr>
+      <tr><th>給与だけの家族なら（収入）</th><td>123万円以下</td><td class="hi">136万円以下</td></tr>
+      <tr><th>特定親族（19〜22歳）の範囲</th><td>所得 58万円超123万円以下</td><td class="hi">所得 62万円超123万円以下</td></tr>
+      <tr><th>年齢の区切り（生年月日）</th><td>令和8年12月31日現在の年齢</td><td class="hi">令和9年12月31日現在の年齢 → 生年月日が<b>1年ずれる</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.84rem">※所得の上限が58万円→62万円になる改正は、国税庁の資料では<b>令和8年12月1日以後に支払う給与から</b>適用とされています。令和9年分の用紙は、最初から62万円で作られています。</p>
+  <div class="stats-row">
+    <div class="stat"><div class="sl">16歳未満<br>（住民税の欄に書く）</div><div class="sv" style="font-size:0.86rem">平成24年1月2日<br>以後生まれ</div></div>
+    <div class="stat"><div class="sl">特定扶養親族<br>（19〜22歳）</div><div class="sv" style="font-size:0.86rem">平成17年1月2日〜<br>平成21年1月1日生まれ</div></div>
+    <div class="stat"><div class="sl">老人扶養親族<br>（70歳以上）</div><div class="sv" style="font-size:0.86rem">昭和33年1月1日<br>以前生まれ</div></div>
+    <div class="stat now"><div class="sl">去年の用紙を<br>書き写すと</div><div class="sv" style="font-size:0.86rem">区分が<br>ずれるかも</div></div>
+  </div>
+  <p style="font-size:0.78rem;color:#777">※生年月日は令和9年12月31日現在の年齢から計算した目安です。用紙裏面の「扶養親族等の範囲」で必ず確認してください。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">👪 ⑤ 家族の状況別：どこに書く？</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>社長の状況</th><th>書くところ・ポイント</th></tr></thead>
+    <tbody>
+      <tr><th>🧍 家族なし（独身）</th><td>氏名・住所・マイナンバーなど<b>自分の欄だけ</b>書いて提出。家族の欄は空欄でOK。それでも出せば<b>甲欄</b>になる。</td></tr>
+      <tr><th>💑 配偶者がいる</th><td>配偶者の所得見込みが<b>95万円以下</b>（給与だけなら収入169万円以下）で、社長本人の所得見込みが<b>900万円以下</b>なら「源泉控除対象配偶者」の欄へ。社長の役員報酬が高いと対象外になる点に注意。</td></tr>
+      <tr><th>🎓 19〜22歳の子</th><td>所得62万円以下 → 「控除対象扶養親族（特定扶養親族）」の欄。<br>所得62万円超で<b>100万円以下</b> → 「特定親族」として書く（毎月の天引きに反映）。<br>100万円超123万円以下 → 毎月の天引きには反映されず、<b>年末調整で「特定親族特別控除申告書」</b>を出して控除を受ける。</td></tr>
+      <tr><th>🧒 16歳未満の子</th><td>所得税の扶養控除はないが、<b>住民税に関する事項</b>の欄（16歳未満の扶養親族）に書く。市区町村が住民税の計算に使います。</td></tr>
+      <tr><th>👴 70歳以上の親</th><td>所得62万円以下なら「老人扶養親族」。同居かどうかでチェック欄が分かれる。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">⚠️ <b>簡易な申告書</b>（「異動がない」と書くだけの出し方）が使えないのは、たとえば：<b>住所や氏名が変わった</b>／<b>家族が増えた・減った</b>／<b>配偶者の所得見込みが95万円超になった</b>など、前の年と中身が変わったとき。このときは全部の項目を書いた申告書を出します。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🪜 ⑥ 年末年始にやる5ステップ（所要20分）</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>用紙を用意</b>：国税庁サイトから「令和9年分 給与所得者の扶養控除等（異動）申告書」をダウンロード（入力できるPDFもあります）。給与計算ソフトで作れる場合も。</div></div>
+  <div class="f-arrow">⬇</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>家族の「2027年の所得見込み」を確認</b>：配偶者・子・親の<b>今年ではなく来年</b>の見込みで判定。アルバイトの子は年収の予定を聞いておく。</div></div>
+  <div class="f-arrow">⬇</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>⑤の表で欄を決めて記入</b>：生年月日の区切りは令和9年版で確認。去年の用紙からの書き写しに注意。</div></div>
+  <div class="f-arrow">⬇</div>
+  <div class="f-step"><div class="f-num now">4</div><div class="f-text"><b>最初の給与日の前日までに「会社として受け取る」</b>：日付を入れて、会社の書類フォルダへ。1人法人でも「社長が書いて、会社が受け取った」形を残す。</div></div>
+  <div class="f-arrow">⬇</div>
+  <div class="f-step"><div class="f-num opt">5</div><div class="f-text"><b>給与計算ソフトに反映して7年保管</b>：扶養の人数を入れ、2027年1月支払いの給与から<b>令和9年分の税額表（甲欄）</b>で天引き。年の途中で家族が増えたら「異動申告書」をその都度出す。</div></div>
+  <div class="info">📅 関連：1月支払いの給与からは、<b>令和9年分の源泉徴収税額表</b>を使います（防衛特別所得税の創設などで税額表が変わっています → <a href="2026-12-04.html">12/4記事</a>）。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑦ 生成AIの使い方：「欄の判定」だけを手伝ってもらう</div>
+  <div class="prompt-box">
+    <div class="ph">▼ お願い文の例（コピーして使えます）</div>
+    あなたは日本の源泉徴収事務にくわしいアシスタントです。<br>
+    令和9年分の「給与所得者の扶養控除等（異動）申告書」で、次の家族をどの欄に書くべきか、判定の理由とあわせて表にしてください。<br>
+    ・私（会社の代表取締役）の2027年の所得見込み：<span class="fill">約○○万円</span><br>
+    ・配偶者：<span class="fill">○歳・給与収入の見込み ○○万円</span><br>
+    ・子：<span class="fill">○歳（2027年12月31日現在）・アルバイト収入の見込み ○○万円</span><br>
+    条件：所得の基準は令和9年分の国税庁資料にもとづくこと。自信がない点は「国税庁の様式裏面で確認が必要」と書くこと。最後に、私が確認すべき点を3つ挙げてください。
+  </div>
+  <div class="warn">🔒 AIには<b>マイナンバー・本名・住所・生年月日</b>を入れないでください（年齢と金額だけで判定できます）。AIの答えは<b>下書き</b>。最後は用紙裏面の「扶養親族等の範囲」と見比べて、社長自身が決めます。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">✅ ⑧ チェックリスト</div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span><span>家族がいなくても、令和9年分の申告書を自分の会社あてに書いた</span></li>
+    <li><span class="ck">✔</span><span>家族の所得は「2027年の見込み」で判定した（62万円以下か）</span></li>
+    <li><span class="ck">✔</span><span>19〜22歳の家族は「扶養」「特定親族（100万円以下）」「年末調整で申告（100万円超123万円以下）」のどれか確認した</span></li>
+    <li><span class="ck">✔</span><span>生年月日の区切りを令和9年版で確認した</span></li>
+    <li><span class="ck">✔</span><span>最初の給与日の前日までに受け取り、会社で7年保管する場所を決めた</span></li>
+    <li><span class="ck-bad">✖</span><span>「社長だし、家族もいないから出さなくていい」と思い込む（乙欄になる）</span></li>
+    <li><span class="ck-bad">✖</span><span>申告書を税務署に郵送する（会社で保管する書類です）</span></li>
+    <li><span class="ck-bad">✖</span><span>マイナンバーや家族の個人情報をそのままAIに入力する</span></li>
+  </ul>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📌 ⑨ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>社長も「給与所得者」。<b>自分の会社に</b>扶養控除等申告書を毎年出す。</span></li>
+    <li><span class="n">2.</span><span>出せば<b>甲欄</b>・年末調整あり。出さないと<b>乙欄</b>で天引きが高くなる。</span></li>
+    <li><span class="n">3.</span><span>令和9年分は扶養の所得上限が<b>62万円</b>（給与だけなら収入136万円）。</span></li>
+    <li><span class="n">4.</span><span>期限は<b>2027年最初の給与日の前日</b>。税務署には出さず、会社で7年保管。</span></li>
+    <li><span class="n">5.</span><span>中身が変わらなければ<b>簡易な申告書</b>でもOK。変わったら全部書く。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：令和9年分〈2027年1月以後に支払う給与〉の源泉徴収。2026年12月18日時点で確認）：<br>
+    ・国税庁「A2-1 給与所得者の扶養控除等の（異動）申告」（提出先・提出期限〈その年最初の給与の支払日の前日まで〉・令和9年分の様式と記載例・簡易対応様式・乙欄の扱い）：<a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/gensen/annai/1648_01.htm">https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/gensen/annai/1648_01.htm</a><br>
+    ・国税庁「各種申告書・記載例（扶養控除等申告書など）」：<a href="https://www.nta.go.jp/users/gensen/nencho/shinkokusyo/index.htm">https://www.nta.go.jp/users/gensen/nencho/shinkokusyo/index.htm</a><br>
+    ・国税庁 令和8年5月資料（扶養親族等の所得要件58万円→62万円、令和8年12月1日以後に支払う給与から適用、令和8・9年分の特定親族の範囲62万円超123万円以下／給与収入136万円以下・136万円超197万円以下）：<a href="https://www.nta.go.jp/users/gensen/2026kiso/pdf/0026005-024.pdf">https://www.nta.go.jp/users/gensen/2026kiso/pdf/0026005-024.pdf</a><br>
+    ・国税庁「No.1177 特定親族特別控除」：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm</a><br>
+    ・国税庁「令和8年分の給与の源泉徴収事務」（源泉控除対象親族〈特定親族は所得100万円以下〉、100万円超123万円以下は年末調整で特定親族特別控除申告書）：<a href="https://www.nta.go.jp/publication/pamph/gensen/nencho2025/pdf/113.pdf">https://www.nta.go.jp/publication/pamph/gensen/nencho2025/pdf/113.pdf</a><br>
+    ・国税庁「簡易な扶養控除等申告書に関するFAQ」（令和8年8月最終改訂。記載事項・使えない場合・保存期間7年）：<a href="https://www.nta.go.jp/publication/pamph/pdf/0024005-130_01.pdf">https://www.nta.go.jp/publication/pamph/pdf/0024005-130_01.pdf</a><br>
+    ・国税庁 所得税基本通達（法第194条〜第198条関係）：<a href="https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/33/01.htm">https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/33/01.htm</a><br>
+    ※本日も国税庁サイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。源泉控除対象配偶者の要件（配偶者の所得95万円以下・本人900万円以下）と生年月日の区切りは、令和9年分の様式裏面「扶養親族等の範囲」で必ずご確認ください。<br>
+    ・令和9年度税制改正大綱は本日（12/18）決定の見込みと報じられており、本記事には含めていません（公表後に続報予定）。<br>
+    ・関連記事：<a href="2026-12-04.html">防衛特別所得税と令和9年分の税額表（12/4）</a>、<a href="2026-12-09.html">天引きした税金の「預り金」管理（12/9）</a>、<a href="2026-10-05.html">令和8年分 年末調整の準備（10/5）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。家族の所得の見込み・ほかの勤務先の有無などによって、書く欄や税額は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または所轄の税務署にご相談ください。本記事の制度・金額は令和9年分（2027年分）の所得税の源泉徴収を基準とし、2026年12月18日時点で確認できた情報にもとづいています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
