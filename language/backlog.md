@@ -103,13 +103,16 @@
 - 英語の「予約」動詞の使い分け(book / reserve / make an appointment / schedule)と米英差 ── 12-14のワナの発展
 - スペイン語の書類・申請書の記入欄を読む(nombre/apellidos/fecha de nacimiento/nacionalidad/domicilio/firma、primer・segundo apellido)── 12-15の続編
 
-- 英語の銀行口座開設の会話(open an account/sort code・routing number/debit card/direct debit)── 12-16の窓口回の続編、スペイン語の銀行回と対になる
+- 英語の数字の読み上げルール(0=oh/zero、double three、2けた区切り、11と7の聞き分け)── 12-18の口座番号読み上げの発展
+- 英語の debit と credit、deposit と withdraw など「お金の向き」の対になる単語 ── 12-18の direct deposit/direct debit の発展
+- 英語の銀行詐欺・なりすまし電話への対応表現(I'll call the bank myself / I don't share my PIN)── 12-18の続編
 - スペイン語の数字の1けた読み・2けた読み(電話番号・IBAN・郵便番号の読み上げと聞き取り)── 12-17の IBAN 読み上げの発展
 - スペイン語の請求書 recibo/factura を読む(importe/fecha de cargo/titular/periodo de facturación)── 12-17の domiciliar los recibos の続編
 - スペイン語のお金のトラブル対応(Me han cobrado dos veces / He perdido la tarjeta / bloquear la tarjeta)── 12-17の銀行回の続編
 - 英語の「〜しに来た」I'm here to ~ / I've come to ~ / I'm here for ~ の使い分けとスペイン語 Vengo a + 原形 / Vengo por ── 12-16の発展
 
 ## 解説済みテーマ
+- 2026-12-18: 英語で銀行口座を開く(current account(英)/checking account(米)、I'd like to open an account、sort code 6けた+account number 8けた/routing number 9けた/IBAN、direct debit vs standing order、direct deposit、PIN詐欺注意)── 12-17のスペイン語銀行回と対
 - 2026-12-16: 英語で役所・窓口の手続きをする(council/city hall・counter・ticket・form・proof of ~、窓口4ステップ I have an appointment at ~ → I'm here to + 原形(register/apply for/pick up) → What documents do I need? → Where do I sign?、Here's ~/Is ~ OK?、proof of address=utility bill/bank statement/council tax bill(英の例:直近3か月・携帯請求書不可の自治体も)、米REAL IDは州DMVで2点・期限60日/90日/12か月など州ごと、fill in(英)/fill out(米)/complete、用紙欄 First name/Surname/DOB/BLOCK CAPITALS、DD/MM と MM/DD、お助け Is anything missing?/original or copy/Could you write it down?、スペイン語 Vengo a/rellenar/firma との対応)── 12-15の cita previa の逆向きブリッジ
 - 2026-12-15: スペイン語で役所の予約 cita previa を取る(ayuntamiento/comisaría/oficina de extranjería/trámite/huellas/justificante、empadronamiento=市役所・TIE=国の予約システム→警察の2つの予約先、TIEは原則入国1か月以内(外務省案内)、マドリード市010、予約画面 provincia→trámite→N.I.E./pasaporte→Solicitar cita→justificante と no hay citas disponibles/anular/consultar、expedición/renovación/recogida、窓口 Tengo cita previa a las ~/Vengo a empadronarme/¿Qué documentos necesito?/¿Me falta algún documento?、NIE=番号・TIE=カード、original/copia、caducado、reservar/pedir cita/quedar、英語 appointment/register/fingerprinting/-tion→-ción)── 12-13の pedir cita の発展
 - 2026-12-14: 英語で病院の予約・受付をする(GP surgery/doctor's office、NHS GP登録で住所証明・ID・在留資格は不要(イングランド)、I'd like to make an appointment/the earliest/Does that work for you?、受付 I have an appointment at ~/check in/reschedule/new patient/interpreter、急ぎの行き先 GP→111・UTC/urgent care→999・A&E/911・ER、surgery=英で診療所のワナ、make vs have と pedir vs tener の対応表)── 12-13の逆向きブリッジ
