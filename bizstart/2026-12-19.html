@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-19</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="meta">2026-12-19(土)・税制ニュース（【11/27「中小企業4税制の期限」の続報】令和9年度税制改正大綱の速報）</div>
+  <h1>📜 1人法人スタート 最新トピック 2026-12-19<br>令和9年度税制改正大綱が決定 ── 1人社長に関係する3つのポイント（法人税15%・交際費・賃上げ税制）</h1>
+  <div class="desc">2026年12月18日（金）、与党（自民党・日本維新の会）が<b>2027年度（令和9年度）税制改正大綱</b>を決定しました。11/27の記事で「2027年3月末に期限が来る」と紹介した<b>中小企業向けの法人税15%</b>などが、どうなったのかを速報でまとめます。結論から言うと、<b>ふつうの1人法人はほぼ「今まで通り＋少しお得」</b>です。</div>
+  <div style="margin-top:10px"><span class="htag">#税制改正大綱</span><span class="htag">#令和9年度</span><span class="htag">#法人税の軽減税率</span><span class="htag">#交際費</span><span class="htag">#賃上げ促進税制</span><span class="htag">#前回からのアップデート</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">中小法人の法人税「軽減税率」（けいげんぜいりつ＝所得のうち年800万円までにかかる、本来より低い税率）</div>
+    <div class="bv">15% のまま 2年延長</div>
+    <div class="bs">ただし<b>所得（もうけ）が年1億円を超える事業年度は対象外</b>に（報道）<br>年1億円を超えない多くの1人法人は、これまで通り800万円までは15%</div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">💰 法人税の軽減税率</div><div class="sv">15%</div><div class="su">2年延長・所得1億円超は対象外</div></div>
+    <div class="stat"><div class="sl">🍽️ 飲食費の基準（1人あたり）</div><div class="sv">1万→1.2万円</div><div class="su">引き上げ（報道）</div></div>
+    <div class="stat"><div class="sl">📈 賃上げ促進税制</div><div class="sv">3年延長</div><div class="su">1人あたり3%以上の賃上げが必須に</div></div>
+  </div>
+  <div class="info">🧭 <b>税制改正大綱（たいこう）</b>＝「来年度の税金のルールをこう変えたい」という与党の<b>設計図</b>。まだ法律ではありません。<span class="hl">国会で法律が成立して、はじめて確定</span>します。今日の数字は「決まった方針（報道ベース）」として読んでください。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗺️ ② 大綱から「本当に決まる」までの流れ</div>
+  <div class="flow">
+    <div class="fb me"><span class="ic">📜</span><b>12/18(金)</b>与党が<br>税制改正大綱を決定<br>（今ここ）</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🏛️</span><b>例年 12月下旬〜1月</b>政府が閣議決定し<br>法案を国会へ</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">🗳️</span><b>例年 3月末ごろ</b>国会で<br>改正法が成立</div>
+    <div class="fa">→</div>
+    <div class="fb"><span class="ic">✅</span><b>多くは 4/1〜</b>施行<br>（項目ごとに開始日が違う）</div>
+  </div>
+  <p style="font-size:0.82rem">※日付は「例年の流れ」で、令和9年度の具体的な国会日程はまだ決まっていません。今回の大綱そのもの（12/18決定）は、共同通信・時事通信・東京新聞などが報じています。</p>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">💰 ③ ポイント1：法人税の15%（軽減税率の特例）</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>いまのルール（令和8年度）</th><th>大綱の方針（令和9年度〜）</th></tr></thead>
+    <tbody>
+      <tr><th>所得800万円までの税率</th><td>15%（本来の税率は19%）</td><td class="hi">15%を<b>2年延長</b></td></tr>
+      <tr><th>期限</th><td>2027年3月31日までに<b>開始する</b>事業年度</td><td>報道では次の期限は<b>2028年度末</b>（2029年3月末）</td></tr>
+      <tr><th>対象外になる会社</th><td>（所得10億円超の年は17%：令和7年度改正）</td><td class="hi">所得が<b>年1億円を超える</b>事業年度は対象外（本則19%）</td></tr>
+      <tr><th>所得800万円超の部分</th><td>23.2%</td><td>変更の報道なし</td></tr>
+      <tr><th>その後</th><td>—</td><td>期限後は「廃止を含め見直し」の方向と報道</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🙆 所得が年1億円以下の会社（ほとんどの1人法人）</div><div class="mb">800万円までは<b>15%が続く</b>。<br>例：所得800万円なら 800万 × 15% ＝ <b>120万円</b></div></div>
+    <div class="mx p"><div class="mh">🙅 所得が年1億円を超えた年</div><div class="mb">800万円までの部分も<b>19%</b>に。<br>同じ800万円部分で 800万 × 19% ＝ <b>152万円</b>（差は32万円）</div></div>
+  </div>
+  <p style="font-size:0.82rem">※計算は国の「法人税」本体だけの単純な例です。実際には地方法人税・住民税・事業税もかかります。「所得」は売上ではなく、税金の計算上のもうけ（売上−経費など）のことです。「1億円」の判定方法（どの数字で判定するか）や経過措置の細かい条件は、大綱本文・改正法で確認が必要です。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🍽️ ④ ポイント2：交際費（取引先との飲食など）</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>いまのルール</th><th>大綱の方針（報道）</th></tr></thead>
+    <tbody>
+      <tr><th>「交際費から外せる」飲食費の基準</th><td>1人あたり<b>1万円以下</b><br>（2024年4月1日以後の支出から）</td><td class="hi">1人あたり<b>1万2,000円以下</b>に引き上げ</td></tr>
+      <tr><th>中小法人が経費にできる交際費の上限（定額控除限度額）</th><td>年<b>800万円</b></td><td class="hi">年<b>1,000万円</b>に引き上げ</td></tr>
+      <tr><th>期限</th><td>2027年3月31日までに開始する事業年度</td><td><b>3年延長</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">⚠️ <b>いつの支出から1万2,000円になるかは、まだ確認できていません。</b>12月はじめには「1万円据え置き」という報道もあり、その後に方針が変わりました。<span class="hlo">改正法が成立して開始日がはっきりするまでは、今まで通り「1人1万円以下」で判断</span>しておくのが安全です。</div>
+  <p style="font-size:0.82rem">※「交際費から外せる飲食費」にするには、日付・参加者の氏名と関係・人数・金額・お店の名前などを記録しておく必要があります（現行ルール）。社内の人だけの飲食は対象外です。</p>
+</div>
+
+<div class="card">
+  <div class="sec-title">📈 ⑤ ポイント3：賃上げ促進税制（給料を上げると法人税が減る制度）</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>3年延長</b>（今の期限は2027年3月末）。</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num now">2</div><div class="f-text">要件がきびしくなり、<b>従業員1人あたり3%以上の賃上げ</b>が必須に（報道）。</div></div>
+  <div class="f-arrow">▼</div>
+  <div class="f-step"><div class="f-num later">3</div><div class="f-text">期限のあとは「<b>廃止を含めて見直す</b>」と明記（報道）。控除率（税金が減る割合）・繰越の扱いは、報道によって内容がちがうため、今日は書きません。</div></div>
+  <div class="info">👤 <b>社長1人だけの会社は、今のところ関係うすめ。</b>この制度で数えるのは従業員の給料で、<b>役員（社長）自身の報酬は対象になりません</b>。はじめて人を雇う予定がある会社は、「3%以上」を前提に給料の計画を立てておくと、使える可能性が残ります。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🔄 ⑥ 前回（11/27記事）からのアップデート</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>11/27記事の時点</th><th>今日（12/19）</th></tr></thead>
+    <tbody>
+      <tr><th>法人税15%</th><td>期限は令和9年3月31日。延長は未確定（経産省は「見直しの上で2年延長」を要望）</td><td class="hi">所得1億円超を外して2年延長で決着（大綱）</td></tr>
+      <tr><th>賃上げ促進税制</th><td>延長は未確定</td><td class="hi">3年延長・3%以上の賃上げが必須に</td></tr>
+      <tr><th>交際費</th><td>（扱わず）</td><td class="hi">1人1.2万円・年1,000万円・3年延長</td></tr>
+      <tr><th>中小企業経営強化税制・少額減価償却資産</th><td>期限は令和9年3月31日</td><td>今日の時点では、信頼できる形で結果を確認できず → <b>続報で</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.82rem">※報道では、中小企業向けの税の優遇は「効果がうすい」との指摘を受けて、<b>規模を小さくして続ける</b>形になったとされています。減らした分を防衛費の財源にする話は、来年あらためて検討するとされています。そのほか、家事支援・ベビーシッター利用への税の軽減（最大10万円）なども報じられていますが、社長個人の所得税の話なので、詳細がわかってから取り上げます。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🧭 ⑦ 1人社長が「今やること・やらないこと」</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">✅ やること</div><div class="mb">・今期の<b>所得の見込み</b>をざっくり出しておく（1億円はほぼ無関係と確認）<br>・交際費の記録（参加者・人数・金額）を続ける<br>・人を雇う予定があれば、賃上げ3%を前提に計画<br>・春（3月末ごろ）の<b>改正法の成立</b>を確認する</div></div>
+    <div class="mx p"><div class="mh">🚫 やらないこと</div><div class="mb">・「1万2,000円になったから」と、<b>今すぐ</b>1人1.2万円で飲食費を処理する<br>・大綱の段階で、決算期の変更や大きな設備投資を<b>あわてて決める</b><br>・ネットの「速報まとめ」だけを信じる（記事によって数字がちがう）</div></div>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑧ 生成AIで「わが社への影響メモ」を作る</div>
+  <p>大綱の本文は100ページ以上あることが多く、1人で全部読むのは大変です。財務省・与党のサイトに本文が載ったら、関係しそうな部分だけAIに整理してもらいましょう。</p>
+  <div class="prompt-box">
+    <div class="ph">▶ AIに貼るプロンプト例</div>
+    以下は「令和9年度税制改正大綱」の本文の一部です。<br>
+    <span class="fill">ここに大綱本文の該当ページを貼る</span><br>
+    私の会社は<span class="fill">資本金○万円・社長1人・従業員○人・決算○月・今期の所得見込み○万円</span>です。<br>
+    ①法人税の軽減税率、②交際費、③賃上げ促進税制、④設備投資・少額減価償却資産について、<br>
+    「いまのルール／改正後／開始時期（いつ開始する事業年度から・いつの支出から）／わが社への影響」の表にしてください。<br>
+    本文に書かれていないことは推測せず「本文に記載なし」と書いてください。
+  </div>
+  <div class="warn">⚠️ AIは<b>古い年度の数字</b>や<b>報道段階の数字</b>を混ぜることがあります。表の数字は必ず本文と照らし合わせ、最終判断は顧問税理士と確認を。会社名・口座などの情報は貼らないようにしましょう。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🌱 ⑨ チェックリスト</div>
+  <ul class="check-list">
+    <li><span class="ck">✔</span><span>「大綱＝設計図、法律の成立で確定」というちがいがわかった</span></li>
+    <li><span class="ck">✔</span><span>自社の所得が<b>年1億円</b>を超えるかどうかを確認した</span></li>
+    <li><span class="ck">✔</span><span>交際費は、開始日がはっきりするまで<b>1人1万円以下</b>で判断する</span></li>
+    <li><span class="ck">✔</span><span>人を雇う予定があれば、賃上げ促進税制の「3%以上」をメモした</span></li>
+    <li><span class="ck">✔</span><span>春に改正法の内容を、国税庁・財務省の資料で確認する予定を入れた</span></li>
+    <li><span class="ck-bad">✖</span><span>報道の数字を、そのまま今期の決算・申告に使う</span></li>
+  </ul>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📌 ⑩ 今日のまとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>2026年12月18日、与党が<b>令和9年度（2027年度）税制改正大綱</b>を決定。まだ法律ではない。</span></li>
+    <li><span class="n">2.</span><span>中小法人の法人税<b>15%は2年延長</b>。ただし所得が年1億円を超える年は対象外（19%）。</span></li>
+    <li><span class="n">3.</span><span>交際費は<b>1人1万2,000円以下</b>・中小法人の上限<b>年1,000万円</b>に引き上げ、3年延長（開始日は要確認）。</span></li>
+    <li><span class="n">4.</span><span>賃上げ促進税制は<b>3年延長</b>、1人あたり3%以上の賃上げが必須に。社長自身の報酬は対象外。</span></li>
+    <li><span class="n">5.</span><span>ほとんどの1人法人は「今まで通り」。春の改正法の成立を待って、最終確認する。</span></li>
+  </ul>
+  <div class="source">
+    出典（基準：令和9年度〈2027年度〉税制改正大綱〈2026年12月18日 与党決定〉と、令和8年度時点の現行制度。2026年12月19日時点で確認）：<br>
+    ・時事ドットコム「【速報】与党、税制改正大綱を決定」（2026年12月18日）：<a href="https://www.jiji.com/jc/article?k=2026121800779&g=eco">https://www.jiji.com/jc/article?k=2026121800779&amp;g=eco</a><br>
+    ・共同通信「中小企業向け税優遇、規模縮小 与党大綱、防衛財源は来年検討」（Yahoo!ニュース）：<a href="https://news.yahoo.co.jp/articles/dbb4ff0eec0fa3238f6a7931e73df289ffe6117a">https://news.yahoo.co.jp/articles/dbb4ff0eec0fa3238f6a7931e73df289ffe6117a</a><br>
+    ・読売新聞「与党税制改正大綱、午後に決定…」（Yahoo!ニュース）：<a href="https://news.yahoo.co.jp/articles/3421244af946adf5e47d4c3a707941bab96184f1">https://news.yahoo.co.jp/articles/3421244af946adf5e47d4c3a707941bab96184f1</a><br>
+    ・日本経済新聞「企業の交際費税優遇を拡充、中小賃上げ減税は要件厳しく 与党税制大綱」：<a href="https://www.nikkei.com/article/DGXZQOUA154NY0V11C26A2000000/">https://www.nikkei.com/article/DGXZQOUA154NY0V11C26A2000000/</a><br>
+    ・日本経済新聞「交際費の経費上限、1人1.2万円に引き上げ 政府・与党が方針転換」：<a href="https://www.nikkei.com/article/DGXZQOUA169070W6A211C2000000/">https://www.nikkei.com/article/DGXZQOUA169070W6A211C2000000/</a><br>
+    ・東京新聞「家事支援やベビーシッターの利用で新たに最大10万円の税負担軽減…与党税制改正大綱」：<a href="https://www.tokyo-np.co.jp/article/535789">https://www.tokyo-np.co.jp/article/535789</a><br>
+    ・経済産業省「令和9年度税制改正に関する経済産業省要望【概要】」（令和8年8月）：<a href="https://www.meti.go.jp/main/yosangaisan/fy2027/pdf/03.pdf">https://www.meti.go.jp/main/yosangaisan/fy2027/pdf/03.pdf</a><br>
+    ・財務省「税制改正の概要・大綱」（大綱本文の掲載先）：<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/index.html">https://www.mof.go.jp/tax_policy/tax_reform/outline/index.html</a><br>
+    ・国税庁 タックスアンサー No.5759「法人税の税率」（現行の15%・19%・23.2%）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5759.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5759.htm</a><br>
+    ・国税庁 タックスアンサー No.5265「交際費等の範囲と損金不算入額の計算」（現行の1万円基準・800万円）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5265.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5265.htm</a><br>
+    ※本日は財務省・国税庁・報道各社のサイトへ直接接続できず、大綱本文は未確認です。大綱の内容は上記報道の検索結果に表示された記載をもとにまとめ、<b>複数の報道で一致した点だけ</b>を載せています。控除率・開始日・「1億円」の判定方法などの細部は、大綱本文と改正法で確認してください（続報予定）。<br>
+    ・関連記事：<a href="2026-11-27.html">中小企業4税制の期限と大綱前の準備（11/27）</a>、<a href="2026-07-10.html">少額減価償却資産の特例（7/10）</a>、<a href="2026-07-20.html">中小企業向け賃上げ促進税制の基礎（7/20）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。会社の所得・決算期・従業員の有無などによって、影響や結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。本記事の内容は令和9年度（2027年度）税制改正大綱（2026年12月18日 与党決定）の報道と、令和8年度時点の現行制度を基準とし、2026年12月19日時点で確認できた情報にもとづいています。大綱は法律ではなく、国会での改正法の成立により内容が確定・変更される可能性があります。計算例は説明用の単純な例です。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
