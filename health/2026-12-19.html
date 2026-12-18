@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-19</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .ladder { display:flex; flex-direction:column; gap:8px; margin:14px 0; }
+  .rung { display:flex; align-items:center; gap:12px; border-radius:10px; padding:10px 14px; font-size:.85rem; }
+  .rung .lv { font-weight:700; min-width:118px; }
+  .rung.r1 { background:#cff0df; border:2px solid #1a7a5a; }
+  .rung.r2 { background:#e4f5ed; border:2px solid #4aa07a; }
+  .rung.r3 { background:#fff0c8; border:2px solid #d0a020; }
+  .rung.r4 { background:#fbe8e6; border:3px solid #c0392b; }
+  .rung .here { margin-left:auto; background:#c0392b; color:#fff; border-radius:8px; padding:2px 8px; font-size:.74rem; white-space:nowrap; }
+  @media (max-width:520px){ body{ padding:12px; } .card{ padding:18px 16px; } .rung .lv{ min-width:84px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 新着研究+「動物実験の読み方」</div>
+  <h1>健康・栄養 最新トピック 2026-12-19 ── オメガ3の多いエサで、がんの免疫療法がよく効いた? 「マウスの研究」を人の話にしないための読み方</h1>
+  <div class="subtitle">米国ワイル・コーネル医科大学のチームが、食事の油の種類(オメガ3とオメガ6)で、免疫の「司令塔」役の細胞の働きが変わることを<strong>マウス</strong>で示し、<em>Nature Metabolism</em> に発表しました(大学発表 2026年12月16日)。わくわくする結果ですが、<strong>人で確かめられた話ではありません</strong>。今日は中身と一緒に「動物実験ニュースの読み方」を練習します。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>オメガ6の多いエサのマウスでは、免疫の司令塔「<strong>樹状細胞</strong>」が弱り、オメガ3の多いエサでは働きがよかった、という<strong>マウスの研究</strong>です。</li>
+    <li><strong>エサを変えるだけでは、がんの経過は変わりませんでした</strong>。差が出たのは「免疫療法」を組み合わせたとき(卵巣がん・肺がんのモデル)です。</li>
+    <li>人では、オメガ3サプリ(1日1g)を約2.6万人で試した大きなRCTで<strong>がんの発症は減りませんでした</strong>。治療中の人が自己判断で油やサプリを変える根拠にはなりません。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まずは言葉の整理</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🐟 オメガ3脂肪酸</div>青魚の油(EPA・DHA)や、えごま油・あまに油(α-リノレン酸)に多い油の成分。体で作れないので食事からとる必要がある。</div>
+    <div class="def-item"><div class="dterm">🌻 オメガ6脂肪酸</div>大豆油・コーン油・ひまわり油などに多い油の成分(代表はリノール酸)。これも体で作れない<strong>必須</strong>の栄養素。</div>
+    <div class="def-item"><div class="dterm">🛡️ 樹状細胞</div>免疫の「司令塔」。がん細胞などの“手配書”を、攻撃役のT細胞に見せて出動させる細胞。</div>
+    <div class="def-item"><div class="dterm">💊 免疫療法</div>がんを薬で直接たたくのではなく、体の免疫のブレーキを外したりして「免疫にがんを攻撃させる」治療。</div>
+    <div class="def-item"><div class="dterm">🔥 フェロトーシス</div>鉄が関わる「さび」(酸化)で細胞膜がこわれて起こる、細胞死の一種。</div>
+    <div class="def-item"><div class="dterm">🧯 NRF2</div>細胞の中の「さび止めスイッチ」。オンになると抗酸化の遺伝子がはたらく。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🔁 研究チームが示した「しくみ」(マウスでの流れ図)</h2>
+  <p>🌻 <strong>オメガ6の多いエサ</strong>のとき</p>
+  <div class="flow">
+    <div class="flow-step alt">🌻 オメガ6が多い</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step warn2">🔥 樹状細胞に酸化ストレス</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step warn2">💥 フェロトーシスで弱る・死ぬ</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step warn2">📉 T細胞への合図が弱い</div>
+  </div>
+  <p>🐟 <strong>オメガ3の多いエサ</strong>のとき</p>
+  <div class="flow">
+    <div class="flow-step">🐟 オメガ3が多い</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">🧯 NRF2(さび止め)がオン</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">🛡️ 樹状細胞が守られる</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step purp">💊 免疫療法の効果が高まった</div>
+  </div>
+  <p style="font-size:.84rem;color:#555">※ オメガ6のエサのマウスから取り出した樹状細胞も、試験管の中でNRF2をオンにする薬やフェロトーシスを止める薬を加えると働きが戻った、と報告されています。卵巣がんのマウスでは、オメガ6による弱り方がより強かったとされます。</p>
+</div>
+
+<div class="card orange">
+  <h2>🔢 数字で見る「マウスの結果」と「人の結果」</h2>
+  <div class="num-row">
+    <div class="num-card gray-bg"><div class="big">0</div><div class="desc">この研究で調べた<br>人の患者さん(報道・要旨で確認できた範囲)</div></div>
+    <div class="num-card orange-bg"><div class="big">±0</div><div class="desc">エサだけを変えたときの<br>マウスのがんの経過の差</div></div>
+    <div class="num-card blue-bg"><div class="big">25,871<span class="unit">人</span></div><div class="desc">オメガ3サプリ1日1gを試した<br>人のRCT(VITAL試験)</div></div>
+    <div class="num-card red-bg"><div class="big">1.03</div><div class="desc">VITALのがん発症のハザード比<br>(95%CI 0.93〜1.13=差なし)</div></div>
+  </div>
+  <p>VITAL試験では、がんと診断されたのはオメガ3群820人・偽薬群797人でした。<strong>ハザード比</strong>(起こりやすさの比。1なら差なし)は1.03で、「がんを防ぐ」効果は見られませんでした。ただし、VITALは<strong>がんを予防できるか</strong>を見た試験で、今回の研究のテーマ「<strong>免疫療法を受けている人で効きが変わるか</strong>」とは問いがちがいます。その問いに答える人の試験は、まだありません。</p>
+</div>
+
+<div class="card purple">
+  <h2>🪜 エビデンスのはしご ── 今日の研究はどの段?</h2>
+  <div class="ladder">
+    <div class="rung r1"><span class="lv">① 人のRCT<br>のまとめ</span>いくつものランダム化試験を統合(例:オメガ3とがん発症のRCTの統合)</div>
+    <div class="rung r2"><span class="lv">② 人のRCT</span>人をくじ引きで2群に分けてくらべる(例:VITAL)</div>
+    <div class="rung r3"><span class="lv">③ 人の観察研究</span>「食べている人ほど○○」という関連。原因とは限らない</div>
+    <div class="rung r4"><span class="lv">④ 動物・細胞</span>しくみの手がかり。人で同じになるかは未知<span class="here">今日の研究</span></div>
+  </div>
+  <p>動物実験は「<strong>なぜそうなるか</strong>」を深く調べられる、とても大事な段です。でも、よく引用される有名な動物研究76件を追跡した調査では、人のRCTで同じ結果が確かめられたのは<strong>約37%</strong>でした(Hackam & Redelmeier, JAMA 2006)。「マウスでうまくいった」は<strong>スタート地点</strong>です。</p>
+</div>
+
+<div class="card">
+  <h2>🐭 マウスと人は、ここがちがう(対比)</h2>
+  <div class="compare4">
+    <div class="c3-col orange">
+      <h3>🐭 今回のマウス実験</h3>
+      <ul>
+        <li>エサの油を研究者が決めて、ずっと同じにできる</li>
+        <li>遺伝的にそろったマウス</li>
+        <li>がんは実験用に作った「モデル」</li>
+        <li>樹状細胞などを取り出してくわしく調べられる</li>
+      </ul>
+    </div>
+    <div class="c3-col blue">
+      <h3>🧑 実際の人</h3>
+      <ul>
+        <li>毎日の食事はバラバラで、油の量も種類も入りまじる</li>
+        <li>遺伝・年齢・持病・薬が一人ずつちがう</li>
+        <li>がんの種類・進み方・治療法もさまざま</li>
+        <li>体の中の細胞を同じようには調べられない</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 反対側の見方も並べる</h2>
+  <ul>
+    <li><strong>「オメガ6=悪者」ではない</strong>:リノール酸は必須の栄養素です。米国心臓協会の科学諮問(Harris ら 2009)は、オメガ6をエネルギーの5〜10%程度とることは心臓病のリスク低下と関連すると整理し、「減らすべき」とはしていません。今回はがん・免疫という別の場面の、しかもマウスの話です。</li>
+    <li><strong>オメガ3を増やすRCTのまとめ</strong>(Hanson ら 2020、ランダム化試験の統合)では、オメガ3を増やしてもがんの発症は<strong>ほとんど変わらない</strong>と結論されています。</li>
+    <li><strong>研究チーム自身</strong>も、次は臨床の共同研究者と「人で確かめられるか」を検討している段階だと述べています。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>🧭 動物実験のニュースを読む5つのチェック</h2>
+  <ol class="step-list">
+    <li><span>🐭 <strong>だれで調べた?</strong> 見出しに「マウス」「細胞」と書いていなくても、本文に出てくることが多い。最初に確認。</span></li>
+    <li><span>🍽️ <strong>量や条件は現実的?</strong> 実験用のエサは、人のふだんの食事とはちがう配合のことがある。</span></li>
+    <li><span>🎯 <strong>何が変わった?</strong> 今回は「細胞の働き」と「免疫療法と組み合わせた生存」。エサ単独では差なし。</span></li>
+    <li><span>🧑 <strong>人のデータはある?</strong> 同じテーマの人のRCT・観察研究と並べて読む(今回はVITALなど)。</span></li>
+    <li><span>⏭️ <strong>次の一歩は何?</strong> 「人で試験を計画中」なら、まだ答えは出ていないという意味。</span></li>
+  </ol>
+  <div class="warn"><strong>大切なこと</strong>:がんの治療中の方が、油の種類を大きく変えたり、魚油サプリを始めたりするときは、<strong>必ず主治医・薬剤師に相談</strong>してください。魚油サプリは血液をさらさらにする薬などとの組み合わせに注意が必要な場合があり、治療中の栄養状態は一人ずつ大きくちがいます。</div>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Cubillos-Ruiz JR ら(Weill Cornell Medicine). Dietary polyunsaturated fatty acids programme dendritic cell function through NRF2-dependent regulation of ferroptosis. <em>Nature Metabolism</em> 2026. DOI 10.1038/s42255-026-01674-x <a href="https://www.nature.com/articles/s42255-026-01674-x">https://www.nature.com/articles/s42255-026-01674-x</a></li>
+    <li>Weill Cornell Medicine ニュース. Study Reveals How Dietary Fats Shape the Immune System's Ability to Fight Cancer(2026年12月16日) <a href="https://news.weill.cornell.edu/news/2026/12/study-reveals-how-dietary-fats-shape-the-immune-systems-ability-to-fight-cancer">https://news.weill.cornell.edu/news/2026/12/study-reveals-how-dietary-fats-shape-the-immune-systems-ability-to-fight-cancer</a></li>
+    <li>Manson JE ほか(VITAL Research Group). Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer. <em>N Engl J Med</em> 2019;380:23-32. PMID 30415637 <a href="https://pubmed.ncbi.nlm.nih.gov/30415637/">https://pubmed.ncbi.nlm.nih.gov/30415637/</a></li>
+    <li>Hanson S, Thorpe G, Winstanley L, Abdelhamid AS, Hooper L. Omega-3, omega-6 and total dietary polyunsaturated fat on cancer incidence: systematic review and meta-analysis of randomised trials. <em>Br J Cancer</em> 2020. PMID 32114592 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7156752/">https://pmc.ncbi.nlm.nih.gov/articles/PMC7156752/</a></li>
+    <li>Hackam DG, Redelmeier DA. Translation of Research Evidence From Animals to Humans. <em>JAMA</em> 2006;296(14):1731-1732 <a href="https://doi.org/10.1001/jama.296.14.1731">https://doi.org/10.1001/jama.296.14.1731</a></li>
+    <li>Harris WS ほか. Omega-6 Fatty Acids and Risk for Cardiovascular Disease: A Science Advisory From the American Heart Association. <em>Circulation</em> 2009;119:902-907 <a href="https://doi.org/10.1161/CIRCULATIONAHA.108.191627">https://doi.org/10.1161/CIRCULATIONAHA.108.191627</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限で、論文・大学ページの本文を直接開けず、書誌情報・要旨・大学発表・報道の内容を検索結果で確認しました。マウスのエサの油の量・生存日数などの細かい数値は未確認のため載せていません。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。食事の変更やサプリメントの使用を始める前に、かかりつけ医・管理栄養士・薬剤師などの専門家に相談してください。特定の食事制限・サプリ・断食などを勧めるものではありません。
+</div>
+
+</div>
+</body>
+</html>
