@@ -106,12 +106,16 @@
 - 英語の数字の読み上げルール(0=oh/zero、double three、2けた区切り、11と7の聞き分け)── 12-18の口座番号読み上げの発展
 - 英語の debit と credit、deposit と withdraw など「お金の向き」の対になる単語 ── 12-18の direct deposit/direct debit の発展
 - 英語の銀行詐欺・なりすまし電話への対応表現(I'll call the bank myself / I don't share my PIN)── 12-18の続編
-- スペイン語の数字の1けた読み・2けた読み(電話番号・IBAN・郵便番号の読み上げと聞き取り)── 12-17の IBAN 読み上げの発展
 - スペイン語の請求書 recibo/factura を読む(importe/fecha de cargo/titular/periodo de facturación)── 12-17の domiciliar los recibos の続編
 - スペイン語のお金のトラブル対応(Me han cobrado dos veces / He perdido la tarjeta / bloquear la tarjeta)── 12-17の銀行回の続編
 - 英語の「〜しに来た」I'm here to ~ / I've come to ~ / I'm here for ~ の使い分けとスペイン語 Vengo a + 原形 / Vengo por ── 12-16の発展
 
+- スペイン語の住所の書き方・読み方(calle/avenida/nº/piso/puerta、3º 2ª、s/n、bajo/entresuelo)── 12-19の郵便番号の続編
+- スペイン語の100以上の数(cien/ciento、doscientos/as の性一致、mil、値段・家賃の聞き取り)── 12-19の2けた読みの発展
+- スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
+
 ## 解説済みテーマ
+- 2026-12-19: スペイン語で数字を読み上げる(0〜9、10〜15専用語・16〜29は1語・31〜は y でつなぐ(RAE)、電話番号9けたの閉じた番号計画・6/7携帯・9/8固定・+34、1けた読みと3・2・2・2区切りの2けた読み、郵便番号5けた・最初の2けた=県(01〜52、例外あり)28 Madrid/08 Barcelona、seis/siete・dos/doce・trece/treinta・cero(oh と読まない)・uno/un、¿Me da su número?/¿Correcto?/¿Me lo repite?/número por número、英語 oh・double three・postcode/ZIP との対応)── 12-17の IBAN 読み上げの発展
 - 2026-12-18: 英語で銀行口座を開く(current account(英)/checking account(米)、I'd like to open an account、sort code 6けた+account number 8けた/routing number 9けた/IBAN、direct debit vs standing order、direct deposit、PIN詐欺注意)── 12-17のスペイン語銀行回と対
 - 2026-12-16: 英語で役所・窓口の手続きをする(council/city hall・counter・ticket・form・proof of ~、窓口4ステップ I have an appointment at ~ → I'm here to + 原形(register/apply for/pick up) → What documents do I need? → Where do I sign?、Here's ~/Is ~ OK?、proof of address=utility bill/bank statement/council tax bill(英の例:直近3か月・携帯請求書不可の自治体も)、米REAL IDは州DMVで2点・期限60日/90日/12か月など州ごと、fill in(英)/fill out(米)/complete、用紙欄 First name/Surname/DOB/BLOCK CAPITALS、DD/MM と MM/DD、お助け Is anything missing?/original or copy/Could you write it down?、スペイン語 Vengo a/rellenar/firma との対応)── 12-15の cita previa の逆向きブリッジ
 - 2026-12-15: スペイン語で役所の予約 cita previa を取る(ayuntamiento/comisaría/oficina de extranjería/trámite/huellas/justificante、empadronamiento=市役所・TIE=国の予約システム→警察の2つの予約先、TIEは原則入国1か月以内(外務省案内)、マドリード市010、予約画面 provincia→trámite→N.I.E./pasaporte→Solicitar cita→justificante と no hay citas disponibles/anular/consultar、expedición/renovación/recogida、窓口 Tengo cita previa a las ~/Vengo a empadronarme/¿Qué documentos necesito?/¿Me falta algún documento?、NIE=番号・TIE=カード、original/copia、caducado、reservar/pedir cita/quedar、英語 appointment/register/fingerprinting/-tion→-ción)── 12-13の pedir cita の発展
