@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-20</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #2a5d7a 0%, #12303f 100%);">
+  <div class="meta">2026-12-20(日)・税務と社会保険の基礎（エバーグリーン／12/18「社長自身の扶養控除等申告書」の関連トピック）</div>
+  <h1>🔀 1人法人スタート 最新トピック 2026-12-20<br>給料を「2か所」からもらう社長の税金と社会保険 ── 主たる給与・乙欄・確定申告・二以上事業所勤務届</h1>
+  <div class="desc">会社員を続けながら自分の会社をつくった人、自分の会社を2社持っている人。こんな社長は<b>給料（役員報酬）を2か所からもらう</b>ことになります。このとき、税金は<b>「どちらか1か所をメインにする」</b>、社会保険は<b>「2か所の給料を合計して1つにまとめる」</b>というルールで動きます。今日は、この2つのしくみを図で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#主たる給与</span><span class="htag">#従たる給与</span><span class="htag">#乙欄</span><span class="htag">#確定申告</span><span class="htag">#二以上事業所勤務届</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">給料が2か所からあるときの基本ルール</div>
+    <div class="bv">税金は「1か所をメイン」<br>社会保険は「2か所を合算」</div>
+    <div class="bs">税金：扶養控除等申告書はメインの1か所だけに出し、もう1か所は高めに天引き → 翌年の確定申告で精算<br>社会保険：両方で加入する場合は「二以上事業所勤務届」を出し、合計額で保険料を決めて2社で分け合う</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">扶養控除等申告書を<br>出せる先</div><div class="sv">1か所</div><div class="su">だけ（主たる給与）</div></div>
+    <div class="stat"><div class="sl">もう1か所（従たる給与）<br>で使う税額表の欄</div><div class="sv">乙欄</div><div class="su">高めの天引き</div></div>
+    <div class="stat"><div class="sl">確定申告が必要になる<br>目安</div><div class="sv">20万円超</div><div class="su">従たる給与＋その他所得</div></div>
+    <div class="stat"><div class="sl">二以上事業所勤務届の<br>提出期限</div><div class="sv">10日以内</div><div class="su">事実が起きた日から</div></div>
+  </div>
+  <div class="info">🧭 基準：所得税は<b>令和8年分（2026年分）</b>の国税庁タックスアンサー（令和7年・8年4月1日現在法令等）、社会保険は<b>2026年12月時点</b>の日本年金機構の案内にもとづいています。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">💡 ② ことばの整理（4つだけ）</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🏠 主たる給与（しゅたる）</div><div class="mb">扶養控除等申告書を出した先から受け取る給料。<b>メインの給料</b>のこと。ここで<b>年末調整</b>（1年分の税金の精算）を受けます。</div></div>
+    <div class="mx t"><div class="mh">🏢 従たる給与（じゅうたる）</div><div class="mb">申告書を出していない先から受け取る給料。<b>サブの給料</b>。原則として年末調整はされません。</div></div>
+    <div class="mx p"><div class="mh">🅱️ 乙欄（おつらん）</div><div class="mb">従たる給与の天引きに使う税額表の欄。家族の控除などを使わない前提なので、<b>甲欄より高め</b>に天引きされます。</div></div>
+    <div class="mx m"><div class="mh">🏥 二以上事業所勤務（にいじょう）</div><div class="mb">社会保険で、<b>2つ以上の会社で同時に加入条件を満たす</b>状態。届出で「メインの事業所」と保険者（健康保険の運営元）を1つ選びます。</div></div>
+  </div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">👥 ③ こんな社長が当てはまる（よくある3パターン）</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">💼➕🏠</div><b>パターンA</b>会社員を続けながら<br>自分の会社でも役員報酬</div>
+    <div class="fb"><div class="ic">🏠➕🏠</div><b>パターンB</b>自分の会社を2社持ち<br>両方から役員報酬</div>
+    <div class="fb"><div class="ic">🏠➕🤝</div><b>パターンC</b>自分の会社＋知人の会社の<br>役員として報酬</div>
+  </div>
+  <p>どのパターンでも、<span class="hlo">税金のルール（④⑤）は同じ</span>です。社会保険（⑥）は、<b>それぞれの会社で加入条件を満たすかどうか</b>で変わります（たとえば非常勤役員や短時間勤務では、片方だけ加入になることもあります）。判断に迷うときは年金事務所に確認しましょう。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧾 ④ 税金の流れ：メインを1つ決めて、最後に確定申告で合わせる</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>メイン（主たる給与）を1つ選ぶ</b>。一般には給料が多いほうを選ぶ人が多いですが、ルール上は「申告書を出した先」がメインになります。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>メインの会社にだけ</b>「給与所得者の扶養控除等（異動）申告書」を出す。<span class="hl">2か所に出すことはできません。</span></div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text">サブの会社は<b>乙欄</b>で天引き。自分の会社がサブ側なら、<b>社長が自分で乙欄を使って計算</b>します。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>年末調整はメインの会社だけ</b>。サブの給料は年末調整に入りません。</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">5</div><div class="f-text">翌年3月15日ごろまでに<b>確定申告</b>で2か所分をまとめて精算（2026年分なら2027年に申告）。払いすぎなら還付、足りなければ追加で納めます。</div></div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>🏠 主たる給与（メイン）</th><th>🏢 従たる給与（サブ）</th></tr></thead>
+    <tbody>
+      <tr><th>扶養控除等申告書</th><td class="hi">出す（1か所だけ）</td><td>出さない</td></tr>
+      <tr><th>税額表の欄</th><td>甲欄</td><td>乙欄（高め）</td></tr>
+      <tr><th>年末調整</th><td>受ける</td><td>原則受けない</td></tr>
+      <tr><th>最後の精算</th><td colspan="2" style="text-align:center">本人の<b>確定申告</b>で2か所分をまとめて計算</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="info">👨‍👩‍👧 家族の控除がメインの給料だけでは使いきれない見込みのときは、サブの会社に<b>「従たる給与についての扶養控除等申告書」</b>を出して、乙欄の天引きを少し軽くできる場合があります（国税庁 No.2520）。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📮 ⑤ 確定申告が必要？ 20万円で判定する</div>
+  <div class="bignum">
+    <div class="bl">2か所以上から給与をもらい、全部が源泉徴収の対象の人</div>
+    <div class="bv">サブの給与収入 ＋ 給与・退職以外の所得<br>＞ 20万円 → 確定申告が必要</div>
+    <div class="bs">国税庁 タックスアンサー No.1900（令和8年4月1日現在法令等）</div>
+  </div>
+  <div class="matrix">
+    <div class="mx p"><div class="mh">⭕ 申告が必要になりやすい</div><div class="mb">サブの給料が月2万円でも、1年で<b>24万円</b> → 20万円を超えるので申告が必要。社長が2社から役員報酬をもらうと、ほとんどがこちら。</div></div>
+    <div class="mx k"><div class="mh">➖ 申告が不要になる例外もある</div><div class="mb">給与収入の合計から一部の所得控除を引いた額が<b>150万円以下</b>で、給与・退職以外の所得が<b>20万円以下</b>なら不要、という例外もあります（No.1900）。</div></div>
+  </div>
+  <div class="warn">⚠️ 「20万円以下なら何もしなくていい」わけではありません。医療費控除などで<b>還付申告をするときは、20万円以下の所得も含めて申告</b>します。また、住民税は所得税の「20万円」の基準とは別なので、市区町村への申告が必要になる場合があります。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🏥 ⑥ 社会保険：「二以上事業所勤務届」で1つにまとめる</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">📝</div><b>① 届け出る</b>事実が起きた日から<br><b>10日以内</b></div>
+    <div class="fa">→</div>
+    <div class="fb me"><div class="ic">🎯</div><b>② メインを選ぶ</b>主たる事業所と<br>保険者を1つ選択</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">➕</div><b>③ 合算する</b>2か所の報酬を足して<br>標準報酬月額を決定</div>
+    <div class="fa">→</div>
+    <div class="fb"><div class="ic">✂️</div><b>④ 分け合う</b>保険料を各社の<br>報酬の割合で按分</div>
+  </div>
+  <p style="font-size:0.86rem">※ 標準報酬月額（ひょうじゅんほうしゅうげつがく）＝保険料を計算するために、月の給料を区切りのよい金額に当てはめたもの。按分（あんぶん）＝割合に応じて分けること。</p>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">A社の報酬</div><div class="sv">30万円</div><div class="su">割合 3/4</div></div>
+    <div class="stat"><div class="sl">B社の報酬</div><div class="sv">10万円</div><div class="su">割合 1/4</div></div>
+    <div class="stat now"><div class="sl">合算した<br>標準報酬月額</div><div class="sv">41万円</div><div class="su">この保険料をA:B＝3:1で負担</div></div>
+  </div>
+  <div class="info">📮 提出先は、<b>選んだ事業所の所在地を管轄する事務センター</b>（電子申請・郵送・窓口持参）。届出を出すのは<b>被保険者本人</b>です。1人社長なら、社長が自分で手続きします。</div>
+  <div class="warn">⚠️ パターンA（会社員＋自分の会社）では、勤務先の会社にも「別の事業所でも加入した」ことが伝わり、勤務先側の保険料計算も変わります。<b>勤務先との関係（副業ルール）も事前に確認</b>しておきましょう。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🤖 ⑦ 生成AIで「2か所給与」の年間スケジュール表をつくる</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は<span class="fill">会社員＋1人法人の社長</span>です。給料は<span class="fill">勤務先（メイン）</span>と<span class="fill">自分の会社（サブ・月○万円）</span>の2か所からもらっています。<br>
+    次の作業を、1月〜12月のチェック表にしてください。①扶養控除等申告書をメインに出す時期 ②サブの給料を乙欄で天引きする毎月の作業 ③源泉所得税の納付 ④社会保険の二以上事業所勤務の確認 ⑤翌年の確定申告の準備。<br>
+    制度の金額・期限は断定せず、「国税庁・日本年金機構で確認」と書き添えてください。
+  </div>
+  <div class="check-list">
+    <li><span class="ck">✓</span>AIに任せる：表の形づくり、作業の抜けもれチェック、確定申告の持ち物リスト</li>
+    <li><span class="ck">✓</span>自分で決める・確かめる：どちらをメインにするか、税額表の数字、届出の要否</li>
+    <li><span class="ck-bad">✗</span>入力しない：マイナンバー、基礎年金番号、勤務先の社名や給与明細の画像そのもの</li>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📌 ⑧ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span>扶養控除等申告書は<b>メインの1か所だけ</b>。サブは乙欄で高めに天引き。</li>
+    <li><span class="n">2.</span>年末調整はメインだけ。<b>サブの給料＋その他所得が20万円超なら確定申告</b>で精算。</li>
+    <li><span class="n">3.</span>社会保険で両方加入なら<b>10日以内に二以上事業所勤務届</b>。報酬を合算し、保険料は割合で按分。</li>
+    <li><span class="n">4.</span>迷ったら<b>税務署・年金事務所</b>に確認。AIは「段取り表づくり」の相棒に。</li>
+  </ul>
+  <div class="source">
+    <b>出典（一次情報）</b><br>
+    ・国税庁 タックスアンサー No.1900「給与所得者で確定申告が必要な人」（令和8年4月1日現在法令等。2か所以上から給与を受ける場合の20万円基準・150万円以下の例外）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm</a><br>
+    ・国税庁 タックスアンサー No.2520「従たる給与についての扶養控除等申告書の提出」（令和7年4月1日現在法令等。扶養控除等申告書は1か所の主たる給与の支払者にのみ提出）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2520.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2520.htm</a><br>
+    ・日本年金機構「複数の事業所に雇用されるようになったときの手続き」（二以上事業所勤務届・10日以内・提出先の事務センター・報酬の合算と按分）：<a href="https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20131022.html">https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20131022.html</a><br>
+    ・日本年金機構「二以上事業所勤務被保険者の標準報酬月額の決定と保険料の按分」（合算と按分の考え方。本文の30万円＋10万円→41万円は、報酬月額39.5万〜42.5万円が41万円の等級になることにもとづく計算例）：<a href="https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20131022.files/2kashoijyokinmu.pdf">https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20131022.files/2kashoijyokinmu.pdf</a><br>
+    ※本日も国税庁・日本年金機構のサイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。乙欄の税額や按分の細かな計算は、各ページの原文で必ずご確認ください。<br>
+    ・関連記事：<a href="2026-12-18.html">社長自身の扶養控除等申告書（12/18）</a>、<a href="2026-12-09.html">天引きした税金の「預り金」管理（12/9）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。報酬額・勤務の実態・家族の状況などによって、確定申告の要否や社会保険の扱いなどの結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または所轄の税務署・年金事務所にご相談ください。本記事の制度・金額は、所得税は令和8年分（2026年分）、社会保険は2026年12月時点の情報を基準とし、2026年12月20日時点で確認できた情報にもとづいています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
