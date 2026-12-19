@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-20: Meta Muse Glimmer 1.5（2026年12月18日公開と報道・30B密・Apache 2.0・約100万トークン・Artificial Analysis 40B未満で最高（50B未満とする記事も）・Meta API提供は報道で食い違い・Artificial Analysis/TestingCatalog/explainx検索要約のみ・公式で要確認）
 - 2026-12-19: Google Gemini Live Duplex 1 / Live 1（2026年12月16日米国時間に発表と報道・全二重・Duplex 1は英語向け・Artificial Analysis S2S Index 1位/3位・0.09ドル/分は個人ブログのみ・GIGAZINE/TECHNO-EDGE/XenoSpectrum検索要約のみ・公式で要確認）
 - 2026-12-18: Tidal 完全AI生成曲の削除（2026年11月下旬発表・12月9日開始・約2,900万曲見込みと報道・数字は記事で差・実施結果は未確認・Engadget/The Next Web/TechCrunch検索要約のみ・公式で要確認）
 - 2026-12-17: Black Forest Labs FLUX 3.1 Video（2026年12月9日公開と報道・最大8入力の参照→動画・5〜20秒/最大4K/音声つき・12/9〜12/23は50%割引と報道・速度2.4倍/28秒/Design Arena 1位は会社発表・重みの扱いは資料で食い違い・Dataconomy/Unite.AI/AlphaSignal検索要約のみ・公式で要確認）
@@ -260,3 +261,5 @@
 - 候補: Midjourney V9（2026年12月9〜10日ごろ・ライブプレビュー/4Kアップスケーラ/Thinking mode・二次報道のみ・要一次確認）／ FLUX 3.1 Video／Ideogram 4.6 Dev（トラッカー掲載・要確認）
 
 - 候補: Google Cloud Gemini Enterprise系エージェントの全世界展開（12月9日開始と報道・MarketingProfs要約のみ・要一次確認）／Search Console APIにAI Overviews等のデータ追加（要一次確認）
+
+- 候補: Mistral 5 Nano / Mistral 5 Flash（2026年12月17日・重みはHugging Face公開と報道・要一次確認）／ DeepSeek V4.1 Flash（2026年12月14日と報道・要一次確認）
