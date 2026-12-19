@@ -1,5 +1,11 @@
 # 健康日報 テーマバックログ
 
+## 未使用テーマ(追記:2026-12-20)
+
+- (12-20に「3種類の食物繊維サプリと個人差のRCT」を新着+精密栄養学回として使用:Armet ら(Walter J)Cell Host & Microbe 2026 DOI 10.1016/j.chom.2026.11.007 PMID 43112835・NCT02322112・UCC/アルバータ大学 2026年12月発表・Lancaster ら Cell Host Microbe 2022 PMID 35483363・Reynolds ら Lancet 2019)の続報候補 ── 各繊維の1日量、カルプロテクチン低下が「AGとMCC」か「3種類」か(発表で食いちがい)、予測モデルの精度(72%か70%か)と外部検証、偽薬群の有無、資金源、正確な掲載日。pubmed・medrxiv・ucc.ie・ualberta はネットワーク制限で本文未確認
+- 高たんぱく(カゼイン/大豆 20g/日)と高齢者の睡眠・腸内細菌の16週RCT(シンガポール、55人、Food & Function 2026年12月、PMID 43209085、たんぱく源による差なし)──「有意差なし」「小規模RCT」の読み方の素材
+- 「偽薬(プラセボ)のない試験の読み方」── 全群が改善したときに何が言えるか、を独立した基礎回に(今回の満腹感の結果、gutcheckmd 解説「The control group got better too」を出発点に一次資料で)
+
 ## 未使用テーマ(追記:2026-12-19)
 
 - (12-19に「オメガ3/オメガ6の食事と樹状細胞・がん免疫療法(マウス)」を新着+動物実験の読み方回として使用:Cubillos-Ruiz ら Nature Metabolism 2026 DOI 10.1038/s42255-026-01674-x・Weill Cornell 2026-12-16 発表・VITAL Manson NEJM 2019 PMID 30415637・Hanson ら Br J Cancer 2020 PMID 32114592・Hackam & Redelmeier JAMA 2006・Harris ら Circulation 2009)の続報候補 ── 人での臨床研究の開始、エサの油の配合・生存の数値、筆頭著者名(報道で食いちがい)。weill.cornell・eurekalert・medicalxpress・pubmed はネットワーク制限で本文未確認

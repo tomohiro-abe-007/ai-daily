@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-20</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .fiber-tag { display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:8px; margin-top:6px; font-weight:600; }
+  .ft-yes { background:#cff0df; color:#1a6e4a; }
+  .ft-no  { background:#e8e8e8; color:#555; }
+  .people { display:flex; flex-wrap:wrap; gap:4px; margin:10px 0; font-size:1.25rem; line-height:1; }
+  @media (max-width:520px){ body{ padding:12px; } .card{ padding:18px 16px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">健康・栄養 日報 ／ 新着研究+「精密栄養学」</div>
+  <h1>健康・栄養 最新トピック 2026-12-20 ── 食物繊維のサプリ、効き方は人によってちがう? 3種類をくらべた6週間のランダム化試験を読む</h1>
+  <div class="subtitle">アイルランドのユニバーシティ・カレッジ・コーク(UCC)とカナダのアルバータ大学の研究チームが、3種類の食物繊維サプリを大人にくじ引きで割り当てた試験の結果を <em>Cell Host &amp; Microbe</em> に発表しました(2026年12月に大学発表・報道)。「みんなに効いたこと」「全体では効かなかったこと」「人によって分かれたこと」を分けて読みます。</div>
+</div>
+
+<div class="card">
+  <h2>📌 今日のポイント(3行で)</h2>
+  <ul>
+    <li>3種類どの繊維でも「<strong>食事と食事の間の満腹感</strong>」が上がりました。腸内細菌が<strong>分解しない</strong>繊維でも上がった点が意外な発見です。</li>
+    <li>一方、血圧・コレステロール・炎症など<strong>心臓や代謝のリスクの数値</strong>は、<strong>グループ全体の平均では改善しませんでした</strong>。</li>
+    <li>ただし「誰の数値がよくなるか」は、もともとの腸内細菌の働き方と関係していました。<strong>精密栄養学の手がかり</strong>ですが、まだ予測の“下書き”の段階です。</li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <h2>📖 まずは言葉の整理</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">🥦 食物繊維</div>人の消化酵素では分解できない食べ物の成分。野菜・豆・海藻・全粒穀物などに多い。</div>
+    <div class="def-item"><div class="dterm">🦠 発酵(はっこう)</div>ここでは、大腸の細菌が繊維を<strong>エサとして分解</strong>すること。分解されると「短鎖脂肪酸」などができる。</div>
+    <div class="def-item"><div class="dterm">🎲 ランダム化比較試験(RCT)</div>参加者を<strong>くじ引き</strong>でグループに分けてくらべる試験。原因と結果を調べるのに強い方法。</div>
+    <div class="def-item"><div class="dterm">🟤 胆汁酸(たんじゅうさん)</div>肝臓で作られ、脂肪の消化を助ける液の成分。腸内細菌が形を変える。</div>
+    <div class="def-item"><div class="dterm">🔥 便カルプロテクチン</div>便の中で測る「<strong>腸の炎症の目印</strong>」。</div>
+    <div class="def-item"><div class="dterm">❤️ 心代謝リスクマーカー</div>血圧・コレステロール・血糖・炎症(CRP)など、心臓病や糖尿病のなりやすさの目安になる数値。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🔁 試験の流れ(図解)</h2>
+  <div class="flow">
+    <div class="flow-step">🙋 19〜50歳の大人<br>(体重が多め・糖尿病や腸の病気なし)</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step purp">🎲 くじ引きで<br>3グループへ<br>(235人)</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step alt">🥄 粉の繊維サプリを<br>6週間</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">📏 前後で測定<br>(最後まで195人)</div>
+  </div>
+  <p style="font-size:.84rem;color:#555">測ったもの:満腹感、腸の炎症・腸のバリア(腸の壁の守り)の目印、便の胆汁酸、腸内細菌の遺伝子(どんな働きを持つか)、血圧・血液の数値など。</p>
+</div>
+
+<div class="card orange">
+  <h2>🔢 数字で見る今回の試験</h2>
+  <div class="num-row">
+    <div class="num-card"><div class="big">235<span class="unit">人</span></div><div class="desc">くじ引きで<br>割り当てた人数</div></div>
+    <div class="num-card blue-bg"><div class="big">195<span class="unit">人</span></div><div class="desc">6週間を<br>最後まで続けた人数</div></div>
+    <div class="num-card orange-bg"><div class="big">6<span class="unit">週</span></div><div class="desc">サプリをとった期間<br>(長期の効果は不明)</div></div>
+    <div class="num-card gray-bg"><div class="big">0</div><div class="desc">全体平均で改善した<br>心代謝リスクの数値</div></div>
+  </div>
+  <p>完了した195人の内訳は、アカシアガム75人・レジスタントスターチ75人・結晶セルロース45人と報じられています。途中でやめた人が40人いる点、6週間と短い点は、結果を読むときに覚えておきましょう。</p>
+</div>
+
+<div class="card">
+  <h2>🧪 試した3種類の繊維(対比)</h2>
+  <div class="compare4">
+    <div class="c3-col green">
+      <h3>🌳 アカシアガム</h3>
+      <ul>
+        <li>アカシアの木の樹液から作る繊維</li>
+        <li>腸内細菌が<strong>発酵する</strong></li>
+        <li>便の胆汁酸の合計が減った</li>
+      </ul>
+      <span class="fiber-tag ft-yes">細菌のエサになる</span>
+    </div>
+    <div class="c3-col orange">
+      <h3>🌽 レジスタントスターチ(4型)</h3>
+      <ul>
+        <li>消化されにくいように加工したでんぷん</li>
+        <li>腸内細菌が<strong>発酵する</strong></li>
+        <li>胆汁酸の全体の変化ははっきりせず</li>
+      </ul>
+      <span class="fiber-tag ft-yes">細菌のエサになる</span>
+    </div>
+    <div class="c3-col blue">
+      <h3>📄 結晶セルロース</h3>
+      <ul>
+        <li>植物の細胞の壁の成分を細かくしたもの</li>
+        <li>腸内細菌が<strong>ほぼ発酵しない</strong></li>
+        <li>比べる役(対照)として使われた</li>
+      </ul>
+      <span class="fiber-tag ft-no">細菌のエサにならない</span>
+    </div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>🧩 結果を3つの箱に分ける(マトリクス)</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">✅ 3種類とも見られた</div>食事の間の<strong>満腹感が上がった</strong>(ふだんの食事量は保ったまま)。腸の目印の一部も改善。→「発酵しなくても起こる効果」がありそう。</div>
+    <div class="mx-cell ng"><div class="mx-head">❌ 全体平均では見られなかった</div>血圧・コレステロールなど<strong>心臓・代謝のリスクの数値</strong>の改善。</div>
+    <div class="mx-cell ok" style="background:#efe8fb;border-color:#7a5abf"><div class="mx-head" style="color:#5a3a9a">🧬 人によって分かれた</div>アカシアガムで<strong>血圧(下の血圧)</strong>が下がる人・下がらない人、レジスタントスターチで<strong>炎症の値(CRP)</strong>が下がる人・下がらない人。最初の腸内細菌の働きや便の胆汁酸で、ある程度見分けられた。</div>
+    <div class="mx-cell" style="background:#fff8e8;border:2px solid #f0a000"><div class="mx-head" style="color:#b87000">❓ 報道でくいちがい</div>腸の炎症の目印(カルプロテクチン)が下がったのが「アカシアガムとセルロース」なのか「3種類とも」なのかは、大学発表・報道で表現が分かれていて、本文で未確認です。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🧬 「平均では差なし」でも「人によっては変わる」── どういうこと?</h2>
+  <p>たとえば10人のうち、血圧が下がる人・上がる人・変わらない人がまざると、<strong>平均すると「ほぼ変化なし」</strong>に見えます。</p>
+  <div class="people">🟢🟢🟢⚪⚪⚪⚪🔴🔴🔴</div>
+  <p style="font-size:.82rem;color:#555">🟢 下がった ⚪ 変わらない 🔴 上がった → 平均すると「差なし」(イメージ図。今回の実際の人数ではありません)</p>
+  <p>研究チームは機械学習(コンピューターにパターンを覚えさせる方法)で、<strong>サプリを始める前の腸内細菌の働き</strong>から「下がる側の人」を見分けようとしました。報道では、アカシアガムの血圧について<strong>約7割の精度</strong>で見分けられたとされます。</p>
+  <div class="warn"><strong>ここは慎重に</strong>:7割は「当てずっぽう(5割)よりは上」ですが、3割はまちがう計算です。しかも<strong>同じデータの中</strong>で作ったモデルで、<strong>別の人たちで確かめた(検証した)結果ではありません</strong>。「便を調べればあなたに合う繊維がわかる」サービスが、今すぐ実用レベルという意味ではありません。</div>
+</div>
+
+<div class="card blue">
+  <h2>🔍 「全員よくなった」の読み方 ── 比べる相手は?</h2>
+  <p>満腹感は<strong>3つのグループすべて</strong>で上がりました。ここで考えたいのは、「<strong>何も入っていない粉(偽薬)</strong>」のグループと比べたらどうだったか、です。</p>
+  <ol class="step-list">
+    <li><span>🥄 今回の比べる役は<strong>結晶セルロース</strong>。これも繊維なので、「繊維ゼロ」とは比べていません(報道・要旨で確認できた範囲)。</span></li>
+    <li><span>🧠 「体にいい物を飲んでいる」という期待や、試験に参加して生活に気をつけること自体でも、満腹感の感じ方は変わりえます。</span></li>
+    <li><span>✅ だから今回わかったのは「<strong>3種類のあいだで、満腹感の上がり方に大きな差はなかった</strong>」「<strong>発酵しない繊維でも腸の目印が動いた</strong>」という範囲です。</span></li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>📚 「繊維への反応は人それぞれ」── 前からあった研究</h2>
+  <p>米国スタンフォード大学の研究(Lancaster ら、2022年、<strong>18人</strong>)では、2種類の繊維サプリ(イヌリン/アラビノキシラン)を、1日10g→20g→30gと増やしながら試しました。アラビノキシランではLDLコレステロール(悪玉)が下がる人が多かった一方、下がり方は人によって差があり、イヌリンを多くとったときに<strong>肝臓の数値が上がって中止した人が3人</strong>いたと報告されています。</p>
+  <p>今回の2026年の試験は、人数を約10倍に増やし、くじ引きで3種類をくらべた点で一歩進んだと言えます。「<strong>同じ繊維でも反応は人で分かれる</strong>」という方向は一致しています。</p>
+</div>
+
+<div class="card orange">
+  <h2>📊 今日の研究のエビデンスの強さ</h2>
+  <table class="ev-table">
+    <tr><th>見るポイント</th><th>今回の試験</th><th>評価</th></tr>
+    <tr><td>研究の種類</td><td>ランダム化比較試験(3群)</td><td><span class="ev-badge ev-high">強め</span></td></tr>
+    <tr><td>人数</td><td>235人割り当て/195人完了</td><td><span class="ev-badge ev-mid">中くらい</span></td></tr>
+    <tr><td>期間</td><td>6週間</td><td><span class="ev-badge ev-low">短い</span></td></tr>
+    <tr><td>対象</td><td>19〜50歳・体重多め・持病なし(カナダ)</td><td><span class="ev-badge ev-mid">限定的</span></td></tr>
+    <tr><td>「人による差」の予測</td><td>同じデータ内のモデル・別集団で未検証</td><td><span class="ev-badge ev-low">仮説段階</span></td></tr>
+  </table>
+  <p style="font-size:.84rem;color:#555">子ども・高齢者・糖尿病や腸の病気のある人・日本人には、そのまま当てはめられません。</p>
+</div>
+
+<div class="card red">
+  <h2>⚖️ 反対側の見方も並べる</h2>
+  <ul>
+    <li><strong>「サプリでは心臓の数値は変わらない」=「食物繊維は意味がない」ではない</strong>:食物繊維を多くとる人ほど心臓病・2型糖尿病などが少ないことは、多くの研究をまとめた分析(Reynolds ら、<em>Lancet</em> 2019)で示されています。ただしその中心は<strong>観察研究</strong>(関連)で、野菜・豆・全粒穀物など<strong>食べ物まるごと</strong>の効果を見たものです。粉の繊維1種類を6週間足すのとは条件がちがいます。</li>
+    <li><strong>「個別化こそ大事」への慎重な声</strong>:人による差に見える部分には、測定のばらつきや、その日の体調などの「偶然のゆれ」もまざります。本当に「その人の体質による差」かどうかは、同じ人に何度か試す試験などで確かめる必要があります。</li>
+    <li><strong>研究チーム自身</strong>も、「腸内細菌のタイプに合わせて繊維を選べる<em>ようになるかもしれない</em>」という<strong>将来の可能性</strong>として述べています。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>🍽️ 今日の知識をどう生かす?(一般的な考え方)</h2>
+  <ol class="step-list">
+    <li><span>🥗 <strong>まず食べ物から</strong>:野菜・きのこ・海藻・豆・全粒穀物など、<strong>いろいろな種類</strong>の繊維を食事でとるのが基本。日本の「食事摂取基準(2020年版)」の目標量は、18〜64歳で<strong>男性21g以上・女性18g以上/日</strong>です(最新の2025年版もあわせて確認を)。</span></li>
+    <li><span>🐢 <strong>増やすならゆっくり</strong>:急に増やすとおなかの張り・ガスが出やすい。水分も一緒に。</span></li>
+    <li><span>📝 <strong>サプリを使うなら</strong>:「満腹感が上がるかも」くらいの期待にとどめ、体調の変化を記録。持病のある人・薬を飲んでいる人(薬の吸収に影響することがある)・腸の病気がある人は、<strong>始める前に医師・薬剤師に相談</strong>を。</span></li>
+    <li><span>🔬 <strong>「腸内細菌検査で最適な繊維がわかる」</strong>という宣伝は、今の段階では研究途中の話だと知っておく。</span></li>
+  </ol>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Armet AM ほか(Walter J ら). Fermentation-independent and microbiome-linked individualized clinical responses to dietary fiber in a randomized controlled trial. <em>Cell Host &amp; Microbe</em> 2026. DOI 10.1016/j.chom.2026.11.007/PMID 43112835 <a href="https://pubmed.ncbi.nlm.nih.gov/43112835/">https://pubmed.ncbi.nlm.nih.gov/43112835/</a></li>
+    <li>University College Cork ニュース. Major UCC study helps explain why fibre supplements work differently for different people(2026年12月) <a href="https://www.ucc.ie/en/news/2026/major-ucc-study-helps-explain-why-fibre-supplements-work-differently-for-different-people.html">https://www.ucc.ie/en/news/2026/major-ucc-study-helps-explain-why-fibre-supplements-work-differently-for-different-people.html</a></li>
+    <li>University of Alberta Folio. The scoop on fibre supplements(2026年12月) <a href="https://www.ualberta.ca/en/folio/2026/12/the-scoop-on-fibre-supplements.html">https://www.ualberta.ca/en/folio/2026/12/the-scoop-on-fibre-supplements.html</a></li>
+    <li>試験登録:The Alberta FYBER (Feed Your Gut Bacteria morE fibeR) Study. ClinicalTrials.gov NCT02322112 <a href="https://clinicaltrials.gov/study/NCT02322112">https://clinicaltrials.gov/study/NCT02322112</a></li>
+    <li>Lancaster SM, Lee-McMullen B ほか(Snyder MP). Global, distinctive, and personal changes in molecular and microbial profiles by specific fibers in humans. <em>Cell Host &amp; Microbe</em> 2022. DOI 10.1016/j.chom.2022.03.036/PMID 35483363 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9187607/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9187607/</a></li>
+    <li>NIH Research Matters. Health benefits of dietary fibers vary(2022年) <a href="https://www.nih.gov/news-events/nih-research-matters/health-benefits-dietary-fibers-vary">https://www.nih.gov/news-events/nih-research-matters/health-benefits-dietary-fibers-vary</a></li>
+    <li>Reynolds A ほか. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. <em>Lancet</em> 2019;393:434-445. PMID 30638909 <a href="https://pubmed.ncbi.nlm.nih.gov/30638909/">https://pubmed.ncbi.nlm.nih.gov/30638909/</a></li>
+    <li>厚生労働省「日本人の食事摂取基準(2020年版)」 <a href="https://www.mhlw.go.jp/stf/newpage_08517.html">https://www.mhlw.go.jp/stf/newpage_08517.html</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限で、論文・大学ページの本文を直接開けず、書誌情報・要旨・大学発表・報道の内容を検索結果で確認しました。繊維の1日量、各数値の効果量・信頼区間、資金源、正確な掲載日は未確認のため載せていません。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。食事の変更やサプリメントの使用を始める前に、かかりつけ医・管理栄養士・薬剤師などの専門家に相談してください。特定の食事制限・サプリ・断食などを勧めるものではありません。
+</div>
+
+</div>
+</body>
+</html>
