@@ -55,7 +55,8 @@
 - 英語の住所を書類・ネット注文フォームに書く(Address line 1/2, State, ZIP、日本の住所を英語表記にする手順)── 11-17の続編
 - 英語のURL・SNSアカウントの伝え方(hashtag #、handle、"at"で始まるアカウント名)── 11-15の続編
 
-- スペイン語で部屋探し・内見の質問(¿Hay ascensor? ¿Cuánto es el alquiler? ¿Está amueblado?、fianza=敷金)── 11-18の住所・階の続編
+- 英語で部屋探し・内見の質問(flat/apartment、Is it furnished? Are bills included?、deposit・viewing、英国の tenancy deposit protection など)── 12-20のスペイン語版の逆向きブリッジ
+- スペイン語の賃貸契約書を読む(arrendador/arrendatario、duración、prórroga、devolución de la fianza)── 12-20の内見の次のステップ
 
 - スペイン語で伝言を頼む・受ける(¿Puedo dejar un mensaje? / Dile que me llame / Le diré que ha llamado)── 11-21の電話の受け答えの続編
 - 英語の留守番電話・ボイスメールの残し方と聞き取り(Hi, this is ~. Please call me back at ~.)── 11-22の電話の決まり文句の続編
@@ -115,6 +116,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-20: スペイン語で部屋探し・内見の質問(流れ4ステップ anuncio→¿Sigue disponible?→visita→contrato、piso=一室・Se alquila、広告語 habitación=寝室数/amueblado/ascensor/exterior・interior/m²/gastos de comunidad、3.º=tercero(bajo=0)、お金 alquiler/fianza=1か月分(LAU36条)/garantía adicional 上限2か月分(多くの契約)/住まいの仲介手数料・契約作成費は貸し主負担(Ley 12/2023)、質問の3型 ¿Hay+名詞?(冠詞なし)/¿Está+形容詞?/¿Cuánto es+名詞?、内見チェックリスト10問(¿Se puede empadronar aquí?)、Me lo pienso y le digo algo、英語 flat/rent/deposit/furnished/viewing との対応)── 11-18の住所・階、12-15〜19の生活手続きの続編
 - 2026-12-19: スペイン語で数字を読み上げる(0〜9、10〜15専用語・16〜29は1語・31〜は y でつなぐ(RAE)、電話番号9けたの閉じた番号計画・6/7携帯・9/8固定・+34、1けた読みと3・2・2・2区切りの2けた読み、郵便番号5けた・最初の2けた=県(01〜52、例外あり)28 Madrid/08 Barcelona、seis/siete・dos/doce・trece/treinta・cero(oh と読まない)・uno/un、¿Me da su número?/¿Correcto?/¿Me lo repite?/número por número、英語 oh・double three・postcode/ZIP との対応)── 12-17の IBAN 読み上げの発展
 - 2026-12-18: 英語で銀行口座を開く(current account(英)/checking account(米)、I'd like to open an account、sort code 6けた+account number 8けた/routing number 9けた/IBAN、direct debit vs standing order、direct deposit、PIN詐欺注意)── 12-17のスペイン語銀行回と対
 - 2026-12-16: 英語で役所・窓口の手続きをする(council/city hall・counter・ticket・form・proof of ~、窓口4ステップ I have an appointment at ~ → I'm here to + 原形(register/apply for/pick up) → What documents do I need? → Where do I sign?、Here's ~/Is ~ OK?、proof of address=utility bill/bank statement/council tax bill(英の例:直近3か月・携帯請求書不可の自治体も)、米REAL IDは州DMVで2点・期限60日/90日/12か月など州ごと、fill in(英)/fill out(米)/complete、用紙欄 First name/Surname/DOB/BLOCK CAPITALS、DD/MM と MM/DD、お助け Is anything missing?/original or copy/Could you write it down?、スペイン語 Vengo a/rellenar/firma との対応)── 12-15の cita previa の逆向きブリッジ
