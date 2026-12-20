@@ -2,6 +2,8 @@
 
 ## 未解説テーマ（エバーグリーン）
 
+- 英語の賃貸契約書を読む(tenancy agreement/lease、term、notice period、break clause、inventory・check-in report)── 12-21の内見の次のステップ、スペイン語版の契約書回と対にする
+- 英語の住所の書き方・読み方(flat number、street、postcode/ZIP code、英米の順番のちがい)── 12-21の英語部屋探しの続編、スペイン語住所回の逆向きブリッジ
 
 - スペイン語の絶対最上級 -ísimo の発展(副詞への応用・muy との使い分け)── 最上級の続編
 - スペイン語のser用法とestarの違いをまとめて総復習（06-11の続編・応用編）
@@ -55,7 +57,6 @@
 - 英語の住所を書類・ネット注文フォームに書く(Address line 1/2, State, ZIP、日本の住所を英語表記にする手順)── 11-17の続編
 - 英語のURL・SNSアカウントの伝え方(hashtag #、handle、"at"で始まるアカウント名)── 11-15の続編
 
-- 英語で部屋探し・内見の質問(flat/apartment、Is it furnished? Are bills included?、deposit・viewing、英国の tenancy deposit protection など)── 12-20のスペイン語版の逆向きブリッジ
 - スペイン語の賃貸契約書を読む(arrendador/arrendatario、duración、prórroga、devolución de la fianza)── 12-20の内見の次のステップ
 
 - スペイン語で伝言を頼む・受ける(¿Puedo dejar un mensaje? / Dile que me llame / Le diré que ha llamado)── 11-21の電話の受け答えの続編
@@ -116,6 +117,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-21: 英語で部屋探し・内見の質問(流れ listing→Is it still available?→viewing(米showing)→tenancy agreement(米lease)、flat/apartment・mansion=豪邸・tenant/landlord/letting agent、To let/For rent、2 bed=寝室数、first floor(英)=日本の2階、pcm/pw と ×52÷12、deposit上限5週分(£5万未満)/holding deposit 1週分(Tenant Fees Act 2019・イングランド)、TDP 30日以内(英・ウェールズ)、2026-05-01の制度変更に注意、3つの型 Is there a~?/Is it~?/How much is~?、チェックリスト10問、I'll think about it and get back to you、スペイン語 ¿Hay~?/¿Está~?/¿Cuánto es~? との対応、deposit≠depósito)── 12-20のスペイン語版と対
 - 2026-12-20: スペイン語で部屋探し・内見の質問(流れ4ステップ anuncio→¿Sigue disponible?→visita→contrato、piso=一室・Se alquila、広告語 habitación=寝室数/amueblado/ascensor/exterior・interior/m²/gastos de comunidad、3.º=tercero(bajo=0)、お金 alquiler/fianza=1か月分(LAU36条)/garantía adicional 上限2か月分(多くの契約)/住まいの仲介手数料・契約作成費は貸し主負担(Ley 12/2023)、質問の3型 ¿Hay+名詞?(冠詞なし)/¿Está+形容詞?/¿Cuánto es+名詞?、内見チェックリスト10問(¿Se puede empadronar aquí?)、Me lo pienso y le digo algo、英語 flat/rent/deposit/furnished/viewing との対応)── 11-18の住所・階、12-15〜19の生活手続きの続編
 - 2026-12-19: スペイン語で数字を読み上げる(0〜9、10〜15専用語・16〜29は1語・31〜は y でつなぐ(RAE)、電話番号9けたの閉じた番号計画・6/7携帯・9/8固定・+34、1けた読みと3・2・2・2区切りの2けた読み、郵便番号5けた・最初の2けた=県(01〜52、例外あり)28 Madrid/08 Barcelona、seis/siete・dos/doce・trece/treinta・cero(oh と読まない)・uno/un、¿Me da su número?/¿Correcto?/¿Me lo repite?/número por número、英語 oh・double three・postcode/ZIP との対応)── 12-17の IBAN 読み上げの発展
 - 2026-12-18: 英語で銀行口座を開く(current account(英)/checking account(米)、I'd like to open an account、sort code 6けた+account number 8けた/routing number 9けた/IBAN、direct debit vs standing order、direct deposit、PIN詐欺注意)── 12-17のスペイン語銀行回と対
