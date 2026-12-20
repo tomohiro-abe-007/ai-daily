@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-21</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .grid2x2 { display:grid; grid-template-columns: 110px 1fr 1fr; gap:8px; margin:14px 0; font-size:.82rem; }
+  .grid2x2 .gh { font-weight:700; text-align:center; padding:8px 4px; color:#0d3660; }
+  .grid2x2 .gl { font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center; color:#0d3660; }
+  .grid2x2 .gc { border-radius:8px; padding:12px 10px; text-align:center; }
+  .gc.both { background:#e4f5ed; border:2px solid #1a7a5a; }
+  .gc.preg { background:#fef0e4; border:2px solid #e07b2a; }
+  .gc.lact { background:#e4eef8; border:2px solid #1a5e8a; }
+  .gc.none { background:#f0f0f0; border:2px solid #999; }
+  .result-row { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed #ddd; font-size:.88rem; }
+  .result-row:last-child { border-bottom:none; }
+  .result-row .ico { font-size:1.4rem; line-height:1.2; }
+  .verdict { display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:8px; font-weight:700; margin-left:4px; }
+  .v-no { background:#e8e8e8; color:#555; }
+  .v-mix { background:#fff0c8; color:#8a6000; }
+  @media (max-width: 540px) { .grid2x2 { grid-template-columns: 70px 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">Health &amp; Nutrition Daily ・ 2026-12-21</div>
+  <h1>健康・栄養 最新トピック 2026-12-21 ── 妊娠中の「栄養補給ペースト」、約2,000人のネパールの試験では効果が限られた? 「効かなかった研究」の読み方</h1>
+  <div class="subtitle">ジョンズ・ホプキンス大学が2026年12月18日に紹介した、ネパール南部の大きなランダム化試験。「足りない栄養を足せば赤ちゃんは大きく育つ」という素直な予想は、なぜそのまま当たらなかったのか。過去の研究と並べて読みます。</div>
+  <div style="margin-top:12px">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🤰 妊娠と栄養</span>
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🎲 ランダム化試験</span>
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🔍 「効果なし」の読み方</span>
+  </div>
+</div>
+
+<!-- 1. ニュース -->
+<div class="card">
+  <h2>📰 今日のニュースを一言で</h2>
+  <p>ネパール南部・サルラヒ郡の農村で、<strong>妊婦さん約2,000人</strong>に、エネルギー・たんぱく質・ビタミン/ミネラルを加えた<strong>毎日食べるペースト状の補助食品</strong>を配る試験が行われました(MINT試験)。</p>
+  <p>いちばん確かめたかった「<strong>在胎週数のわりに小さく生まれる赤ちゃん</strong>」の割合は、<strong>補助食品で減りませんでした</strong>。大学の発表の見出しも「<strong>限られた効果</strong>(limited benefits)」です。</p>
+  <div class="num-row">
+    <div class="num-card"><div class="big">約2,000<span class="unit">人</span></div><div class="desc">参加した妊婦さん<br>(大学発表)</div></div>
+    <div class="num-card blue-bg"><div class="big">2×2</div><div class="desc">妊娠中/産後の<br>「あり・なし」を組み合わせ</div></div>
+    <div class="num-card orange-bg"><div class="big">約3<span class="unit">年</span></div><div class="desc">実施期間<br>2021年11月〜2024年9月</div></div>
+    <div class="num-card gray-bg"><div class="big">0.01</div><div class="desc">生後6か月の身長(Zスコア)の差<br>=ほぼゼロ</div></div>
+  </div>
+  <p style="font-size:.8rem;color:#777">出典:ジョンズ・ホプキンス大学公衆衛生大学院ニュース(2026-12-18)、乳児の成長の論文(Am J Clin Nutr 2026、PMID 42957052)、試験登録 NCT03668977。基準日 2026年12月</p>
+</div>
+
+<!-- 2. 用語 -->
+<div class="card blue">
+  <h2>📖 まず言葉をそろえよう</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">SGA(エス・ジー・エー)</div>「在胎週数(おなかにいた週数)のわりに小さく生まれた」赤ちゃん。国際的な基準の<strong>下から10%未満</strong>の体重を目安にします。</div>
+    <div class="def-item"><div class="dterm">BEP(バランス型 エネルギー・たんぱく質補助食品)</div>カロリーとたんぱく質を<strong>かたよりなく</strong>足す食品。たんぱく質がエネルギーの25%未満のものを「バランス型」と呼びます。今回はさらにビタミン・ミネラル入り。</div>
+    <div class="def-item"><div class="dterm">RCT(ランダム化比較試験)</div>くじ引きのように<strong>無作為に</strong>グループを分けて比べる方法。「たまたま元気な人が多い組だった」を防げるので、因果関係に近づける強い方法です。</div>
+    <div class="def-item"><div class="dterm">Zスコア</div>国際基準の平均から<strong>どれだけずれているか</strong>を表す物差し。0なら平均、−2を下回ると「発育阻害(低身長)」の目安。</div>
+  </div>
+</div>
+
+<!-- 3. 試験の形 -->
+<div class="card purple">
+  <h2>🧩 試験のしくみ:「2×2」で4つの組に分けた</h2>
+  <p>この試験は、<strong>妊娠中</strong>に配るか・<strong>産後(授乳期)</strong>に配るかを、それぞれ「あり/なし」で組み合わせる<strong>2×2要因デザイン</strong>です。家庭(世帯)ごとにくじで割り付けました。</p>
+  <div class="grid2x2">
+    <div></div>
+    <div class="gh">産後も<br>配る</div>
+    <div class="gh">産後は<br>配らない</div>
+    <div class="gl">妊娠中に<br>配る</div>
+    <div class="gc both">🥄🥄<br>両方の時期</div>
+    <div class="gc preg">🥄<br>妊娠中だけ</div>
+    <div class="gl">妊娠中は<br>配らない</div>
+    <div class="gc lact">🥄<br>産後だけ</div>
+    <div class="gc none">—<br>どちらもなし</div>
+  </div>
+  <div class="flow">
+    <div class="flow-step">① 妊婦さんを<br>世帯ごとにくじ分け</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step alt">② 毎日<br>ペーストを食べる</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step purp">③ 出生時の<br>体重・身長</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">④ 6・12か月の<br>成長・発達</div>
+  </div>
+  <div class="warn"><strong>注意点:</strong>この試験は<strong>盲検化されていません</strong>(補助食品をもらったかどうかを、本人も調査する側も知っている)。何も配られない組との比較なので、「気分」や「注目されている効果」が混ざる余地があります。</div>
+</div>
+
+<!-- 4. 結果 -->
+<div class="card orange">
+  <h2>📊 わかったこと(同じ試験から出た4つの報告)</h2>
+  <div class="result-row"><div class="ico">👶</div><div><strong>小さく生まれる赤ちゃん(SGA)の割合</strong><span class="verdict v-no">減らず</span><br>試験でいちばん大事な評価項目(主要評価項目)。妊娠中の補助食品で減りませんでした。<span style="font-size:.78rem;color:#777">(大学発表 2026-12-18。論文は Am J Clin Nutr、筆頭著者 Erchick)</span></div></div>
+  <div class="result-row"><div class="ico">⚖️</div><div><strong>妊娠中の体重の増え方</strong><span class="verdict v-mix">見方で分かれる</span><br>実際に増えた体重の量は差なし。一方、「適正な範囲に入った割合」は改善した、と著者らは結論。<span style="font-size:.78rem;color:#777">(J Nutr 2026、PMID 43192769)</span></div></div>
+  <div class="result-row"><div class="ico">📏</div><div><strong>赤ちゃんの成長(6か月・12か月)</strong><span class="verdict v-no">差なし</span><br>産後に割り付けた母親1,554人・乳児1,568人を含む解析で、6か月時点の身長のZスコアの差は妊娠中の補助で<strong>0.01</strong>、産後の補助で<strong>−0.02</strong>。体重系の指標も差なし。<span style="font-size:.78rem;color:#777">(Am J Clin Nutr 2026、PMID 42957052)</span></div></div>
+  <div class="result-row"><div class="ico">🧠</div><div><strong>6か月時点の発達(認知・運動・社会性)</strong><span class="verdict v-no">差なし</span><br>どちらの時期の補助でも改善はみられませんでした。<span style="font-size:.78rem;color:#777">(PMC13370556、プレプリント medRxiv 10.64898/2026.07.02.26357185)</span></div></div>
+  <p style="font-size:.8rem;color:#777;margin-top:8px">※ネットワーク制限で論文本文を開けず、出生体重のグラム数や、各組のSGAの割合・信頼区間は未確認のため載せていません。</p>
+</div>
+
+<!-- 5. 過去の研究と並べる -->
+<div class="card blue">
+  <h2>🔁 1つの試験で決めない:過去の研究と並べてみる</h2>
+  <div class="compare4">
+    <div class="c3-col green">
+      <h3>📚 Cochraneレビュー(2015)</h3>
+      <ul>
+        <li>複数のRCTをまとめた分析</li>
+        <li>バランス型補助で SGA <strong>約2割減</strong>(相対リスク0.79)</li>
+        <li>死産も減る方向(0.60)</li>
+        <li>ただし<strong>高たんぱく型</strong>ではSGAが<strong>増えた</strong>試験も(1.58)</li>
+      </ul>
+    </div>
+    <div class="c3-col orange">
+      <h3>🇧🇫 ブルキナファソ MISAME-III(2022)</h3>
+      <ul>
+        <li>RCT・妊婦1,897人</li>
+        <li>SGAは3.1ポイント減の推定だが<strong>統計的に確かとは言えず</strong></li>
+        <li>出生体重は<strong>約50g増</strong>、身長もわずかに増</li>
+      </ul>
+    </div>
+    <div class="c3-col purple">
+      <h3>🇳🇵 ネパール MINT(2026)</h3>
+      <ul>
+        <li>RCT・妊婦約2,000人</li>
+        <li>SGAは<strong>減らず</strong></li>
+        <li>6・12か月の成長、6か月の発達も<strong>差なし</strong></li>
+      </ul>
+    </div>
+  </div>
+  <p><strong>WHO(2016年の妊婦健診ガイドライン)</strong>は、<strong>栄養不足の人が多い地域</strong>ではバランス型補助を勧めています。ただし「個人を選んで配る」話ではなく、「地域全体として栄養不足が多い場合」に向けた推奨だと明記しています。</p>
+  <p>新しい2つの大型RCTが「主要な結果ではっきりした差なし」だったことで、<strong>いつ・誰に・どんな中身で</strong>配ると効くのか、という問いがあらためて浮かびます。</p>
+</div>
+
+<!-- 6. なぜ? -->
+<div class="card purple">
+  <h2>🤔 なぜ「予想ほど」効かなかったのか? ── 考えられる説明</h2>
+  <p style="font-size:.85rem;color:#666">※以下は一般的に考えられる仮説で、<strong>この試験で確かめられたものではありません</strong>。</p>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">🧬 もとの栄養状態(精密栄養学の視点)</div>すでにある程度足りている人に足しても、上乗せの効果は小さくなりがち。<strong>誰が「足りていないか」</strong>で効き方が変わるのは、精密栄養学の基本的な考え方です。</div>
+    <div class="mx-cell ok"><div class="mx-head">🍽️ 実際にどれだけ食べたか</div>配られた量と、本人が食べた量は同じとは限りません(家族と分け合う、飽きる、体調など)。</div>
+    <div class="mx-cell ng"><div class="mx-head">🧩 原因が栄養だけではない</div>小さく生まれる背景には、感染症・母親の体格・妊娠前からの栄養状態・環境などが重なります。妊娠中の食べ物だけで動かせる部分には限りがあります。</div>
+    <div class="mx-cell ng"><div class="mx-head">⏱️ タイミング</div>妊娠がわかってから始めると、「妊娠前」や「妊娠初期」の大事な時期には間に合わないかもしれません。</div>
+  </div>
+</div>
+
+<!-- 7. 読み方 -->
+<div class="card">
+  <h2>🔍 「効かなかった研究」ニュースを読む5つのステップ</h2>
+  <ol class="step-list">
+    <li><div><strong>主要評価項目を探す</strong> ── 試験が最初に「これを確かめる」と決めた結果は何か。今回はSGA。後から見つかった“いい結果”より重みがあります。</div></li>
+    <li><div><strong>「差なし」の幅を見る</strong> ── 信頼区間(本当の効果がありそうな範囲)が広ければ「効果がない」ではなく「はっきりしなかった」。今回は本文未確認なので、ここは断定しません。</div></li>
+    <li><div><strong>誰に試したかを見る</strong> ── ネパールの農村の妊婦さんでの結果。日本の妊婦さんにそのまま当てはまるとは限りません(逆に「日本でも効かない」とも言えません)。</div></li>
+    <li><div><strong>他の研究と並べる</strong> ── 1本で白黒をつけず、メタ分析や別の国のRCTと比べる。今回はブルキナファソの試験と方向がそろってきた点がポイント。</div></li>
+    <li><div><strong>「効果なし」≠「妊娠中の栄養はどうでもいい」</strong> ── 「この補助食品を、この配り方で足しても、この結果は動かなかった」という意味です。</div></li>
+  </ol>
+</div>
+
+<!-- 8. エビデンスの強さ -->
+<div class="card orange">
+  <h2>🏷️ 今日の情報のエビデンスの強さ</h2>
+  <table class="ev-table">
+    <tr><th>情報</th><th>研究の種類・人数</th><th>強さ</th></tr>
+    <tr><td>ネパール MINT:SGAは減らず</td><td>RCT・約2,000人(非盲検)</td><td><span class="ev-badge ev-high">比較的強い</span></td></tr>
+    <tr><td>ネパール MINT:乳児の成長・発達に差なし</td><td>同じRCTの副次的な報告(乳児1,568人ほか)</td><td><span class="ev-badge ev-mid">中程度</span></td></tr>
+    <tr><td>バランス型補助でSGA約2割減</td><td>Cochrane・RCTのメタ分析(2015年、新しい試験は未反映)</td><td><span class="ev-badge ev-mid">中程度(更新待ち)</span></td></tr>
+    <tr><td>「なぜ効かなかったか」の説明</td><td>一般的な仮説(この試験では未検証)</td><td><span class="ev-badge ev-low">推測</span></td></tr>
+  </table>
+</div>
+
+<!-- 9. まとめ -->
+<div class="card red">
+  <h2>✅ 今日のまとめ</h2>
+  <ul>
+    <li>ネパールの約2,000人のRCTで、妊娠中の栄養補助ペーストは「小さく生まれる赤ちゃん」を減らさなかった。</li>
+    <li>赤ちゃんの6・12か月の成長や6か月の発達にも差はなかった。</li>
+    <li>過去のメタ分析は「効く」方向だったが、近年の大型RCTは控えめ。<strong>誰に・いつ・何を</strong>が次の課題。</li>
+    <li>妊娠中の食事やサプリは、自己判断で増やしたり減らしたりせず、<strong>産科医・助産師・管理栄養士</strong>に相談を。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Johns Hopkins Bloomberg School of Public Health. Nepal Trial Finds Limited Benefits from New Maternal Nutrition Supplement(2026-12-18) <a href="https://publichealth.jhu.edu/2026/nepal-trial-finds-limited-benefits-from-new-maternal-nutrition-supplement">https://publichealth.jhu.edu/2026/nepal-trial-finds-limited-benefits-from-new-maternal-nutrition-supplement</a></li>
+    <li>Supplementation with fortified balanced energy–protein during pregnancy and lactation and infant growth outcomes in southern Nepal: a community-based 2×2 factorial randomized trial. <em>Am J Clin Nutr</em> 2026. PMID 42957052 <a href="https://pubmed.ncbi.nlm.nih.gov/42957052/">https://pubmed.ncbi.nlm.nih.gov/42957052/</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13851578">https://pmc.ncbi.nlm.nih.gov/articles/PMC13851578</a></li>
+    <li>Antenatal fortified balanced energy-protein supplementation improves gestational weight gain adequacy: a community-based randomized trial in southern Nepal. <em>J Nutr</em> 2026. PMID 43192769 <a href="https://pubmed.ncbi.nlm.nih.gov/43192769/">https://pubmed.ncbi.nlm.nih.gov/43192769/</a></li>
+    <li>Effect of fortified balanced energy-protein supplementation during pregnancy and lactation on infant neurodevelopment: a community-based randomized controlled trial in rural Nepal(2026) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13370556/">https://pmc.ncbi.nlm.nih.gov/articles/PMC13370556/</a>(プレプリント:<a href="https://www.medrxiv.org/content/10.64898/2026.07.02.26357185v1">medRxiv 10.64898/2026.07.02.26357185</a>)</li>
+    <li>試験計画(プロトコル論文):Supplementation with fortified balanced energy–protein during pregnancy and lactation and its effects on birth outcomes and infant growth in southern Nepal: protocol of a 2×2 factorial randomised trial <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10626787/">https://pmc.ncbi.nlm.nih.gov/articles/PMC10626787/</a></li>
+    <li>試験登録:ClinicalTrials.gov NCT03668977 <a href="https://clinicaltrials.gov/study/NCT03668977">https://clinicaltrials.gov/study/NCT03668977</a></li>
+    <li>Prenatal fortified balanced energy-protein supplementation and birth outcomes in rural Burkina Faso: A randomized controlled efficacy trial(MISAME-III). <em>PLoS Med</em> 2022. DOI 10.1371/journal.pmed.1004002 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9140265/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9140265/</a></li>
+    <li>Ota E ほか. Antenatal dietary education and supplementation to increase energy and protein intake. Cochrane Database Syst Rev 2015(CD000032)の要約:AAFP <a href="https://www.aafp.org/afp/2016/0401/p557">https://www.aafp.org/afp/2016/0401/p557</a></li>
+    <li>WHO. WHO recommendations on antenatal care for a positive pregnancy experience(2016)/eLENA:Balanced energy and protein dietary supplementation during pregnancy <a href="https://www.who.int/tools/elena/interventions/energy-protein-pregnancy">https://www.who.int/tools/elena/interventions/energy-protein-pregnancy</a> / <a href="https://www.ncbi.nlm.nih.gov/books/NBK409099">https://www.ncbi.nlm.nih.gov/books/NBK409099</a></li>
+  </ul>
+  <p style="margin-top:8px">※今回は作業環境のネットワーク制限で、論文・大学ページの本文を直接開けず、書誌情報・要旨・大学発表の内容を検索結果で確認しました。補助食品の1日の量(カロリー・たんぱく質)、出生体重の数値、各組のSGAの割合と信頼区間、出生アウトカム論文の正確な書誌・掲載日、資金源は未確認のため載せていません。Cochraneの数値は二次要約(AAFP)とWHOの記載によるものです。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。特に妊娠中・授乳中の食事やサプリメントについては、始める前・やめる前に、かかりつけの産科医・助産師・管理栄養士・薬剤師などの専門家に相談してください。特定の食事制限・サプリ・断食などを勧めるものではありません。
+</div>
+
+</div>
+</body>
+</html>
