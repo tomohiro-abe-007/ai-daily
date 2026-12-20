@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-21</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #8a3a2e 0%, #3e1610 100%);">
+  <div class="meta">2026-12-21(月)・経理と税務の基礎（エバーグリーン／12/19「令和9年度税制改正大綱・交際費」の関連トピック）</div>
+  <h1>🎁 1人法人スタート 最新トピック 2026-12-21<br>忘年会・お歳暮・年賀状、会社の経費になる？ ── 年末年始の「おつきあい費用」の分け方</h1>
+  <div class="desc">12月は、取引先との忘年会、お歳暮、年賀状と「おつきあいのお金」が増える季節です。これらは<b>「誰と・何のために使ったか」</b>で、会社の帳簿での扱い（勘定科目＝お金の使いみちの分類名）が変わります。今日は、1人社長がまちがえやすいポイントを早見表と判定フローで整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#交際費</span><span class="htag">#福利厚生費</span><span class="htag">#1人1万円基準</span><span class="htag">#お歳暮</span><span class="htag">#年賀状</span><span class="htag">#消費税</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">おつきあい費用の分け方の基本</div>
+    <div class="bv">「誰と」「何に」で決まる</div>
+    <div class="bs">社外の人との飲食・贈り物 → 原則「交際費」（1人1万円以下の飲食は、記録を残せば交際費から外せる）<br>社長だけ・役員だけの飲み会 → 「福利厚生費」にはならない</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat now"><div class="sl">交際費から外せる<br>飲食費の基準</div><div class="sv">1万円以下</div><div class="su">1人あたり<br>（2024/4/1以後の支出）</div></div>
+    <div class="stat"><div class="sl">中小法人が経費にできる<br>交際費の上限</div><div class="sv">年800万円</div><div class="su">定額控除限度額</div></div>
+    <div class="stat"><div class="sl">または選べる<br>もう1つの方法</div><div class="sv">50%</div><div class="su">接待飲食費の半分を経費に</div></div>
+    <div class="stat"><div class="sl">大綱の「1.2万円・1,000万円」<br>への引き上げ</div><div class="sv">未確定</div><div class="su">改正法の成立待ち</div></div>
+  </div>
+  <div class="info">🧭 基準：法人税は<b>2026年12月時点の現行ルール</b>（国税庁タックスアンサー 令和7年4月1日現在法令等・中小企業庁の案内）、消費税も同時点の国税庁の案内にもとづいています。令和9年度税制改正大綱（2026年12月決定）の内容は、まだ法律になっていません。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">💡 ② ことばの整理（4つだけ）</div>
+  <div class="matrix">
+    <div class="mx p"><div class="mh">🍶 交際費（こうさいひ）</div><div class="mb">取引先など<b>仕事の相手</b>をもてなしたり、贈り物をしたりするお金。会社の経費にできる額に<b>上限</b>があります。</div></div>
+    <div class="mx k"><div class="mh">🎉 福利厚生費（ふくりこうせいひ）</div><div class="mb"><b>従業員みんな</b>のために使うお金（全員が対象の忘年会など）。<b>全員にほぼ同じ条件・常識的な金額</b>が目安です。</div></div>
+    <div class="mx t"><div class="mh">🍻 社内飲食費</div><div class="mb">社長・役員・従業員など<b>会社の中の人だけ</b>の飲食。1人1万円以下の特例は<b>使えません</b>。</div></div>
+    <div class="mx m"><div class="mh">🎫 物品切手等（ぶっぴんきってとう）</div><div class="mb">商品券・ギフトカード・郵便切手やはがきなど。<b>買ったときは消費税がかからない</b>（非課税）のが基本です。</div></div>
+  </div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🗂️ ③ 早見表：年末年始のおつきあい費用</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>こんなとき</th><th>法人税での扱い（目安）</th><th>消費税</th></tr></thead>
+    <tbody>
+      <tr><th>🍽️ 取引先との忘年会</th><td>交際費。<b>1人1万円以下＋記録あり</b>なら交際費から外せる（会議費などで処理）</td><td>課税仕入れ（控除できる）</td></tr>
+      <tr><th>🧑‍💼 社長1人・役員だけの飲み会</th><td class="hi">福利厚生費にはならない。社内飲食費として交際費、または私的な支出として扱いが問題に</td><td>—（私的なら対象外）</td></tr>
+      <tr><th>👥 従業員全員参加の忘年会</th><td>全員が対象・常識的な金額なら福利厚生費の目安</td><td>課税仕入れ</td></tr>
+      <tr><th>🎁 お歳暮（品物）</th><td>交際費</td><td>課税仕入れ（食品は8%など）</td></tr>
+      <tr><th>🎫 お歳暮（商品券・ギフトカード）</th><td>交際費</td><td class="hi">買うときは非課税 → 控除できない</td></tr>
+      <tr><th>📮 年賀状（郵便局で買ったはがき）</th><td>通信費・広告宣伝費など（会社で決めて毎年同じ科目に）</td><td>買うときは非課税。<b>使ったとき</b>に課税仕入れ（継続適用で購入時も可）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">⚠️ 社長が1人で飲食した費用や、社長だけの「忘年会」は、会社の費用として説明するのが難しく、社長への給与（役員給与）とみなされるおそれがある、と解説されることが多い支出です。<b>自分へのごほうびは自分の財布から</b>が安全です。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧭 ④ 判定フロー：この飲食代、どこに入れる？</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>誰と？</b> 社外の取引先がいる → 次へ ／ 従業員全員が対象 → 福利厚生費の目安 ／ 社長・役員だけ → 交際費（社内飲食費）か私的支出</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>飲食？</b> 贈り物・ゴルフなど飲食以外 → 交際費</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>1人あたり1万円以下？</b>（合計金額 ÷ 参加人数。自分も人数に入れる）超える → <b>全額が</b>交際費</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">4</div><div class="f-text"><b>記録が残っている？</b> 下の5項目がそろっていれば → <b>交際費から外せる</b>。そろっていなければ交際費</div></div>
+  <div class="stats-row c2">
+    <div class="stat now"><div class="sl">例1：2人で 18,000円</div><div class="sv">9,000円/人</div><div class="su">1万円以下 → 記録があれば外せる</div></div>
+    <div class="stat"><div class="sl">例2：3人で 33,000円</div><div class="sv">11,000円/人</div><div class="su">超える → 33,000円全額が交際費</div></div>
+  </div>
+  <p style="font-size:0.86rem">※ 金額は架空の例です。消費税を含めて判定するか除いて判定するかは、会社の経理方式（税込経理・税抜経理）によります。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📝 ⑤ 「1万円以下」を使うための記録5項目</div>
+  <ul class="check-list">
+    <li><span class="ck">1</span>飲食をした<b>年月日</b></li>
+    <li><span class="ck">2</span>参加した取引先などの<b>氏名・名称と、自社との関係</b></li>
+    <li><span class="ck">3</span>参加した<b>人数</b></li>
+    <li><span class="ck">4</span>費用の<b>金額</b>と、<b>お店の名前・所在地</b></li>
+    <li><span class="ck">5</span>その他、参考になる事項</li>
+  </ul>
+  <div class="info">💡 領収書の裏や会計ソフトのメモ欄に、その日のうちに書いておくのがコツ。あとから思い出すのは大変です。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">⚖️ ⑥ 交際費の「上限」は、1人社長ならまず気にしなくてOK？</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🅰️ 定額控除（年800万円まで）</div><div class="mb">交際費のうち<b>年800万円まで全額</b>を経費にできる。1年未満の事業年度は月数で按分（例：設立1期目が6か月なら400万円）。</div></div>
+    <div class="mx t"><div class="mh">🅱️ 接待飲食費の50%</div><div class="mb">取引先との飲食費の<b>半分</b>を経費にできる。交際費が年800万円を大きく超える会社向け。</div></div>
+  </div>
+  <p>資本金1億円以下などの中小法人は、AとBの<b>有利なほうを選べます</b>。交際費が年800万円に届かない1人社長は、ふつうはAで全額を経費にできます。現行の特例は<b>令和9年（2027年）3月31日までに開始する事業年度</b>が対象です。</p>
+  <div class="warn">🔄 前回からのつながり：12/19の記事のとおり、令和9年度税制改正大綱では「1人1万2,000円以下」「年1,000万円」への引き上げと3年延長が決まりました。ただし<b>改正法の成立と開始日が確認できるまでは、今のルール（1万円・800万円）で判断</b>します。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🤖 ⑦ 生成AIで「12月のおつきあい費用」を仕分けする</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は<span class="fill">従業員のいない1人法人の社長</span>です。12月に使った次の費用を表にしてください。<br>
+    <span class="fill">（例）12/5 取引先A社2名と会食 18,000円／12/10 B社へお歳暮 5,400円／12/15 年賀はがき100枚</span><br>
+    列は「日付・内容・相手と関係・人数・1人あたり金額・勘定科目の候補・記録で足りない項目」。<br>
+    1人あたり1万円を超えるものには印をつけ、科目は「候補」として示し、断定はしないでください。
+  </div>
+  <div class="check-list">
+    <li><span class="ck">✓</span>AIに任せる：表の形づくり、1人あたり金額の計算、記録の抜けもれチェック</li>
+    <li><span class="ck">✓</span>自分で決める・確かめる：最終的な勘定科目、その支出が本当に仕事のためか</li>
+    <li><span class="ck-bad">✗</span>入力しない：取引先担当者の個人の連絡先、領収書画像に写った他人の個人情報</li>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📌 ⑧ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span>おつきあい費用は<b>「誰と・何に」</b>で科目が決まる。社外の人との飲食・贈り物は原則交際費。</li>
+    <li><span class="n">2.</span>取引先との飲食は<b>1人1万円以下＋5項目の記録</b>で交際費から外せる。超えたら全額が交際費。</li>
+    <li><span class="n">3.</span>社長だけの飲み会は福利厚生費にならない。<b>自分へのごほうびは自分の財布</b>で。</li>
+    <li><span class="n">4.</span>商品券・郵便局のはがきは<b>買ったときは非課税</b>。中小法人の交際費は<b>年800万円まで</b>経費に（2026年12月時点）。</li>
+  </ul>
+  <div class="source">
+    <b>出典（一次情報）</b><br>
+    ・国税庁 タックスアンサー No.5265「交際費等の範囲と損金不算入額の計算」（令和7年4月1日現在法令等。1人あたり1万円以下の飲食費・中小法人の定額控除限度額800万円・月数按分）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5265.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5265.htm</a><br>
+    ・国税庁「令和6年度 法人税関係法令の改正の概要」（飲食費の基準を5,000円以下→1万円以下に引き上げ、令和6年4月1日以後に支出する飲食費から）：<a href="https://www.nta.go.jp/publication/pamph/hojin/kaisei_gaiyo2024/pdf/J.pdf">https://www.nta.go.jp/publication/pamph/hojin/kaisei_gaiyo2024/pdf/J.pdf</a><br>
+    ・中小企業庁「交際費課税の特例」（中小法人は800万円の定額控除と接待飲食費50%の選択適用・令和9年3月31日までに開始する事業年度）：<a href="https://www.chusho.meti.go.jp/zaimu/zeisei/tokurei/kousai.html">https://www.chusho.meti.go.jp/zaimu/zeisei/tokurei/kousai.html</a><br>
+    ・国税庁 タックスアンサー No.5261「交際費等と福利厚生費との区分」（従業員の慰安のための費用・おおむね一律・社会通念上相当）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5261.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5261.htm</a><br>
+    ・国税庁 タックスアンサー No.6229「物品切手等の取扱い」（令和7年4月1日現在法令等。購入は非課税・引換え時に課税仕入れ・自ら使う場合は継続適用で購入時も可）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6229.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6229.htm</a><br>
+    ・国税庁 消費税基本通達6-4-1「郵便切手類の譲渡」（非課税になるのは日本郵便などが行う譲渡等に限られる）：<a href="https://www.nta.go.jp/law/tsutatsu/kihon/shohi/20230930/06/04.htm">https://www.nta.go.jp/law/tsutatsu/kihon/shohi/20230930/06/04.htm</a><br>
+    ※本日も国税庁・中小企業庁のサイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。年賀状の科目（通信費・広告宣伝費）と、社長だけの飲食の扱いは、一般的な実務の考え方です。細かな要件は各ページの原文と税理士にご確認ください。<br>
+    ・関連記事：<a href="2026-12-19.html">令和9年度税制改正大綱（12/19）</a>、<a href="2026-12-06.html">決算前の合法な打ち手（12/6）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。支出の目的・相手・金額・会社の経理方式などによって、勘定科目や経費にできるかどうかの結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または所轄の税務署にご相談ください。本記事の制度・金額は2026年12月時点の現行ルール（法人税・消費税）を基準とし、2026年12月21日時点で確認できた情報にもとづいています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
