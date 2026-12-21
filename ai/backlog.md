@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-22: Ideogram 4.6 Dev（2026年12月9日公開と報道・9.3B・重みは年商100万ドル未満は事業利用可と報道・Precise Editは含まず・explainx/ai-tldr/FOSS Post検索要約のみ・公式で要確認）
 - 2026-12-21: Google Gemini Decision 2（2026年12月15日公開と報道・確率で答える決定専用モデル・Decision Index 79（Decision 1は約66）・$0.10入力/出力無料・レイテンシ約120〜170ms・順位は資料で食い違い・数値はGoogle発表・Google公式ブログ/Let's Data Science/FourWeekMBA検索要約のみ・公式で要確認）
 - 2026-12-20: Meta Muse Glimmer 1.5（2026年12月18日公開と報道・30B密・Apache 2.0・約100万トークン・Artificial Analysis 40B未満で最高（50B未満とする記事も）・Meta API提供は報道で食い違い・Artificial Analysis/TestingCatalog/explainx検索要約のみ・公式で要確認）
 - 2026-12-19: Google Gemini Live Duplex 1 / Live 1（2026年12月16日米国時間に発表と報道・全二重・Duplex 1は英語向け・Artificial Analysis S2S Index 1位/3位・0.09ドル/分は個人ブログのみ・GIGAZINE/TECHNO-EDGE/XenoSpectrum検索要約のみ・公式で要確認）
@@ -259,7 +260,7 @@
 - ~~Google Nano Banana 3~~ ← 2026-12-13 解説済み
 - 候補: Z.AI GLM 5.3 Flash Cybersecurity（12月8日とトラッカー掲載・要一次確認）
 - ~~Interoperable Context（4社の相互運用イニシアチブ）~~ ← 2026-12-15 解説済み（Anthropicの参加有無・仕様の続報は未着手）
-- 候補: Midjourney V9（2026年12月9〜10日ごろ・ライブプレビュー/4Kアップスケーラ/Thinking mode・二次報道のみ・要一次確認）／ FLUX 3.1 Video／Ideogram 4.6 Dev（トラッカー掲載・要確認）
+- 候補: Midjourney V9（2026年12月9〜10日ごろ・ライブプレビュー/4Kアップスケーラ/Thinking mode・二次報道のみ・要一次確認）（FLUX 3.1 Video・Ideogram 4.6 Devは解説済み）
 
 - 候補: Google Cloud Gemini Enterprise系エージェントの全世界展開（12月9日開始と報道・MarketingProfs要約のみ・要一次確認）／Search Console APIにAI Overviews等のデータ追加（要一次確認）
 
