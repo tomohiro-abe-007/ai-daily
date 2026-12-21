@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-22</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .tl { margin:16px 0; }
+  .tl-track { display:flex; border-radius:8px; overflow:hidden; font-size:.78rem; text-align:center; color:#fff; }
+  .tl-seg { padding:10px 4px; line-height:1.4; }
+  .tl-ok { background:#2aaa7a; flex:4; }
+  .tl-mid { background:#e09040; flex:3; }
+  .tl-ng { background:#c0524a; flex:1; }
+  .tl-bed { background:#0d3660; flex:0 0 64px; }
+  .tl-scale { display:flex; justify-content:space-between; font-size:.72rem; color:#777; margin-top:4px; padding:0 2px; }
+  .result-row { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed #ddd; font-size:.88rem; }
+  .result-row:last-child { border-bottom:none; }
+  .result-row .ico { font-size:1.4rem; line-height:1.2; }
+  .verdict { display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:8px; font-weight:700; margin-left:4px; }
+  .v-no { background:#e8e8e8; color:#555; }
+  .v-mix { background:#fff0c8; color:#8a6000; }
+  .v-yes { background:#fbe8e6; color:#a0291e; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">Health &amp; Nutrition Daily ・ 2026-12-22</div>
+  <h1>健康・栄養 最新トピック 2026-12-22 ── 運動は「朝」と「夜」、どっちがよく眠れる? 16本のランダム化試験をまとめた結果を読む</h1>
+  <div class="subtitle">「夜に運動すると目がさえて眠れない」はよく聞く話。2026年の Sleep Medicine Reviews に載った系統的レビュー+メタ分析は、朝と夜の運動を直接くらべた研究を集めました。結論は「おおむね大差なし。ただし夜中に目が覚める回数・時間には少し差が出るかも」。過去の研究と並べて読みます。</div>
+  <div style="margin-top:12px">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🏃 運動</span>
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">😴 睡眠</span>
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">📚 メタ分析の読み方</span>
+  </div>
+</div>
+
+<!-- 1. ニュース -->
+<div class="card">
+  <h2>📰 今日のニュースを一言で</h2>
+  <p>朝に運動する場合と、夕方〜夜に運動する場合で、<strong>その夜の睡眠がどう変わるか</strong>を直接くらべた研究を集めて分析した論文です(Souabni ら、<em>Sleep Medicine Reviews</em> 2026年・第90巻)。</p>
+  <p>結論は、<strong>「ほとんどの睡眠の指標で、朝のほうがはっきり良いとは言えない」</strong>。ただし、<strong>寝ついたあとに目が覚めている時間(中途覚醒)</strong>は、夜の運動のほうがやや長い傾向がありました。</p>
+  <div class="num-row">
+    <div class="num-card"><div class="big">1,111<span class="unit">件</span></div><div class="desc">検索で見つかった<br>文献の数</div></div>
+    <div class="num-card blue-bg"><div class="big">25<span class="unit">本</span></div><div class="desc">条件に合った研究<br>(観察5・非ランダム2・RCT18)</div></div>
+    <div class="num-card orange-bg"><div class="big">16<span class="unit">本</span></div><div class="desc">数値をまとめた<br>ランダム化試験</div></div>
+    <div class="num-card red-bg"><div class="big">−0.51</div><div class="desc">中途覚醒の差<br>(標準化平均差)</div></div>
+  </div>
+  <p style="font-size:.8rem;color:#777">出典:Souabni ら Sleep Med Rev 2026;90、PMID 42632303、DOI 10.1016/j.smrv.2026.102358。基準日 2026年12月</p>
+</div>
+
+<!-- 2. 用語 -->
+<div class="card blue">
+  <h2>📖 まず言葉をそろえよう</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">系統的レビュー</div>決まった手順で、関係する研究を<strong>もれなく探して</strong>集める方法。「都合のいい研究だけ選ぶ」を防ぎます。</div>
+    <div class="def-item"><div class="dterm">メタ分析</div>集めた研究の数値を<strong>まとめて計算</strong>し直す方法。1本では人数が少なくても、合わせると傾向が見えやすくなります。</div>
+    <div class="def-item"><div class="dterm">RCT(ランダム化比較試験)</div>くじ引きのように<strong>無作為に</strong>朝組・夜組に分けて比べる方法。原因と結果に近づける強い方法です。</div>
+    <div class="def-item"><div class="dterm">中途覚醒(WASO)</div>いったん眠ったあと、<strong>夜中に目が覚めていた時間</strong>の合計。</div>
+    <div class="def-item"><div class="dterm">入眠潜時</div>布団に入ってから<strong>眠りにつくまでの時間</strong>。</div>
+    <div class="def-item"><div class="dterm">標準化平均差(SMD)</div>測り方のちがう研究をそろえて比べる<strong>共通の物差し</strong>。目安として0.2は小さい、0.5は中くらい、0.8は大きい差。</div>
+  </div>
+</div>
+
+<!-- 3. 研究の集め方 -->
+<div class="card purple">
+  <h2>🧩 この論文はどうやって答えを出した?</h2>
+  <div class="flow">
+    <div class="flow-step">① 論文データベースを検索<br><strong>1,111件</strong></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step alt">② 「朝 vs 夜」を<br>直接くらべた研究に<br>しぼる <strong>25本</strong></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step purp">③ そのうちRCT<br><strong>18本</strong></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step warn2">④ 数値をまとめられた<br>RCT <strong>16本</strong>で計算</div>
+  </div>
+  <p>ポイントは、<strong>「運動する vs しない」ではなく「朝に運動 vs 夜に運動」</strong>を比べた研究に限ったこと。運動そのものの良さと、時間帯の差を分けて見ようとしています。</p>
+</div>
+
+<!-- 4. 結果 -->
+<div class="card orange">
+  <h2>📊 わかったこと</h2>
+  <div class="result-row"><div class="ico">🛌</div><div><strong>ほとんどの睡眠の指標</strong><span class="verdict v-no">はっきりした差なし</span><br>著者らのまとめは「朝のほうが全体として明らかに有利、という証拠はない」。</div></div>
+  <div class="result-row"><div class="ico">🌙</div><div><strong>中途覚醒(夜中に目が覚めている時間)</strong><span class="verdict v-yes">夜の運動でやや長い</span><br>SMD −0.51(95%信頼区間 −0.89〜−0.12)。「中くらい」の差の目安ですが、著者ら自身が<strong>「小さな研究の影響(small-study effects)」が疑われる</strong>ので慎重に、と書いています。</div></div>
+  <div class="result-row"><div class="ico">🔥</div><div><strong>運動の強さ</strong><span class="verdict v-mix">強いほど差が出やすい?</span><br>時間帯による差は、<strong>強度の高い運動</strong>でより目立つ傾向。軽〜中くらいの運動では差が出にくい、という読み方になります。</div></div>
+  <div class="warn"><strong>「小さな研究の影響」とは?</strong> 人数の少ない研究ほど、大きな差が出たものが論文になりやすい(差がなかったものは発表されにくい)ことがあります。そのため、まとめた数字が実際より大きく見えている可能性があります。</div>
+</div>
+
+<!-- 5. 過去の研究と並べる -->
+<div class="card blue">
+  <h2>🔁 1本で決めない:過去の研究と並べてみる</h2>
+  <div class="compare4">
+    <div class="c3-col green">
+      <h3>📚 2019年 メタ分析(Stutz ら)</h3>
+      <ul>
+        <li>23研究・健康な人</li>
+        <li>夜の運動は<strong>深い睡眠がやや増え</strong>、ごく浅い眠りが減った</li>
+        <li>ただし<strong>寝る1時間以内に終わる激しい運動</strong>は、寝つき・睡眠時間に悪いかも(根拠は1研究のみ)</li>
+      </ul>
+    </div>
+    <div class="c3-col orange">
+      <h3>📚 2021年 メタ分析(Frimpong ら)</h3>
+      <ul>
+        <li>夜の高強度運動15研究・194人</li>
+        <li>寝る0.5〜4時間前の運動で、レム睡眠が<strong>約2.3ポイント減</strong>。ほかは差なし</li>
+        <li>結論:寝る<strong>2〜4時間前</strong>なら睡眠を乱さない</li>
+      </ul>
+    </div>
+    <div class="c3-col purple">
+      <h3>⌚ 2025年 ウェアラブル観察研究(Leota ら)</h3>
+      <ul>
+        <li>運動習慣のある<strong>14,689人・約400万夜</strong></li>
+        <li>寝る<strong>4時間以上前</strong>に終えた運動は睡眠と関連なし</li>
+        <li>寝る直前・きつい運動ほど、寝つきが遅く睡眠が短く、夜の心拍が高い<strong>傾向</strong></li>
+        <li>観察研究なので<strong>相関</strong>であり因果ではない</li>
+      </ul>
+    </div>
+  </div>
+  <p>研究の種類はちがっても、<strong>「時間帯そのものより、寝る直前の“きつい”運動が問題になりやすい」</strong>という方向はおおむねそろっています。ただ、どの研究も対象は主に健康な大人で、不眠症の人や高齢者、交代勤務の人に同じことが言えるかは別の問題です。</p>
+</div>
+
+<!-- 6. 図解:寝るまでの時間 -->
+<div class="card">
+  <h2>🕘 図でみる:運動を終える時刻と睡眠の関係(研究のまとめから)</h2>
+  <div class="tl">
+    <div class="tl-track">
+      <div class="tl-seg tl-ok">4時間以上前<br>関連なし(観察研究)</div>
+      <div class="tl-seg tl-mid">2〜4時間前<br>高強度でも大きな乱れなし(メタ分析)</div>
+      <div class="tl-seg tl-ng">直前<br>強い運動は注意</div>
+      <div class="tl-seg tl-bed">😴<br>就寝</div>
+    </div>
+    <div class="tl-scale"><span>夕方</span><span>就寝の4時間前</span><span>2時間前</span><span>1時間前</span><span>寝る</span></div>
+  </div>
+  <p style="font-size:.82rem;color:#666">※別々の研究の結果を並べた<strong>目安の図</strong>です。「この時刻ならだれでも大丈夫」という線引きではありません。軽い散歩やストレッチは、この図の「強い運動」とは分けて考えられています。</p>
+</div>
+
+<!-- 7. 精密栄養学・個人差 -->
+<div class="card purple">
+  <h2>🧬 個人差の視点:「平均で差なし」は「だれでも同じ」ではない</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">🐓 朝型・夜型(クロノタイプ)</div>体内時計のリズムは人によってちがいます。朝型の人と夜型の人で、合う運動時間がちがう可能性が研究で議論されています(まだ結論は出ていません)。</div>
+    <div class="mx-cell ok"><div class="mx-head">🗓️ 続けやすさ</div>睡眠への差が小さいなら、<strong>生活の中で続けられる時間帯</strong>を選ぶほうが、運動不足を防ぐうえで大事になりえます。</div>
+    <div class="mx-cell ng"><div class="mx-head">🌡️ 運動の強さ・種類</div>息が切れるほどの運動と、軽い散歩では体への刺激(体温・心拍・興奮)がまったくちがいます。</div>
+    <div class="mx-cell ng"><div class="mx-head">🩺 体の状態</div>不眠症・心臓の病気・高齢・交代勤務などの人は、研究の対象から外れていることが多く、平均の結果がそのまま当てはまるとは限りません。</div>
+  </div>
+  <p>参考までに、WHOの身体活動ガイドライン(2020年)は、大人に<strong>週150〜300分の中強度の運動</strong>(または75〜150分の高強度の運動)を勧めています。時間帯の指定はありません。</p>
+</div>
+
+<!-- 8. 読み方 -->
+<div class="card">
+  <h2>🔍 「○○の時間帯が最強!」ニュースを読む4つのステップ</h2>
+  <ol class="step-list">
+    <li><div><strong>何と何を比べた?</strong> ── 「運動 vs 運動なし」なのか、「朝 vs 夜」なのか。前者で「夜の運動でもよく眠れた」とわかっても、朝と比べたことにはなりません。</div></li>
+    <li><div><strong>研究の種類と人数は?</strong> ── 今回の中心は16本のRCTのメタ分析。400万夜のデータは迫力がありますが、観察研究なので「相関」です。</div></li>
+    <li><div><strong>差の大きさと幅は?</strong> ── 中途覚醒の差は信頼区間が −0.89〜−0.12 と広め。しかも小さな研究の影響が疑われる、と著者自身が注意しています。</div></li>
+    <li><div><strong>だれの話?</strong> ── 主に健康な大人。自分の体質・持病・生活リズムに当てはめるときは一段階慎重に。</div></li>
+  </ol>
+</div>
+
+<!-- 9. エビデンスの強さ -->
+<div class="card orange">
+  <h2>🏷️ 今日の情報のエビデンスの強さ</h2>
+  <table class="ev-table">
+    <tr><th>情報</th><th>研究の種類・規模</th><th>強さ</th></tr>
+    <tr><td>朝と夜で睡眠の多くの指標に大差なし</td><td>系統的レビュー+RCT16本のメタ分析(2026)</td><td><span class="ev-badge ev-high">比較的強い</span></td></tr>
+    <tr><td>夜の運動で中途覚醒がやや長い</td><td>同じメタ分析(小さな研究の影響の疑いあり)</td><td><span class="ev-badge ev-mid">中程度・要注意</span></td></tr>
+    <tr><td>寝る2〜4時間前の高強度運動は睡眠を乱さない</td><td>メタ分析・15研究194人(2021)</td><td><span class="ev-badge ev-mid">中程度(少人数)</span></td></tr>
+    <tr><td>寝る4時間以上前なら関連なし/直前ほど悪い傾向</td><td>ウェアラブルの観察研究・14,689人(2025)</td><td><span class="ev-badge ev-low">相関のみ</span></td></tr>
+    <tr><td>朝型・夜型で合う時間帯がちがう</td><td>仮説の段階</td><td><span class="ev-badge ev-low">未確立</span></td></tr>
+  </table>
+</div>
+
+<!-- 10. まとめ -->
+<div class="card red">
+  <h2>✅ 今日のまとめ</h2>
+  <ul>
+    <li>16本のランダム化試験をまとめた2026年の分析では、<strong>朝の運動が夜より「はっきり良く眠れる」とは言えなかった</strong>。</li>
+    <li>夜の運動では<strong>夜中に目が覚めている時間がやや長い</strong>傾向。ただし小さな研究の影響が疑われ、確かとは言えない。</li>
+    <li>過去の研究も合わせると、気をつけたいのは<strong>「夜の運動」全般より「寝る直前の激しい運動」</strong>。</li>
+    <li>いちばん大事なのは運動を続けること。持病のある人や睡眠に悩みがある人は、時間帯や強さを<strong>医師・専門家と相談</strong>して決めましょう。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Souabni M ほか. Effects of morning versus evening exercise on sleep: a systematic review of comparative studies with a meta-analysis of randomized controlled trials. <em>Sleep Med Rev</em> 2026;90. DOI 10.1016/j.smrv.2026.102358. PMID 42632303 <a href="https://pubmed.ncbi.nlm.nih.gov/42632303/">https://pubmed.ncbi.nlm.nih.gov/42632303/</a> / <a href="https://www.sciencedirect.com/science/article/pii/S1087079226001309">https://www.sciencedirect.com/science/article/pii/S1087079226001309</a></li>
+    <li>Stutz J, Eiholzer R, Spengler CM. Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis. <em>Sports Med</em> 2019;49(2):269-287. PMID 30374942 <a href="https://pubmed.ncbi.nlm.nih.gov/30374942/">https://pubmed.ncbi.nlm.nih.gov/30374942/</a></li>
+    <li>Frimpong E ほか. The effects of evening high-intensity exercise on sleep in healthy adults: A systematic review and meta-analysis. <em>Sleep Med Rev</em> 2021;60:101535. PMID 34416428 <a href="https://pubmed.ncbi.nlm.nih.gov/34416428/">https://pubmed.ncbi.nlm.nih.gov/34416428/</a></li>
+    <li>Leota J ほか. Dose-response relationship between evening exercise and sleep. <em>Nat Commun</em> 2025;16. DOI 10.1038/s41467-025-58271-x <a href="https://doi.org/10.1038/s41467-025-58271-x">https://doi.org/10.1038/s41467-025-58271-x</a>(モナッシュ大学の紹介:<a href="https://www.monash.edu/medicine/news/latest/2025-articles/exercise-before-bed-is-linked-with-disrupted-sleep-study">monash.edu</a>)</li>
+    <li>WHO guidelines on physical activity and sedentary behaviour(2020) <a href="https://www.who.int/publications/i/item/9789240015128">https://www.who.int/publications/i/item/9789240015128</a></li>
+  </ul>
+  <p style="margin-top:8px">※作業環境のネットワーク制限で論文本文を直接開けず、要旨・書誌情報を検索結果で確認しました。2026年の論文の参加者の総数、各指標(睡眠時間・入眠潜時・睡眠効率など)ごとの数値、著者の全員名、資金源は未確認のため載せていません。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。運動を始める・強度を上げる前、また睡眠の悩みが続く場合は、かかりつけ医・管理栄養士・薬剤師・運動指導の専門家などに相談してください。特定の食事制限・サプリ・断食・運動法などを勧めるものではありません。
+</div>
+
+</div>
+</body>
+</html>
