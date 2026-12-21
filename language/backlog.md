@@ -57,7 +57,8 @@
 - 英語の住所を書類・ネット注文フォームに書く(Address line 1/2, State, ZIP、日本の住所を英語表記にする手順)── 11-17の続編
 - 英語のURL・SNSアカウントの伝え方(hashtag #、handle、"at"で始まるアカウント名)── 11-15の続編
 
-- スペイン語の賃貸契約書を読む(arrendador/arrendatario、duración、prórroga、devolución de la fianza)── 12-20の内見の次のステップ
+- スペイン語で入居・退去の連絡をする(entrega de llaves、inventario、desperfectos の伝え方、写真を送る一言)── 12-22の契約書回の続編
+- スペイン語の契約書・公的文書の決まり文句(REUNIDOS/EXPONEN/CLÁUSULAS、en adelante、de una parte… de otra)── 12-22の発展、硬い書き言葉に慣れる
 
 - スペイン語で伝言を頼む・受ける(¿Puedo dejar un mensaje? / Dile que me llame / Le diré que ha llamado)── 11-21の電話の受け答えの続編
 - 英語の留守番電話・ボイスメールの残し方と聞き取り(Hi, this is ~. Please call me back at ~.)── 11-22の電話の決まり文句の続編
@@ -325,3 +326,4 @@
 
 - 2026-12-11: スペイン語で体調を伝える(Me duele/Tengo fiebre/Estoy resfriado の3つの型、体の部位、¿Desde cuándo?、薬局 Necesito algo para…、当番薬局・112、constipado のニセの友だち)── 12-04の doler の発展
 - 2026-12-17: スペイン語で銀行口座を開く(Quería abrir una cuenta、IBAN 24文字の読み方、domiciliar el alquiler/la nómina、comisión、cuenta de pago básica)── 12-15の役所手続きの次の生活ステップ
+- 2026-12-22: スペイン語の賃貸契約書を読む(arrendador/arrendatario、duración・prórroga 5年/7年、desistimiento 6か月+30日前の preaviso、indemnización、devolución de la fianza 1か月)── 12-20の内見の次のステップ
