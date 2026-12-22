@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-23</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #2b4a78 0%, #131f38 100%);">
+  <div class="meta">2026-12-23(水)・年末の手続き（12月に公表された各機関のお知らせ／12/16「年末年始カレンダー」からのアップデート）</div>
+  <h1>🔌 1人法人スタート 最新トピック 2026-12-23<br>e-Taxも年末年始はお休み ── 「止まるオンライン手続き」一覧と、12/28までにやること</h1>
+  <div class="desc">「ネットの手続きなら、休み中にゆっくりやればいい」と思っていませんか？ 実は、税金の<b>e-Tax（イータックス：国税のネット申告・納税）</b>も、地方税の<b>eLTAX（エルタックス）</b>も、年末年始は<b>丸ごと止まります</b>。今日は、いつ・何が止まるのかを1枚の図にして、休み前に終わらせることを整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#e-Tax</span><span class="htag">#eLTAX</span><span class="htag">#e-Gov</span><span class="htag">#電子納税</span><span class="htag">#法務局</span><span class="htag">#年末年始</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">税金のネット手続きを年内に終わらせる目安</div>
+    <div class="bv">12月28日（月）17時まで</div>
+    <div class="bs">今日を入れて、平日はあと4日（23・24・25・28日）。<br>次に使えるのは <b>2027年1月4日（月）8:30</b> から</div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">e-Tax・eLTAXが<br>止まる日数</div><div class="sv">6日間</div><div class="su">12/29(火)〜1/3(日)</div></div>
+    <div class="stat"><div class="sl">一部の電子納税が<br>先に止まる時刻</div><div class="sv">12/28 17:15</div><div class="su">e-Taxの一部方式・e-Gov</div></div>
+    <div class="stat"><div class="sl">再開する日時<br>（e-Tax・eLTAX）</div><div class="sv">1/4 8:30</div><div class="su">この日が期限の税金も</div></div>
+  </div>
+  <div class="warn">✏️ <b>12/16の記事の訂正</b>：「e-Taxなら年末年始でも送信できる場合が多い」と書きましたが、正しくは<b>12/29〜1/3は使えません</b>。おわびして訂正します（12/16の記事も直しました）。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗓️ ② 図で見る：いつ、何が止まる？</div>
+  <div class="wrap-x">
+  <table class="stop">
+    <thead><tr><th></th><th>12/28<br>月</th><th>29<br>火</th><th>30<br>水</th><th>31<br>木</th><th>1/1<br>金</th><th>2<br>土</th><th>3<br>日</th><th>1/4<br>月</th></tr></thead>
+    <tbody>
+      <tr><th>🏛️ e-Tax（国税）</th><td class="part">△<br>17:15〜<br>一部納税✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="part">8:30〜</td></tr>
+      <tr><th>🏙️ eLTAX（地方税）</th><td class="ok">○</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="part">8:30〜</td></tr>
+      <tr><th>💳 e-Govの電子納付</th><td class="part">17:15まで</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="part">0:15〜</td></tr>
+      <tr><th>📜 登記のオンライン申請</th><td class="ok">○</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="part">8:30〜</td></tr>
+      <tr><th>🏦 銀行の窓口（多くの銀行）</th><td class="ok">○</td><td class="ok">○</td><td class="ok">○</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ng">✕</td><td class="ok">○</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.82rem">○＝ふだんどおり　△・時刻＝一部だけ／その時刻から（まで）　✕＝終日使えない<br>※ 時刻は予定で、前後することがあります。</p>
+  <div class="info">🧩 <b>ことばの整理</b>：<b>e-Gov（イーガブ）</b>＝社会保険や労働保険など、国の手続きをネットで出す窓口サイト。<b>電子納付</b>＝税金や手数料をネットで払うこと。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔍 ③ まちがえやすい4つのポイント</div>
+  <div class="matrix">
+    <div class="mx p"><div class="mh">💳 12/28の夕方から払えない方法がある</div><div class="mb">12/28の17:15〜24:00は、e-Taxの画面からネットバンキングに移って払う<b>「情報リンク方式」</b>が使えません。銀行のネットバンキングに自分でログインし、番号を入力して払う方法は使えます。</div></div>
+    <div class="mx t"><div class="mh">🏢 社会保険の電子申請は止まる時間が別</div><div class="mb">日本年金機構は、<b>マイナポータル経由の届出</b>が<b>12/29 11:30〜13:30</b>と<b>1/4 2:00〜7:00</b>に止まる予定と案内しています。e-Gov経由はe-Gov側のお知らせで確認を。</div></div>
+    <div class="mx m"><div class="mh">📜 登記は「17:15」が区切り</div><div class="mb">オンライン申請のシステムは平日23時まで動きますが、登記所の受付は<b>17:15まで</b>。12/28の17:15を過ぎて送ると、受付は<b>次の業務日</b>になります。</div></div>
+    <div class="mx k"><div class="mh">🕘 法務局の窓口は1/4から短く</div><div class="mb">2027年1月4日から、窓口・電話などの対応時間が<b>9:00〜17:00 → 9:00〜16:00</b>に変わります。年明けに行く人は早めの時間に。</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sec-title">⚠️ ④ とくに注意したい会社：10月決算</div>
+  <p>10月決算の会社は、法人税・消費税の申告と納付の期限が、12/31（休み）から<b>1/4（月）</b>にずれます（申告期限の延長をしていない場合。<a href="2026-12-16.html">12/16の記事</a>）。「4日も延びた」ように見えますが、ネット派の人にとっては次のとおりです。</p>
+  <div class="flow">
+    <div class="fb"><span class="ic">📤</span><b>〜12/28</b>e-Taxで送れる</div><div class="fa">→</div>
+    <div class="fb"><span class="ic">🔒</span><b>12/29〜1/3</b>送れない・払えない</div><div class="fa">→</div>
+    <div class="fb me"><span class="ic">⏰</span><b>1/4 8:30〜24:00</b>この日だけ。もう期限の当日</div>
+  </div>
+  <p>1/4に「電子証明書（ネット上の身分証明）の期限切れ」や「暗証番号のロック」に気づくと、直す時間がほとんどありません。<b><span class="hlo">12/28までに送信まで終える</span></b>のが安全です。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">✅ ⑤ 12/28までにやる5ステップ</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>今日：期限を書き出す</b> ── 1/4・1/12・1/20・2/1に出すもの、払うものを1枚のメモに</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>24日まで：ログインしてみる</b> ── e-TaxとeLTAXに入れるか、電子証明書の有効期限は切れていないかを確認</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>25日まで：出せるものは出す</b> ── 1/4期限の申告、12月の源泉所得税（給与から天引きした税金）の納付データなど</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>28日17時まで：払う・受信通知を保存する</b> ── 「受信通知」は、e-Taxが受け付けた日時の証拠。PDFなどで残す</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num later">5</div><div class="f-text"><b>休み中：入力の下ごしらえだけ</b> ── 会計ソフトの入力や領収書の整理は、休み中でも進められる（ソフト側の休止案内は確認を）</div></div>
+  <div class="info">💡 <b>ダイレクト納付</b>（届け出た口座から引き落とす方法）は、払う日を<b>先に指定</b>できます。土日・祝日は即時に払えないので、<b>納付期限までの平日</b>を選びます。利用開始までに、e-Taxでの届出なら約1週間、書面なら約1か月かかるため、<b>これから申し込む人は年内の支払いには間に合わない</b>と考えておきましょう。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑥ 生成AIで「休み前チェック表」をつくる</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は<span class="fill">従業員のいない1人法人の社長</span>です。次のメモから、年末の手続きチェック表を作ってください。<br>
+    ・やること：<span class="fill">（例）12月分の源泉所得税の納付／給与支払報告書／外注費の振込</span><br>
+    ・止まる時間：<span class="fill">e-TaxとeLTAXは12/29 0:00〜1/4 8:30</span><br>
+    ・列は「やること・使うサービス・期限・休み前の自分の締切・準備するもの・完了」。<br>
+    期限と停止時間は<b>私が書いた日付だけ</b>を使い、わからないものは「要確認」と書いてください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span>AIに任せる：表づくり、作業の順番決め、準備物の洗い出し</li>
+    <li><span class="ck">✓</span>自分で確かめる：期限と停止時間（各サービスの公式お知らせで）</li>
+    <li><span class="ck-bad">✗</span>入力しない：利用者識別番号、暗証番号、口座番号、マイナンバー</li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧠 ⑦ 社長のマインド：「休む日」も予定に入れる</div>
+  <p>1人社長は、放っておくと休み中も仕事をしてしまいます。でも、12/29〜1/3は<b>国の窓口もシステムも止まる</b>期間。「やりたくても進まない手続き」は、12/28で区切りをつけやすい仕事です。<span class="hlg">28日に送って、休み中は手続きのことを忘れる</span>。そのための4日間だと考えてみましょう。</p>
+</div>
+
+<div class="card">
+  <div class="sec-title">📌 ⑧ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span>e-TaxとeLTAXは<b>12/29〜1/3は使えない</b>。再開は<b>1/4（月）8:30</b>。</li>
+    <li><span class="n">2.</span><b>12/28の17:15</b>から、e-Taxの一部の納税方法とe-Govの電子納付が先に止まる。</li>
+    <li><span class="n">3.</span>1/4が期限の会社（10月決算など）は、<b>12/28までに送信まで</b>終えるのが安全。</li>
+    <li><span class="n">4.</span>登記のオンライン申請も12/29〜1/3は休み。法務局の窓口は1/4から<b>16時まで</b>。</li>
+  </ul>
+  <div class="source">
+    <b>出典（公的機関・運営元。基準：2026年12月23日時点の案内）</b><br>
+    ・国税庁 e-Tax「電子納税等の利用制限について」（2026年12月4日。12/28 17:15〜24:00、情報リンク方式の電子納税が利用不可）：<a href="https://www.e-tax.nta.go.jp/topics/2026/topics_20261204_nozeitetsuzuki.htm">https://www.e-tax.nta.go.jp/topics/2026/topics_20261204_nozeitetsuzuki.htm</a><br>
+    ・国税庁 e-Tax「ダイレクト納付は夜間や休日も利用できますか。」（土日祝日は即時納付不可・納付日は平日を指定）：<a href="https://www.e-tax.nta.go.jp/toiawase/qa/direct/14.htm">https://www.e-tax.nta.go.jp/toiawase/qa/direct/14.htm</a>／利用開始までの期間：<a href="https://www.e-tax.nta.go.jp/toiawase/qa/direct/16.htm">https://www.e-tax.nta.go.jp/toiawase/qa/direct/16.htm</a><br>
+    ・国税庁 e-Tax 受付日時の確認方法（受信通知）：<a href="https://www.e-tax.nta.go.jp/toiawase/qa/yokuaru01/13.htm">https://www.e-tax.nta.go.jp/toiawase/qa/yokuaru01/13.htm</a><br>
+    ・eLお支払サイト（地方税）「運用スケジュール」（12/29 0:00〜1/4 8:30停止）：<a href="https://www.payment.eltax.lta.go.jp/pbuser?id=kb_article_view&amp;sysparm_article=KB0010230">https://www.payment.eltax.lta.go.jp/pbuser?id=kb_article_view&amp;sysparm_article=KB0010230</a><br>
+    ・eLTAX「令和8年度の運転スケジュールについて」：<a href="https://www.eltax.lta.go.jp/news/15239">https://www.eltax.lta.go.jp/news/15239</a><br>
+    ・日本年金機構「年末年始における事業所向けオンラインサービスの利用停止のお知らせ」（2026年12月17日）：<a href="https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202612/121703.html">https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202612/121703.html</a><br>
+    ・登記・供託オンライン申請システム「利用時間・運転状況」（12/29〜1/3を除く平日8:30〜23:00など）：<a href="https://www.touki-kyoutaku-online.moj.go.jp/condition.html">https://www.touki-kyoutaku-online.moj.go.jp/condition.html</a><br>
+    ・法務局「法務局の窓口対応時間について」（令和9年1月4日から）：<a href="https://houmukyoku.moj.go.jp/homu/page_000001_00073.html">https://houmukyoku.moj.go.jp/homu/page_000001_00073.html</a><br>
+    ・三菱UFJ銀行「2026年〜2027年 年末年始窓口・ATM等のご利用について」（銀行窓口の例）：<a href="https://www.bk.mufg.jp/info/pdf/20261203_yearend.pdf">https://www.bk.mufg.jp/info/pdf/20261203_yearend.pdf</a><br>
+    <b>補助的に使った民間の解説</b><br>
+    ・e-Taxの12/29〜1/3停止・1/4 8:30再開（国税庁の利用可能時間カレンダーを確認したとする記事）：<a href="https://dosai.jp/news/kokuzei-system-koukai-2026/">https://dosai.jp/news/kokuzei-system-koukai-2026/</a><br>
+    ・e-Govの電子納付の休止（12/28 17:15〜1/4 0:15）：<a href="https://dxmagazine.jp/news/20261208946768/">https://dxmagazine.jp/news/20261208946768/</a><br>
+    ※本日は公的機関のサイトへ直接接続できず、上記ページの検索結果に表示された記載をもとにまとめています。<b>e-Taxの年末年始の停止日とe-Govの休止時間は、民間の解説を通じた確認</b>です。労働保険の電子納付など、手続きによって停止時間がもっと長いものもあります。手続きの前に、必ず各サービスの公式お知らせをご確認ください。<br>
+    ・関連記事：<a href="2026-12-16.html">年末年始の支払い・納付カレンダー（12/16）</a>、<a href="2026-07-26.html">e-Tax・eLTAXの始め方（7/26）</a>、<a href="2026-12-10.html">源泉所得税を払い忘れたら（12/10）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。決算月、申告期限の延長の有無、納付の方法、利用するサービスや金融機関など、会社の状況によって期限や結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または税務署・年金事務所・法務局にご相談ください。本記事の日程は2026年（令和8年）12月〜2027年（令和9年）1月のもので、2026年12月23日時点で確認できた情報にもとづいています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
