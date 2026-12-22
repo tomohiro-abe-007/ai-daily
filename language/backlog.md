@@ -2,7 +2,9 @@
 
 ## 未解説テーマ（エバーグリーン）
 
-- 英語の賃貸契約書を読む(tenancy agreement/lease、term、notice period、break clause、inventory・check-in report)── 12-21の内見の次のステップ、スペイン語版の契約書回と対にする
+- 英語で部屋の修理を頼む(The boiler isn't working / There's a leak / Could you send someone?)── 12-23の契約書の次の生活ステップ
+- スペイン語で部屋の修理を頼む(No funciona la caldera / Hay una fuga de agua / avería)── 英語の修理依頼回と対
+- 契約書・規則の助動詞 must/shall/may とスペイン語の deberá/podrá(未来形で書く義務・許可)── 12-23の発展
 - 英語の住所の書き方・読み方(flat number、street、postcode/ZIP code、英米の順番のちがい)── 12-21の英語部屋探しの続編、スペイン語住所回の逆向きブリッジ
 
 - スペイン語の絶対最上級 -ísimo の発展(副詞への応用・muy との使い分け)── 最上級の続編
@@ -118,6 +120,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-23: 英語の賃貸契約書を読む(landlord/tenant・lessor/lessee(-or/-ee)、tenancy agreement(英)/lease(米)、4つの柱 Parties/Term/Rent & deposit/Notice、must・shall/must not/may の読み分け、without written consent、fixed term/periodic/month-to-month/break clause、イングランド2026-05-01から多くが assured periodic tenancy・借り主の予告2か月、give notice の定型文、inventory、fair wear and tear と damage、返金は金額合意から10日、How much notice do I have to give? = ¿Con cuánta antelación tengo que avisar?)── 12-22のスペイン語版と対
 - 2026-12-21: 英語で部屋探し・内見の質問(流れ listing→Is it still available?→viewing(米showing)→tenancy agreement(米lease)、flat/apartment・mansion=豪邸・tenant/landlord/letting agent、To let/For rent、2 bed=寝室数、first floor(英)=日本の2階、pcm/pw と ×52÷12、deposit上限5週分(£5万未満)/holding deposit 1週分(Tenant Fees Act 2019・イングランド)、TDP 30日以内(英・ウェールズ)、2026-05-01の制度変更に注意、3つの型 Is there a~?/Is it~?/How much is~?、チェックリスト10問、I'll think about it and get back to you、スペイン語 ¿Hay~?/¿Está~?/¿Cuánto es~? との対応、deposit≠depósito)── 12-20のスペイン語版と対
 - 2026-12-20: スペイン語で部屋探し・内見の質問(流れ4ステップ anuncio→¿Sigue disponible?→visita→contrato、piso=一室・Se alquila、広告語 habitación=寝室数/amueblado/ascensor/exterior・interior/m²/gastos de comunidad、3.º=tercero(bajo=0)、お金 alquiler/fianza=1か月分(LAU36条)/garantía adicional 上限2か月分(多くの契約)/住まいの仲介手数料・契約作成費は貸し主負担(Ley 12/2023)、質問の3型 ¿Hay+名詞?(冠詞なし)/¿Está+形容詞?/¿Cuánto es+名詞?、内見チェックリスト10問(¿Se puede empadronar aquí?)、Me lo pienso y le digo algo、英語 flat/rent/deposit/furnished/viewing との対応)── 11-18の住所・階、12-15〜19の生活手続きの続編
 - 2026-12-19: スペイン語で数字を読み上げる(0〜9、10〜15専用語・16〜29は1語・31〜は y でつなぐ(RAE)、電話番号9けたの閉じた番号計画・6/7携帯・9/8固定・+34、1けた読みと3・2・2・2区切りの2けた読み、郵便番号5けた・最初の2けた=県(01〜52、例外あり)28 Madrid/08 Barcelona、seis/siete・dos/doce・trece/treinta・cero(oh と読まない)・uno/un、¿Me da su número?/¿Correcto?/¿Me lo repite?/número por número、英語 oh・double three・postcode/ZIP との対応)── 12-17の IBAN 読み上げの発展
