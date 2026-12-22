@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-23: Mistral 5 Nano / Flash（2026年12月17日プレビュー公開と報道・MoE・約100万トークン・独自ライセンス・TechCrunch/TNW/InfoWorld検索要約のみ・公式で要確認）
 - 2026-12-22: Ideogram 4.6 Dev（2026年12月9日公開と報道・9.3B・重みは年商100万ドル未満は事業利用可と報道・Precise Editは含まず・explainx/ai-tldr/FOSS Post検索要約のみ・公式で要確認）
 - 2026-12-21: Google Gemini Decision 2（2026年12月15日公開と報道・確率で答える決定専用モデル・Decision Index 79（Decision 1は約66）・$0.10入力/出力無料・レイテンシ約120〜170ms・順位は資料で食い違い・数値はGoogle発表・Google公式ブログ/Let's Data Science/FourWeekMBA検索要約のみ・公式で要確認）
 - 2026-12-20: Meta Muse Glimmer 1.5（2026年12月18日公開と報道・30B密・Apache 2.0・約100万トークン・Artificial Analysis 40B未満で最高（50B未満とする記事も）・Meta API提供は報道で食い違い・Artificial Analysis/TestingCatalog/explainx検索要約のみ・公式で要確認）
@@ -264,8 +265,9 @@
 
 - 候補: Google Cloud Gemini Enterprise系エージェントの全世界展開（12月9日開始と報道・MarketingProfs要約のみ・要一次確認）／Search Console APIにAI Overviews等のデータ追加（要一次確認）
 
-- 候補: Mistral 5 Nano / Mistral 5 Flash（2026年12月17日・重みはHugging Face公開と報道・要一次確認）／ DeepSeek V4.1 Flash（2026年12月14日と報道・要一次確認）
+- 候補: DeepSeek V4.1 Flash（2026年12月14日と報道・要一次確認）
 
 - 候補: Lyria 4（Google DeepMind音楽生成・ステム編集/ジャンル変換・tech-noisy 2026-12-16付・要確認）
 - 候補: NVIDIA Nemotron 3.5 Decision（オープン決定モデル・要確認）
 - 候補: Ai2 MolmoWeb 2（4B/9B/27B・ビジュアルWebエージェント・nocode.mba 2026年12月・要確認）
+- 候補: Google Search Console API に生成AI関連の成績データ追加（2026年12月・要一次確認）／ WPP Media 生成AI検索広告予測（2026年$9.8B→2027年$22.9B・MarketingProfs 12/11要約・要確認）
