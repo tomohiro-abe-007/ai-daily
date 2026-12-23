@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-24: Ai2 MolmoWeb 2（2026年12月2日発表と報道・4B/9B/27B・画面（スクショ）だけで操作・Qwen3.5ベース（27Bは資料で差）・WebVoyager 94.2%/Online-Mind2Web 75.3%はAi2自己申告・GPUメモリは資料で食い違い・MarkTechPost/Let's Data Science/Neurohive検索要約のみ・公式で要確認）
 - 2026-12-23: Mistral 5 Nano / Flash（2026年12月17日プレビュー公開と報道・MoE・約100万トークン・独自ライセンス・TechCrunch/TNW/InfoWorld検索要約のみ・公式で要確認）
 - 2026-12-22: Ideogram 4.6 Dev（2026年12月9日公開と報道・9.3B・重みは年商100万ドル未満は事業利用可と報道・Precise Editは含まず・explainx/ai-tldr/FOSS Post検索要約のみ・公式で要確認）
 - 2026-12-21: Google Gemini Decision 2（2026年12月15日公開と報道・確率で答える決定専用モデル・Decision Index 79（Decision 1は約66）・$0.10入力/出力無料・レイテンシ約120〜170ms・順位は資料で食い違い・数値はGoogle発表・Google公式ブログ/Let's Data Science/FourWeekMBA検索要約のみ・公式で要確認）
@@ -269,5 +270,7 @@
 
 - 候補: Lyria 4（Google DeepMind音楽生成・ステム編集/ジャンル変換・tech-noisy 2026-12-16付・要確認）
 - 候補: NVIDIA Nemotron 3.5 Decision（オープン決定モデル・要確認）
-- 候補: Ai2 MolmoWeb 2（4B/9B/27B・ビジュアルWebエージェント・nocode.mba 2026年12月・要確認）
+- ~~Ai2 MolmoWeb 2~~ ← 2026-12-24 解説済み
 - 候補: Google Search Console API に生成AI関連の成績データ追加（2026年12月・要一次確認）／ WPP Media 生成AI検索広告予測（2026年$9.8B→2027年$22.9B・MarketingProfs 12/11要約・要確認）
+
+- 候補: OpenAI GPT-Live-1.2 / ChatGPT for Mac「Skydive」・NVIDIA Nemotron 3.5 Decision（2026年12月・まとめ記事のみ・要一次確認）
