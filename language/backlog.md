@@ -2,7 +2,8 @@
 
 ## 未解説テーマ（エバーグリーン）
 
-- 英語で部屋の修理を頼む(The boiler isn't working / There's a leak / Could you send someone?)── 12-23の契約書の次の生活ステップ
+- 英語の won't / wouldn't(物や人が「どうしても〜しない」)── 12-24の The door won't lock の発展
+- 英語の have/get + 物 + 過去分詞(get the boiler fixed=直してもらう)── 12-24の修理依頼の発展
 - スペイン語で部屋の修理を頼む(No funciona la caldera / Hay una fuga de agua / avería)── 英語の修理依頼回と対
 - 契約書・規則の助動詞 must/shall/may とスペイン語の deberá/podrá(未来形で書く義務・許可)── 12-23の発展
 - 英語の住所の書き方・読み方(flat number、street、postcode/ZIP code、英米の順番のちがい)── 12-21の英語部屋探しの続編、スペイン語住所回の逆向きブリッジ
@@ -330,3 +331,4 @@
 - 2026-12-11: スペイン語で体調を伝える(Me duele/Tengo fiebre/Estoy resfriado の3つの型、体の部位、¿Desde cuándo?、薬局 Necesito algo para…、当番薬局・112、constipado のニセの友だち)── 12-04の doler の発展
 - 2026-12-17: スペイン語で銀行口座を開く(Quería abrir una cuenta、IBAN 24文字の読み方、domiciliar el alquiler/la nómina、comisión、cuenta de pago básica)── 12-15の役所手続きの次の生活ステップ
 - 2026-12-22: スペイン語の賃貸契約書を読む(arrendador/arrendatario、duración・prórroga 5年/7年、desistimiento 6か月+30日前の preaviso、indemnización、devolución de la fianza 1か月)── 12-20の内見の次のステップ
+- 2026-12-24: 英語で部屋の修理を頼む(isn't working / There's a leak / is blocked / won't lock の4つの型、since と for、修理依頼メール、ガスのにおいの緊急電話)── 12-23の契約書の次の生活ステップ
