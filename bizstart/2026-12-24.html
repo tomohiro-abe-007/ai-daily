@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-24</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #a8472f 0%, #4a1a10 100%);">
+  <div class="meta">2026-12-24(木)・制度ニュース（12/14に法律が成立／8/13「基本方針」の記事からのアップデート）</div>
+  <h1>🍙 1人法人スタート 最新トピック 2026-12-24<br>食品の消費税1%が正式決定 ── 2027年4月スタート、定期便・通販は「12/31」が分かれ目</h1>
+  <div class="desc">8/13の記事では「まだ方針の段階」とお伝えしました。その後、2026年12月14日に<b>法律が成立</b>し、2027年4月から2年間、食べ物・飲み物の消費税が8%から1%になります。食品を売らない会社にも、お茶代や会計ソフトの設定で少しだけ関係があります。</div>
+  <div style="margin-top:10px"><span class="htag">#消費税1%</span><span class="htag">#飲食料品</span><span class="htag">#インボイス</span><span class="htag">#定期便</span><span class="htag">#通信販売</span><span class="htag">#簡易課税</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">飲食料品（お酒・外食を除く）の消費税率</div>
+    <div class="bv">8% → 1%</div>
+    <div class="bs">2027年（令和9年）4月1日 〜 2029年（令和11年）3月31日の<b>2年間だけ</b></div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">定期便・通販の<br>8%が残るかの分かれ目</div><div class="sv">12/31まで</div><div class="su">1/1より前の契約・条件提示か</div></div>
+    <div class="stat"><div class="sl">値札の特例が<br>使える期間</div><div class="sv">2/1〜5/31</div><div class="su">2027年</div></div>
+    <div class="stat"><div class="sl">スマートレジ補助金の<br>申請受付</div><div class="sv">1/15〜3/31</div><div class="su">2027年・要領で要確認</div></div>
+  </div>
+  <div class="info">👉 食品の<b>定期便・通販</b>をしている会社だけは、<b>年内に契約の確認</b>を。それ以外の会社は、年明けからの準備で大丈夫です。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🍱 ② 図で見る：4月から税率は「3種類」になる</div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>税率</th><th>対象</th><th>会社での例</th></tr></thead>
+    <tbody>
+      <tr><th>🍙 1%（新）</th><td>飲食料品（お酒・外食を除く）</td><td class="hi">来客用のお茶、差し入れのお菓子、持ち帰り弁当</td></tr>
+      <tr><th>📰 8%</th><td>週2回以上発行される新聞の定期購読</td><td>紙の新聞の定期購読（駅などで1部ずつ買うと10%）</td></tr>
+      <tr><th>🧾 10%</th><td>それ以外すべて</td><td>店内での食事、お酒、文房具、ソフト代、外注費</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>「8%がすべて1%になる」わけではありません。<b><span class="hl">新聞の定期購読は8%のまま</span></b>です。帳簿では「1%・8%・10%」を分けて記録します。</p>
+  <div class="info">🧩 <b>税率は「渡した日」で決まる</b>：3月に注文を受けた食品でも、4月1日以後に引き渡せば原則1%。反対に、3月31日までに仕入れた食品は、4月に売ったとしても<b>仕入れの税率は8%</b>です。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🔍 ③ あなたの会社はどのタイプ？</div>
+  <div class="matrix">
+    <div class="mx m"><div class="mh">💼 食品を売らない会社</div><div class="mb">コンサル・制作・ITなど。売上の税率は<b>10%のまま</b>。やることは、4月からのお茶代などを会計ソフトで1%に分けるだけ。</div></div>
+    <div class="mx k"><div class="mh">🛍️ 食品を売る会社</div><div class="mb">物販・ネットショップ・持ち帰り店など。請求書、レジ、値札、消費税の計算方法の<b>すべてを見直し</b>。</div></div>
+    <div class="mx t"><div class="mh">🍽️ 店内で食事を出す会社</div><div class="mb">売上は10%のまま、食材の仕入れは1%に。仕入れの支払いは減り、<b>あとで納める消費税が増えます</b>（④の図）。</div></div>
+    <div class="mx p"><div class="mh">📦 食品の定期便・通販</div><div class="mb">条件に当てはまると、4月以後に届ける分も<b>8%のまま</b>。年内に契約と販売条件を確認（⑤へ）。</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💰 ④ お金の動きを計算してみる</div>
+  <p><b>例1：来客用のお茶を税抜1万円分買う（食品を売らない会社）</b></p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>3月まで（8%）</th><th>4月から（1%）</th></tr></thead>
+    <tbody>
+      <tr><th>支払う額</th><td>10,800円</td><td>10,100円</td></tr>
+      <tr><th>納める消費税から引ける額</th><td>800円</td><td>100円</td></tr>
+      <tr><th>会社の実質負担</th><td>10,000円</td><td class="hi">10,000円（同じ）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>これは、実際に払った消費税を引いて計算する会社（<b>一般課税</b>）の場合です。消費税を納めない<b>免税事業者</b>などは引き算をしないので、税抜価格が同じなら支払いが減った700円分だけ負担が軽くなります。</p>
+  <p style="margin-top:14px"><b>例2：店内で食事を出す店（税抜の売上100万円・食材の仕入れ30万円、一般課税）</b></p>
+  <div class="flow">
+    <div class="fb"><span class="ic">🥬</span><b>仕入れの消費税</b>2万4,000円<br>↓<br>3,000円</div><div class="fa">→</div>
+    <div class="fb"><span class="ic">🧾</span><b>売上の消費税</b>10万円<br>（変わらない）</div><div class="fa">→</div>
+    <div class="fb me"><span class="ic">🏛️</span><b>あとで納める額</b>7万6,000円<br>↓<br><b>9万7,000円</b></div>
+  </div>
+  <div class="warn">⚠️ 仕入れ時の支払いが2万1,000円減り、納税が2万1,000円増える。<b>合計では同じ</b>ですが、先に手元に残るので使ってしまいがちです。差額は<b>納税用の口座</b>に分けておきましょう。</div>
+  <p style="font-size:0.8rem">※ どちらもしくみを見るための仮の計算です。税抜価格は変わらないものとし、食材以外の経費や端数は省いています。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📦 ⑤ 定期便・通販は「1月1日より前か」で変わる</div>
+  <p>食品を4月1日以後に届けても、次の条件に当てはまると<b>8%のまま</b>になるルールがあります。これを<b>経過措置（けいかそち：切り替え時期の特別ルール）</b>といいます。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th></th><th>🔁 定期便など（定期供給契約）</th><th>🛒 通信販売</th></tr></thead>
+    <tbody>
+      <tr><th>2026/12/31まで</th><td>契約を結んでいる</td><td>価格などの販売条件を示している</td></tr>
+      <tr><th>2027/3/31まで</th><td>代金を受け取っている</td><td>申し込みを受けている</td></tr>
+      <tr><th>4/1以後の引き渡し</th><td class="hi">8%のまま</td><td class="hi">示した条件どおりの販売なら8%のまま</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><b>1月1日以後</b>に結んだ定期便の契約は対象外。前払いでも後払いでも、4月以後に渡す分は1%。</li>
+    <li><span class="ck">✓</span>契約で<b>「4月1日以後は1%」</b>などと決めている場合も対象外で、1%になる。</li>
+    <li><span class="ck">✓</span>通販は、<b>いつ条件を示したかの証拠</b>（書類など）を残しておく必要がある。</li>
+    <li><span class="ck-bad">✗</span>2年後の終わりには、この特別ルールはない。2029年4月1日以後に渡す分は、契約日に関係なく8%。</li>
+  </ul>
+  <div class="info">💬 お客さまから「4月なのに、なぜ8%なの？」と聞かれやすいところです。対象になる契約が1件でもあれば、<b>先に説明文を用意</b>しておくと安心です。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧮 ⑥ 食品を売る会社だけの「届出の特例」</div>
+  <p>食品の売上が1%になると、売上で預かる消費税より、経費で払う消費税（10%）のほうが多くなることがあります。その差額が戻る（<b>還付：かんぷ</b>）のは、原則として<b>一般課税</b>で申告する会社だけ。そこで、計算方法を変えやすくする特例ができました。</p>
+  <div class="matrix">
+    <div class="mx m"><div class="mh">🅰️ いま免税事業者</div><div class="mb">4/1を含む課税期間（ふつうは事業年度）の<b>途中でも</b>「課税事業者選択届出書」を出せば、その期間から課税事業者になれます。参考事項欄に<b>「飲食料品特例」</b>と記入。</div></div>
+    <div class="mx k"><div class="mh">🅱️ いま簡易課税</div><div class="mb"><b>簡易課税</b>は売上から概算で納税額を出す方法。4/1を含む課税期間中に「簡易課税制度選択不適用届出書」を出せば（ここにも<b>「飲食料品特例」</b>と記入）、その期間から一般課税に変更でき、<b>「2年続けるルール」もかかりません</b>。</div></div>
+  </div>
+  <p>簡易課税を続ける場合は、1%の食品の売上について<b>売上の税額と同じ額を引ける</b>ので、その部分の納税はゼロ。ただし還付もありません。</p>
+  <div class="warn">⚠️ 免税から課税に変わると、毎年の申告が必要になり、すぐ元に戻せない場合もあります。「還付があるから得」と決めつけず、<b>届け出る前に税理士か税務署へ相談</b>しましょう。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">✅ ⑦ これからの5ステップ</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>12/31まで：契約を確認</b> ── 定期便・通販の契約日、代金の受け取り日、販売条件を示した日を一覧に（該当する会社だけ）</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>1月：ソフトの案内を読む</b> ── 会計・請求書・レジが「1%」に対応する日を確認</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">3</div><div class="f-text"><b>1/15〜：補助金を検討</b> ── デジタル化・AI導入補助金の「スマートレジ類型」「POSレジ類型」。ソフトの費用は1機能で最大50万円（補助率3/4、小規模事業者は4/5）、2機能以上で最大350万円（50万円を超える部分は2/3）</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>2/1〜5/31：値札を切り替え</b> ── 貼り替えが間に合わないとき、支払額を誤解させない掲示などをすれば、8%か1%の税込価格のどちらの表示も認められる</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num later">5</div><div class="f-text"><b>4/1〜：1%で請求・記帳</b> ── インボイス（税率と税額を書いた請求書）には「1%」とその税額を書く。ほかの記載項目は変わらない</div></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🤖 ⑧ 生成AIで「影響チェック表」をつくる</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は<span class="fill">（例）焼き菓子をネットで売る1人法人の社長</span>です。2027年4月1日から飲食料品の消費税が8%から1%になります。<br>
+    ・売っているもの：<span class="fill">（例）焼き菓子の単品、毎月の定期便</span><br>
+    ・よく買うもの：<span class="fill">（例）小麦粉、箱、送料、広告費</span><br>
+    ・使っているソフト：<span class="fill">（例）会計ソフト、ネットショップ</span><br>
+    「項目・3月までの税率・4月からの税率・やること・期限」の表にしてください。税率に迷うものは推測せず<b>「要確認」</b>とし、税理士に聞く質問文も3つ作ってください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span>AIに任せる：商品の仕分けの下書き、お客さまへのお知らせ文、質問づくり</li>
+    <li><span class="ck">✓</span>自分で確かめる：税率・期限・届出の要否（国税庁のQ&amp;Aで）</li>
+    <li><span class="ck-bad">✗</span>入力しない：お客さまの名前・住所・注文の明細など個人情報</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="sec-title">📌 ⑨ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span>法律が成立。食品の消費税は<b>2027年4月1日から2年間、1%</b>になる。</li>
+    <li><span class="n">2.</span>お酒・外食は10%、新聞の定期購読は8%のまま。<b>税率は3種類</b>になる。</li>
+    <li><span class="n">3.</span>食品の定期便・通販は、<b>12/31までの契約・条件提示か</b>を年内に確認。</li>
+    <li><span class="n">4.</span>店内で食事を出す会社は、<b>納める消費税が増える分</b>を先に取り分ける。</li>
+  </ul>
+  <div class="source">
+    <b>出典（公的機関。基準：2026年12月24日時点で公表されている案内）</b><br>
+    ・国税庁「消費税率引下げ特設サイト」（令和8年12月14日の法律成立・2年間の引下げ）：<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm">https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm</a><br>
+    ・国税庁「飲食料品に係る2年間の消費税率引下げに関するQ&amp;A」（令和8年9月・12月改訂。引き渡し日での判定、定期供給契約・通信販売、インボイス、簡易課税、価格表示）：<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf">https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf</a><br>
+    ・国税庁 パンフレット（届出の特例・「飲食料品特例」の記載）：<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_pamphlet.pdf">https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_pamphlet.pdf</a><br>
+    ・国税庁 リーフレット（対象品目と税率）：<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_leaflet.pdf">https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_leaflet.pdf</a><br>
+    ・国税庁 No.6102「消費税の軽減税率制度」（飲食料品・外食・新聞の範囲）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm</a><br>
+    ・内閣官房「飲食料品消費税率の臨時的な引下げ及び就業者負担軽減支援金の導入に関する大綱」（新聞は引下げの対象外、通信販売の申し込み時期。成立前の資料）：<a href="https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/pdf/sankou4.pdf">https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/pdf/sankou4.pdf</a><br>
+    ・中小機構「スマートレジ導入支援」（申請受付 2027/1/15〜3/31）：<a href="https://it-shien.smrj.go.jp/smartregistersystem/">https://it-shien.smrj.go.jp/smartregistersystem/</a>／J-Net21（1/15受付開始）：<a href="https://j-net21.smrj.go.jp/news/e4uma1000000cews.html">https://j-net21.smrj.go.jp/news/e4uma1000000cews.html</a>／ミラサポplus（公募要領の公開）：<a href="https://mirasapo-plus.go.jp/infomation/34502/">https://mirasapo-plus.go.jp/infomation/34502/</a><br>
+    <b>報道</b><br>
+    ・日本経済新聞「消費税減税法が成立、2年限定で食品1%に」：<a href="https://www.nikkei.com/article/DGXZQOUA141E60U6A211C2000000/">https://www.nikkei.com/article/DGXZQOUA141E60U6A211C2000000/</a><br>
+    ※公的機関のサイトへ直接接続できなかったため、上記ページの検索結果に表示された記載をもとにまとめています。原文の全体は確認できていません。とくに<b>経過措置の細かい条件、届出の期限、補助金の対象と金額</b>は、必ず最新の国税庁Q&amp;Aと公募要領でご確認ください。<br>
+    ・関連記事：<a href="2026-08-13.html">消費税1%の「基本方針」（8/13）</a>、<a href="2026-08-15.html">簡易課税制度の基礎（8/15）</a>、<a href="2026-12-23.html">年末年始に止まるオンライン手続き（12/23）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。扱う商品、契約の内容、消費税の計算方法、決算月など、会社の状況によって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、または税務署にご相談ください。本記事の税率・期限は、2026年（令和8年）12月14日に成立した法律にもとづく2027年（令和9年）4月〜2029年（令和11年）3月の取扱い、補助金は2026年度の公募内容で、いずれも2026年12月24日時点で確認できた情報にもとづいています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
