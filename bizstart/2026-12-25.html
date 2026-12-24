@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-25</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+
+  .hill { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; align-items:end; margin:16px 0 6px; }
+  .hb { text-align:center; font-size:0.7rem; line-height:1.45; color:#555; }
+  .hb .bar { border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:700; font-size:0.78rem; color:white; background:#1e7a5a; }
+  .hb .zero { background:#ddd; color:#777; height:28px; }
+  .hb .low { height:46px; background:#7fb79f; }
+  .hb .up { height:130px; background:linear-gradient(to bottom right, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .top { height:130px; }
+  .hb .down { height:130px; background:linear-gradient(to bottom left, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .cap { min-height:78px; border-top:3px solid #2a4d7a; padding-top:5px; }
+  .hb .cap b { display:block; color:#2a4d7a; font-size:0.74rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #1e6a5a 0%, #0c332b 100%);">
+  <div class="meta">2026-12-25(金)・制度ニュース（12/14に法律が成立・きのうの「消費税1%」と同じ法律）</div>
+  <h1>🎁 1人法人スタート 最新トピック 2026-12-25<br>新しい給付「就業者負担軽減支援金」── 1人社長ももらえる？ カギは2026年の役員報酬</h1>
+  <div class="desc">働く人の税金と社会保険料の負担を軽くするため、2027年度から年1回の給付が始まります。会社ではなく<b>社長個人</b>が受け取るお金です。金額はまだ政府の検討案ですが、判定に使うのは<b>もうすぐ終わる2026年の所得</b>。今わかっていることと、準備を整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#就業者負担軽減支援金</span><span class="htag">#役員報酬</span><span class="htag">#公金受取口座</span><span class="htag">#2027年度</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">2027・2028年度の支援額（政府の検討案・1人あたり年額）</div>
+    <div class="bv">最大 2.5万円程度</div>
+    <div class="bs">＋ 16歳未満の子1人につき 0.5万円程度<br><b>※正式な金額と条件は、これから政令（政府が決める細かいルール）で決まります</b></div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">判定に使う所得<br>（2027年度分）</div><div class="sv">2026年分</div><div class="su">1月〜12月</div></div>
+    <div class="stat"><div class="sl">住所を見る日<br>（基準日）</div><div class="sv">1月1日</div><div class="su">2027年</div></div>
+    <div class="stat"><div class="sl">制度の<br>スタート</div><div class="sv">4月1日</div><div class="su">2027年</div></div>
+  </div>
+  <div class="info">👉 役員報酬は税金の分類では<b>給与所得</b>。給与所得はこの制度の対象になる所得なので、<b>1人社長も条件に合えば対象になりうる</b>と考えられます。ただし、役員の扱いをはっきり書いた公的な説明は、まだ見つけられていません。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🚦 ② もらえる人の「4つの関門」</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>働いて得た所得が、一定額を超える</b> ── 対象は給与・事業・業務の雑所得（副業など）</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>合計所得が、一定額以下</b> ── 家賃収入など、ほかの所得も合わせて見る</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>税・社会保険料を、一定額を超えて負担している</b> ── 受け取った年金は差し引いて計算。検討案の目安は年1万円</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num later">4</div><div class="f-text"><b>配偶者の合計所得が、一定額以下</b> ── 2027・2028年度の分では<b>見ない</b>（2029年度から）</div></div>
+  <div class="info">🧍 世帯ではなく<b>1人ずつ</b>判定します。社長と、会社で働く配偶者は、それぞれ別に見ます。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">⛰️ ③ 図で見る：金額は「山の形」</div>
+  <p>全員が同じ額ではありません。給与収入（引かれる前の年額）が増えると支援額も増え、あるところから減っていきます。</p>
+  <div class="hill">
+    <div class="hb"><div class="bar zero">0円</div><div class="cap"><b>56万円まで</b>対象外</div></div>
+    <div class="hb"><div class="bar low">0.5万</div><div class="cap"><b>56万〜119万</b>定額</div></div>
+    <div class="hb"><div class="bar up">増える</div><div class="cap"><b>119万〜169万</b>だんだん増</div></div>
+    <div class="hb"><div class="bar top">2.5万</div><div class="cap"><b>169万〜280万</b>いちばん多い</div></div>
+    <div class="hb"><div class="bar down">減る</div><div class="cap"><b>280万〜480万</b>だんだん減</div></div>
+  </div>
+  <p style="font-size:0.8rem">※ 給与だけの人の目安。金額はすべて「程度」で、決定した額ではありません。横幅は実際の比率と異なります。</p>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span><b>480万円を超えると対象外</b>。16歳未満の子を2人扶養する人は560万円程度まで。</span></li>
+    <li><span class="ck">✓</span><span><b>112万〜169万円</b>の人には上乗せの案がある。社会保険料を年13万円ほど払っていれば、合計2.5万円程度になる。</span></li>
+    <li><span class="ck">✓</span><span><b>2029年度からの本格実施</b>では、基本額10万円程度、子1人4万円程度とする方向。</span></li>
+  </ul>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">💴 ④ 役員報酬の「月額」にすると？</div>
+  <p>1年間ずっと同じ月額で、ほかに所得がない社長の目安です。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>役員報酬の月額</th><th>年額</th><th>支援額の目安（検討案）</th></tr></thead>
+    <tbody>
+      <tr><th>0円</th><td>0円</td><td>対象外（働いた所得がない）</td></tr>
+      <tr><th>6万円</th><td>72万円</td><td>0.5万円程度</td></tr>
+      <tr><th>15万円</th><td>180万円</td><td class="hi">2.5万円程度</td></tr>
+      <tr><th>20万円</th><td>240万円</td><td class="hi">2.5万円程度</td></tr>
+      <tr><th>30万円</th><td>360万円</td><td>2.5万円より少ない（減っていく区間）</td></tr>
+      <tr><th>45万円</th><td>540万円</td><td>対象外（子の扶養で変わる場合あり）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.8rem">※ 検討案の目安に当てはめた仮の例です。②の3つ目（税・社会保険料の負担）も満たす前提で、子どもの加算は入れていません。</p>
+  <div class="warn">⚠️ <b>給付をねらって役員報酬を変えるのは、おすすめしません。</b>判定に使う2026年はもう終わりです。役員報酬を期の途中で動かすと、会社の経費（損金）にできない部分が出ることもあります。最大2.5万円程度の給付より、<b>生活費・社会保険料・会社の資金繰り</b>から決めるのが先です。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🔍 ⑤ 1人社長が迷いやすい4つの場面</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">🌱 2026年の途中で会社をつくった</div><div class="mb">個人事業のもうけ（事業所得）も、会社からの役員報酬（給与所得）も、どちらも「働いた所得」。<b>確定申告で両方を正しく申告</b>しましょう。</div></div>
+    <div class="mx m"><div class="mh">🗓️ 2027年に会社をつくる</div><div class="mb">2027年度分で見るのは<b>2026年の所得</b>。会社員や個人事業主だったときの所得で判定されます。</div></div>
+    <div class="mx t"><div class="mh">🏠 会社から家賃ももらっている</div><div class="mb">家賃は「働いた所得」ではありませんが、<b>合計所得には入ります</b>。報酬が低くても、合計で上限を超えることがあります。</div></div>
+    <div class="mx p"><div class="mh">🚚 年末年始に引っ越す</div><div class="mb">手続き先は<b>2027年1月1日に住所がある市区町村</b>。案内を受け取れるよう、住民票の届け出と郵便の転送を忘れずに。</div></div>
+  </div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📮 ⑥ お金が届くまでの流れ</div>
+  <div class="flow">
+    <div class="fb me"><span class="ic">🧾</span><b>所得が決まる</b>年末調整<br>確定申告</div><div class="fa">→</div>
+    <div class="fb"><span class="ic">🏛️</span><b>市区町村が確認</b>1/1の住所地</div><div class="fa">→</div>
+    <div class="fb"><span class="ic">✉️</span><b>通知・申請</b>時期は自治体で異なる</div><div class="fa">→</div>
+    <div class="fb"><span class="ic">💰</span><b>年1回の振込</b>認定から2か月以内</div>
+  </div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>公金受取口座は？</th><th>手続き</th></tr></thead>
+    <tbody>
+      <tr><th>✅ 登録あり</th><td class="hi">市区町村が確認できれば、<b>申請なし</b>で受け取れるしくみ</td></tr>
+      <tr><th>❌ 登録なし</th><td>市区町村に<b>自分で申請</b>する（期限は政令で決まる）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>公金受取口座</b>とは、国や市区町村からの給付を受け取るために登録しておく口座のこと。登録できるのは<b><span class="hlg">本人名義の口座を1人1つだけ</span></b>で、社長個人の口座を使います。最初の支給は「2027年秋ごろ」との解説がありますが、正式な時期は未定です。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🧮 ⑦ 会社の帳簿はどうする？</div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span><b>会社の売上でも収入でもない</b>。社長個人のお金なので、個人口座で受け取れば会社の記帳は不要。</span></li>
+    <li><span class="ck">✓</span><span><b>税金はかからない</b>と法律で決められている。原則として差し押さえもできない。</span></li>
+    <li><span class="ck">✓</span><span>そのお金を会社に入れたら<b>「役員借入金」</b>（会社が社長から借りたお金）として記帳する。</span></li>
+    <li><span class="ck-bad">✗</span><span>会社が支援金を立て替えて払ったり、役員報酬から差し引いたりする必要はない。</span></li>
+  </ul>
+</div>
+
+<div class="card red">
+  <div class="sec-title">✅ ⑧ いまからの4ステップ</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>年内：2026年の役員報酬の合計を確認</b> ── 年末調整の結果や源泉徴収票の「支払金額」を見る</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>年末年始：公金受取口座を確認</b> ── マイナポータル（国のオンライン窓口）で登録の有無と、口座が今も使えるかを見る</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>2/1(月)まで：給与支払報告書を提出</b> ── 会社が市区町村へ「給料をいくら払ったか」を知らせる書類。自分1人分でも忘れずに</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num later">4</div><div class="f-text"><b>3/15(月)まで：必要な人は確定申告</b> ── 個人事業や家賃など、ほかの所得がある人。その後は市区町村の案内を待つ</div></div>
+  <div class="warn">🚨 新しい給付が始まるときは、<b>にせの電話やメール</b>にも注意。暗証番号を聞かれたり、ATMの操作や手数料の振り込みを求められたりしたら、応じずに市区町村か警察（#9110）へ相談を。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🤖 ⑨ 生成AIで「自分用の確認メモ」をつくる</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は1人法人の社長です。就業者負担軽減支援金の2027年度分について、確認メモを作ってください。<br>
+    ・2026年の役員報酬の合計：<span class="fill">（例）約240万円</span><br>
+    ・ほかの所得：<span class="fill">（例）会社に貸している部屋の家賃</span><br>
+    ・16歳未満の扶養の子：<span class="fill">（例）1人</span><br>
+    ・公金受取口座：<span class="fill">（例）登録したか覚えていない</span><br>
+    下に貼る<b>公式サイトの説明文だけ</b>を根拠に、「決まっていること／まだ検討中のこと／自分が確認すること」の3つに分けてください。書かれていないことは推測せず<b>「不明」</b>とし、コールセンターへの質問文を3つ作ってください。<br>
+    <span class="fill">（ここに公式サイトの文章を貼る）</span>
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span>金額が正式に決まったら、新しい説明文を貼ってもう一度つくり直す</span></li>
+    <li><span class="ck-bad">✗</span><span>マイナンバー、口座番号、家族の名前は入力しない</span></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="sec-title">📌 ⑩ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>2027年度から年1回の新しい給付。検討案では<b>最大2.5万円程度＋子の加算</b>。</span></li>
+    <li><span class="n">2.</span><span>役員報酬は給与所得なので、1人社長も<b>対象になりうる</b>。報酬0円で、ほかに働いた所得もなければ対象外。</span></li>
+    <li><span class="n">3.</span><span>見るのは<b>2026年の所得</b>と<b>2027年1月1日の住所</b>。</span></li>
+    <li><span class="n">4.</span><span>今できる準備は、<b>公金受取口座の確認</b>と、<b>所得の正しい申告</b>。</span></li>
+  </ul>
+  <div class="info">☎️ <b>制度の相談先</b>：就業者負担軽減支援金制度コールセンター <b>0120-955-366</b>（平日9時〜17時。土日祝・年末年始を除く）</div>
+  <div class="source">
+    <b>出典（公的機関。基準：2026年12月25日時点で公表されている案内）</b><br>
+    ・内閣府「就業者負担軽減支援金」特設サイト（制度の概要・対象になる所得）：<a href="https://futankeigen-shienkin.go.jp/about.html">https://futankeigen-shienkin.go.jp/about.html</a>／相談窓口：<a href="https://futankeigen-shienkin.go.jp/consultation.html">https://futankeigen-shienkin.go.jp/consultation.html</a><br>
+    ・内閣官房 法律の本文：<a href="https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/pdf/sankou17.pdf">https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/pdf/sankou17.pdf</a>／法律案要綱（認定・支払い・税金がかからないこと・差し押さえの禁止）：<a href="https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/pdf/sankou16.pdf">https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/pdf/sankou16.pdf</a><br>
+    ・内閣官房「就業者負担軽減支援金に関する国会審議の状況等」（令和8年12月9日。2.5万円程度などの検討案）：<a href="https://www.cas.go.jp/jp/seisaku/kokuminkaigi/contents/20261209/01_siryou1.pdf">https://www.cas.go.jp/jp/seisaku/kokuminkaigi/contents/20261209/01_siryou1.pdf</a><br>
+    ・内閣官房「就業者負担軽減支援金の執行について」（令和8年11月16日。計算のしかた・通知の時期）：<a href="https://www.cas.go.jp/jp/seisaku/kokuminkaigi/contents/20261116/13_siryou13.pdf">https://www.cas.go.jp/jp/seisaku/kokuminkaigi/contents/20261116/13_siryou13.pdf</a><br>
+    ・国税庁 No.1400「給与所得」（役員の報酬も給与所得。令和8年4月1日現在の法令等）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1400.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1400.htm</a><br>
+    ・国税庁 No.5211「役員に対する給与」：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5211.htm</a><br>
+    ・デジタル庁「公金受取口座登録制度」（本人名義・1人1口座）：<a href="https://www.digital.go.jp/en/policies/account_registration">https://www.digital.go.jp/en/policies/account_registration</a><br>
+    <b>報道・民間の解説（給与収入の区切り、2026年の所得で判定すること、支給時期の見通し）</b><br>
+    ・LIMO：<a href="https://limo.media/articles/-/152498">https://limo.media/articles/-/152498</a>／<a href="https://limo.media/articles/-/152153">https://limo.media/articles/-/152153</a><br>
+    ・補助金ポータル：<a href="https://hojyokin-portal.jp/columns/shugyosha_futan_keigen">https://hojyokin-portal.jp/columns/shugyosha_futan_keigen</a><br>
+    ※上記のサイトへ直接接続できなかったため、検索結果に表示された記載をもとにまとめています。原文の全体は確認できていません。とくに<b>金額、所得の区切り、役員の扱い、申請期限</b>は、政令が出たあとに特設サイトかお住まいの市区町村で必ずご確認ください。<br>
+    ・関連記事：<a href="2026-12-24.html">食品の消費税1%（12/24）</a>、<a href="2026-12-23.html">年末年始に止まるオンライン手続き（12/23）</a>、<a href="2026-12-11.html">自宅の一部を会社に貸すときの家賃（12/11）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。役員報酬の額、ほかの所得、家族構成、会社の状況などによって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家、またはお住まいの市区町村にご相談ください。本記事の支援額と所得の目安は、2027・2028年度（令和9・10年度）分について2026年12月25日時点で確認できた<b>政府の検討案</b>であり、決定した内容ではありません。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
