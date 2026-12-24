@@ -2,9 +2,11 @@
 
 ## 未解説テーマ（エバーグリーン）
 
+- スペインの賃貸ルール2026年改正で契約書の読み方はどう変わる?(RDL 29/2026: 途中解約の違約金なし、修理の15日ルール、契約延長)── 12-22・12-25の更新回、最新の公式条文を要確認
+- スペイン語の「うっかりの se」(Se me ha caído / Se me ha olvidado / Se me han perdido las llaves)── 12-25の Se me ha roto の発展
+- スペイン語の過去分詞の不規則形(roto/abierto/hecho/puesto/escrito/visto)── 12-25の roto の発展
 - 英語の won't / wouldn't(物や人が「どうしても〜しない」)── 12-24の The door won't lock の発展
 - 英語の have/get + 物 + 過去分詞(get the boiler fixed=直してもらう)── 12-24の修理依頼の発展
-- スペイン語で部屋の修理を頼む(No funciona la caldera / Hay una fuga de agua / avería)── 英語の修理依頼回と対
 - 契約書・規則の助動詞 must/shall/may とスペイン語の deberá/podrá(未来形で書く義務・許可)── 12-23の発展
 - 英語の住所の書き方・読み方(flat number、street、postcode/ZIP code、英米の順番のちがい)── 12-21の英語部屋探しの続編、スペイン語住所回の逆向きブリッジ
 
@@ -121,6 +123,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-25: スペイン語で部屋の修理を頼む(何が→いつから→お願い、No funciona/Hay una fuga/está atascado/Se ha roto の4型、He roto・Se ha roto・Se me ha roto の違い、caldera/grifo/gotera/enchufe/persiana/cerradura、fontanero/electricista/cerrajero/técnico、avería、desde と desde hace、llevamos dos días sin〜、entre las ~ y las ~、修理依頼メール・burofax、LAU21条と RDL 29/2026 の15日ルール、12-22の違約金の訂正、Huele a gas→外から112)── 12-24の英語版と対
 - 2026-12-23: 英語の賃貸契約書を読む(landlord/tenant・lessor/lessee(-or/-ee)、tenancy agreement(英)/lease(米)、4つの柱 Parties/Term/Rent & deposit/Notice、must・shall/must not/may の読み分け、without written consent、fixed term/periodic/month-to-month/break clause、イングランド2026-05-01から多くが assured periodic tenancy・借り主の予告2か月、give notice の定型文、inventory、fair wear and tear と damage、返金は金額合意から10日、How much notice do I have to give? = ¿Con cuánta antelación tengo que avisar?)── 12-22のスペイン語版と対
 - 2026-12-21: 英語で部屋探し・内見の質問(流れ listing→Is it still available?→viewing(米showing)→tenancy agreement(米lease)、flat/apartment・mansion=豪邸・tenant/landlord/letting agent、To let/For rent、2 bed=寝室数、first floor(英)=日本の2階、pcm/pw と ×52÷12、deposit上限5週分(£5万未満)/holding deposit 1週分(Tenant Fees Act 2019・イングランド)、TDP 30日以内(英・ウェールズ)、2026-05-01の制度変更に注意、3つの型 Is there a~?/Is it~?/How much is~?、チェックリスト10問、I'll think about it and get back to you、スペイン語 ¿Hay~?/¿Está~?/¿Cuánto es~? との対応、deposit≠depósito)── 12-20のスペイン語版と対
 - 2026-12-20: スペイン語で部屋探し・内見の質問(流れ4ステップ anuncio→¿Sigue disponible?→visita→contrato、piso=一室・Se alquila、広告語 habitación=寝室数/amueblado/ascensor/exterior・interior/m²/gastos de comunidad、3.º=tercero(bajo=0)、お金 alquiler/fianza=1か月分(LAU36条)/garantía adicional 上限2か月分(多くの契約)/住まいの仲介手数料・契約作成費は貸し主負担(Ley 12/2023)、質問の3型 ¿Hay+名詞?(冠詞なし)/¿Está+形容詞?/¿Cuánto es+名詞?、内見チェックリスト10問(¿Se puede empadronar aquí?)、Me lo pienso y le digo algo、英語 flat/rent/deposit/furnished/viewing との対応)── 11-18の住所・階、12-15〜19の生活手続きの続編
