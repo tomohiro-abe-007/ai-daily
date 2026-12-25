@@ -2,6 +2,7 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-26: Google DeepMind Lyria 4（2026年12月15日公開と報道・タイムスタンプ付き設計図・ステム/セクション編集・音声リファレンス・歌詞翻訳・約45秒〜5分・SynthID・Flow Music/Geminiアプリ/Gemini API段階提供・Google公式ブログは検索結果のみで本文未読・公式で要確認）
 - 2026-12-25: Claude Opus 5.6 / Sonnet 5.6（2026年12月21日公開と報道・API $4/$20・$2/$10据え置き・Sonnet 5.6は無料の標準モデル・thinking常時オン・FrontierCode 2.0の数字は自己申告・公式changelog/Constellation/Tech Times/DataCamp検索要約のみ・公式で要確認）
 - 2026-12-24: Ai2 MolmoWeb 2（2026年12月2日発表と報道・4B/9B/27B・画面（スクショ）だけで操作・Qwen3.5ベース（27Bは資料で差）・WebVoyager 94.2%/Online-Mind2Web 75.3%はAi2自己申告・GPUメモリは資料で食い違い・MarkTechPost/Let's Data Science/Neurohive検索要約のみ・公式で要確認）
 - 2026-12-23: Mistral 5 Nano / Flash（2026年12月17日プレビュー公開と報道・MoE・約100万トークン・独自ライセンス・TechCrunch/TNW/InfoWorld検索要約のみ・公式で要確認）
@@ -209,7 +210,7 @@
 
 ## 未解説の候補トピック（今後の参考）
 
-- 候補: Meta Muse Video 2 / Muse Image 2（音声つき動画生成・2026年12月・要一次確認）／ Google DeepMind Lyria 4（音楽生成・ステム編集・要一次確認）
+- 候補: Meta Muse Video 2 / Muse Image 2（音声つき動画生成・2026年12月・要一次確認）／ Google DeepMind Lyria 4（※12/26解説済み・音楽生成・ステム編集・要一次確認）
 
 - 候補: Anthropic Claude Duet 研究プレビュー終了・150カ国以上で正式提供／Claude Tag（Slack向け）正式版（2026年12月中旬と報道・まとめ記事のみ・要一次確認）／ Google DeepMind Gemini Transcribe 1（音声認識専用・要一次確認）
 
