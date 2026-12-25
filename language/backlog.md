@@ -6,7 +6,9 @@
 - スペイン語の「うっかりの se」(Se me ha caído / Se me ha olvidado / Se me han perdido las llaves)── 12-25の Se me ha roto の発展
 - スペイン語の過去分詞の不規則形(roto/abierto/hecho/puesto/escrito/visto)── 12-25の roto の発展
 - 英語の won't / wouldn't(物や人が「どうしても〜しない」)── 12-24の The door won't lock の発展
-- 英語の have/get + 物 + 過去分詞(get the boiler fixed=直してもらう)── 12-24の修理依頼の発展
+- 英語の have + 人 + 原形 / get + 人 + to + 原形(have the plumber check it / get him to come=人に〜してもらう)── 12-26の発展
+- スペイン語で美容院に行く(Quería cortarme el pelo / solo las puntas / más corto / ¿Tiene hora?)── 12-26の Me he cortado el pelo の発展
+- 英語の不規則な過去分詞を形のグループで覚える(cut-cut-cut / steal-stole-stolen / take-took-taken)── 12-26の発展
 - 契約書・規則の助動詞 must/shall/may とスペイン語の deberá/podrá(未来形で書く義務・許可)── 12-23の発展
 - 英語の住所の書き方・読み方(flat number、street、postcode/ZIP code、英米の順番のちがい)── 12-21の英語部屋探しの続編、スペイン語住所回の逆向きブリッジ
 
@@ -123,6 +125,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-26: 英語で「やってもらった」を言う(I cut my hair と I had my hair cut、have/get + 物 + 過去分詞、have と get の文体差、時制は have だけ動く、I have fixed it との語順の差、くらしの表現8つ、スマホ修理の会話、被害の I had my bike stolen、スペイン語 Me he cortado el pelo / llevar a arreglar / mandar arreglar)── 12-24・12-25の修理依頼の続編
 - 2026-12-25: スペイン語で部屋の修理を頼む(何が→いつから→お願い、No funciona/Hay una fuga/está atascado/Se ha roto の4型、He roto・Se ha roto・Se me ha roto の違い、caldera/grifo/gotera/enchufe/persiana/cerradura、fontanero/electricista/cerrajero/técnico、avería、desde と desde hace、llevamos dos días sin〜、entre las ~ y las ~、修理依頼メール・burofax、LAU21条と RDL 29/2026 の15日ルール、12-22の違約金の訂正、Huele a gas→外から112)── 12-24の英語版と対
 - 2026-12-23: 英語の賃貸契約書を読む(landlord/tenant・lessor/lessee(-or/-ee)、tenancy agreement(英)/lease(米)、4つの柱 Parties/Term/Rent & deposit/Notice、must・shall/must not/may の読み分け、without written consent、fixed term/periodic/month-to-month/break clause、イングランド2026-05-01から多くが assured periodic tenancy・借り主の予告2か月、give notice の定型文、inventory、fair wear and tear と damage、返金は金額合意から10日、How much notice do I have to give? = ¿Con cuánta antelación tengo que avisar?)── 12-22のスペイン語版と対
 - 2026-12-21: 英語で部屋探し・内見の質問(流れ listing→Is it still available?→viewing(米showing)→tenancy agreement(米lease)、flat/apartment・mansion=豪邸・tenant/landlord/letting agent、To let/For rent、2 bed=寝室数、first floor(英)=日本の2階、pcm/pw と ×52÷12、deposit上限5週分(£5万未満)/holding deposit 1週分(Tenant Fees Act 2019・イングランド)、TDP 30日以内(英・ウェールズ)、2026-05-01の制度変更に注意、3つの型 Is there a~?/Is it~?/How much is~?、チェックリスト10問、I'll think about it and get back to you、スペイン語 ¿Hay~?/¿Está~?/¿Cuánto es~? との対応、deposit≠depósito)── 12-20のスペイン語版と対
