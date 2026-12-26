@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-27</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+
+  .hill { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; align-items:end; margin:16px 0 6px; }
+  .hb { text-align:center; font-size:0.7rem; line-height:1.45; color:#555; }
+  .hb .bar { border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:700; font-size:0.78rem; color:white; background:#1e7a5a; }
+  .hb .zero { background:#ddd; color:#777; height:28px; }
+  .hb .low { height:46px; background:#7fb79f; }
+  .hb .up { height:130px; background:linear-gradient(to bottom right, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .top { height:130px; }
+  .hb .down { height:130px; background:linear-gradient(to bottom left, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .cap { min-height:78px; border-top:3px solid #2a4d7a; padding-top:5px; }
+  .hb .cap b { display:block; color:#2a4d7a; font-size:0.74rem; }
+  @media (max-width: 540px) { table.cmp { font-size:0.78rem; } table.cmp tbody th { white-space:normal; width:27%; } table.cmp th, table.cmp td { padding:8px 7px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #1e5a7a 0%, #0f2c40 100%);">
+  <div class="meta">2026-12-27(日)・社会保険ニュース（12/21決定）</div>
+  <h1>🏥 1人法人スタート 最新トピック 2026-12-27<br>来年度の健康保険料率は平均9.9%で据え置き ── でも「自分の県」は1月下旬まで未定</h1>
+  <div class="desc">中小企業の多くが入る健康保険「<b>協会けんぽ</b>」が、2027年度（令和9年度）の保険料率を今年度と同じ平均9.9%にすると決めました。「変わらないなら安心」と思いがちですが、<b>変わるかもしれない部品</b>がいくつか残っています。社長1人の会社で、毎月いくら払い、いつ何を確認すればよいかをまとめます。</div>
+  <div style="margin-top:10px"><span class="htag">#社会保険料</span><span class="htag">#協会けんぽ</span><span class="htag">#令和9年度</span><span class="htag">#役員報酬</span><span class="htag">#資金繰り</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">2027年度の健康保険料率（協会けんぽ・全国平均）</div>
+    <div class="bv">9.9% → 9.9%</div>
+    <div class="bs">据え置き。会社と本人で半分ずつ払います<br><b>ただし「全国平均」の話。実際に使うのは都道府県ごとの率</b></div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">平均の率が決まった日</div><div class="sv">12月21日</div><div class="su">2026年・運営委員会</div></div>
+    <div class="stat now"><div class="sl">都道府県の率が決まる予定</div><div class="sv">1月26日</div><div class="su">2027年・予定</div></div>
+    <div class="stat"><div class="sl">新しい率が始まるのは</div><div class="sv">3月分から</div><div class="su">例年どおりなら4月末納付</div></div>
+  </div>
+  <div class="info">📖 <b>保険料率</b>とは、報酬に対して何%の保険料がかかるかを示す割合のこと。今年度（2026年度）は、34年ぶりの引き下げで10.0%から9.9%になりました。来年度はその水準を続けます。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🧩 ② 社会保険料は「5つの部品」でできている</div>
+  <p>据え置きが決まったのは、5つのうち1つの「平均」だけです。残りを信号の色で整理しました。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>部品</th><th>今年度（2026年度）</th><th>来年度（2027年度）</th></tr></thead>
+    <tbody>
+      <tr><th>🏥 健康保険</th><td>平均9.9%<br>（東京は9.85%）</td><td class="hi">🟡 平均は9.9%で決定<br>都道府県の率は1月下旬の予定</td></tr>
+      <tr><th>👵 介護保険<br>（40〜64歳）</th><td>1.62%（全国同じ）</td><td>🔴 確認できず。発表待ち</td></tr>
+      <tr><th>👶 子ども・子育て支援金</th><td>0.23%（全国同じ）</td><td>🔴 上がる見込み<br>（くわしくは④）</td></tr>
+      <tr><th>🧓 厚生年金</th><td>18.3%（全国同じ）</td><td>🟢 18.3%のまま<br>（2017年9月から固定）</td></tr>
+      <tr><th>🏢 子ども・子育て拠出金</th><td>0.36%（<b>会社だけ</b>が払う）</td><td>🔴 確認できず。発表待ち</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warn">👀 <b>名前がそっくりな2つに注意。</b>「支援金」は会社と本人で半分ずつ、「拠出金」は会社が全額払います。どちらも毎月の納付額に入っています。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧮 ③ 社長1人の会社は、毎月いくら払う？</div>
+  <p>今年度の東京の率で計算しました。社長1人の会社では、<b><span class="hlo">会社の分も本人の分も、出どころは同じ会社の売上</span></b>。だから「合計」で見るのがコツです。</p>
+  <div class="flow">
+    <div class="fb"><span class="ic">👤</span><b>本人の分</b>45,000円<br>報酬から引く</div><div class="fa">＋</div>
+    <div class="fb"><span class="ic">🏢</span><b>会社の分</b>45,000円<br>会社が上乗せ</div><div class="fa">＋</div>
+    <div class="fb"><span class="ic">👶</span><b>拠出金</b>1,080円<br>会社だけ</div><div class="fa">＝</div>
+    <div class="fb me"><span class="ic">💴</span><b>毎月の納付</b>91,080円<br>翌月末までに払う</div>
+  </div>
+  <p style="font-size:0.8rem">▲ 役員報酬が月30万円、40〜64歳の社長の例</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>役員報酬（月）</th><th>40歳未満</th><th>40〜64歳</th><th>40〜64歳の1年分</th></tr></thead>
+    <tbody>
+      <tr><th>20万円</th><td>57,480円</td><td>60,720円</td><td>約73万円</td></tr>
+      <tr><th>30万円</th><td>86,220円</td><td class="hi">91,080円</td><td class="hi">約109万円</td></tr>
+      <tr><th>50万円</th><td>143,700円</td><td>151,800円</td><td>約182万円</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.8rem">※ 金額は、会社の分＋本人の分＋拠出金の合計です。<b>標準報酬月額</b>（保険料を計算するために区切った報酬の段階）が、報酬と同じ20万・30万・50万円になる場合の計算。賞与なし。実際の額は保険料額表で確認してください。</p>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📈 ④ 「支援金」はどれくらい増えそう？</div>
+  <p><b>子ども・子育て支援金</b>は、児童手当などの財源として2026年4月分から始まったものです。国が集める総額の目安が毎年増えるため、率も上がっていく見込みです。</p>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">2026年度</div><div class="sv">約6,000億円</div><div class="su">率は0.23%</div></div>
+    <div class="stat now"><div class="sl">2027年度</div><div class="sv">約8,000億円</div><div class="su">率は公式の確認待ち</div></div>
+    <div class="stat"><div class="sl">2028年度</div><div class="sv">約1兆円</div><div class="su">率は未定</div></div>
+  </div>
+  <div class="warn">❓ <b>「0.29%」という数字について。</b>ある個人の解説サイトは「12月25日にこども家庭庁が0.29%と示した」と書いています。ただ、<b>公式の資料では確認できていません</b>。給与計算の設定には、まだ使わないでください。</div>
+  <p>金額の感覚をつかむため、<b>もし0.29%になったら</b>どうなるかだけ試算します。</p>
+  <div class="matrix">
+    <div class="mx t"><div class="mh">👶 支援金が0.23% → 0.29%なら</div><div class="mb">月30万円の社長で、会社と本人の合計が<br><b style="font-size:1.15rem;color:#c8884a">月180円</b> 増える（年2,160円）</div></div>
+    <div class="mx m"><div class="mh">🗾 県の率が0.1ポイント動くと</div><div class="mb">月30万円の社長で、会社と本人の合計が<br><b style="font-size:1.15rem;color:#1e5a7a">月300円</b> 動く（年3,600円）</div></div>
+  </div>
+  <p>1つずつは小さな額です。<b>あわてて役員報酬を変えるほどの話ではなく</b>、計算をまちがえないことのほうが大切です。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗾 ⑤ 「平均は据え置き」でも、県の率は動く</div>
+  <p>協会けんぽの率は、都道府県ごとの医療費などをもとに決まります。今年度も、こんなに差があります。</p>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">新潟県</div><div class="sv">9.21%</div><div class="su">2026年度</div></div>
+    <div class="stat now"><div class="sl">東京都</div><div class="sv">9.85%</div><div class="su">前年度は9.91%</div></div>
+    <div class="stat"><div class="sl">徳島県</div><div class="sv">10.24%</div><div class="su">2026年度</div></div>
+  </div>
+  <div class="info">📍 見るのは<b>会社が加入している支部（都道府県）の率</b>です。社長の自宅が別の県にあっても、ふつうは会社の側で決まります。健康保険組合など、協会けんぽ以外に入っている会社は、それぞれの案内を見てください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📅 ⑥ いつ、何が切り替わる？</div>
+  <p>ややこしいのは、<b>部品によって1か月ずれる</b>こと。今年度と同じ流れなら、次のようになります。</p>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>1月26日（予定）</b> ── 都道府県ごとの健康保険料率が決まる。その後、国の認可へ</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>2月〜3月ごろ</b> ── 協会けんぽのサイトで、新しい<b>保険料額表</b>（報酬ごとの保険料の一覧）を見る</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">3</div><div class="f-text"><b>3月分（4月30日までに納付）</b> ── <b>健康保険・介護保険</b>が新しい率に。4月に払う報酬から引く額を変える</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">4</div><div class="f-text"><b>4月分（5月31日までに納付）</b> ── <b>支援金・拠出金</b>が新しい率に。5月に払う報酬から引く額を変える</div></div>
+  <div class="info">🔁 これは、保険料を<b>翌月の報酬から引く</b>会社の例です（日本年金機構の案内もこの形）。4月と5月の<b>2回</b>、引く額が変わる可能性があります。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">👥 ⑦ 社員がいる会社は「雇用保険」も</div>
+  <p><b>雇用保険</b>は、失業したときなどに働く人を支える保険です。社長（代表取締役）は会社に雇われた人ではないので、原則入りません。<b>社員を雇っている会社だけ</b>の話です。</p>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">2026年度・一般の事業</div><div class="sv">1.35%</div><div class="su">1,000分の13.5</div></div>
+    <div class="stat"><div class="sl">社員が払う分</div><div class="sv">0.5%</div><div class="su">月20万円なら1,000円</div></div>
+    <div class="stat"><div class="sl">会社が払う分</div><div class="sv">0.85%</div><div class="su">月20万円なら1,700円</div></div>
+  </div>
+  <p>来年度は、厚生労働省の部会に<b>据え置く案</b>が示されました。正式に決まるのは、このあとの手続きと告示（国の正式なお知らせ）を経てからです。</p>
+  <div class="warn">🙏 <b>過去記事の訂正。</b><a href="2026-09-25.html" style="color:#7a4010">9/25の記事「年度更新」</a>で、2026年度の雇用保険料率を「1,000分の15.5（社員6・会社9.5）」と書きましたが、正しくは<b>「1,000分の13.5（社員5・会社8.5）」</b>です。記事の例（賃金500万円）の雇用保険料は、77,500円ではなく<b>67,500円</b>になります。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">⚠️ ⑧ よくある勘ちがい</div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✗</span><span>「平均が9.9%だから、うちも9.9%で計算」 → 使うのは<b>自分の都道府県の率</b>。</span></li>
+    <li><span class="ck-bad">✗</span><span>「据え置きだから、給与ソフトは何もしなくていい」 → 県の率や支援金が変わることがある。<b>4月と5月に確認</b>。</span></li>
+    <li><span class="ck-bad">✗</span><span>「保険料が上がるなら、すぐ役員報酬を下げよう」 → 年の途中で変えると、<b>会社の経費にならない部分が出る</b>ことがある。変える前に税理士へ。</span></li>
+    <li><span class="ck">✓</span><span>毎月20日ごろ届く<b>納入告知書</b>（納付額のお知らせ）と、自分の計算を見くらべる。ちがったら、まず率と40歳・65歳の区切りを疑う。</span></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="sec-title">🤖 ⑨ 生成AIで「社会保険料の年間予定表」をつくる</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は社長1人の会社を経営しています。次の条件で、2027年4月〜2028年3月に<b>納付する</b>社会保険料の表を作ってください。<br>
+    ・標準報酬月額：<span class="fill">30万円</span>／年齢：<span class="fill">45歳</span>／賞与なし<br>
+    ・健康保険 <span class="fill">9.85%</span>、介護保険 <span class="fill">1.62%</span>、支援金 <span class="fill">0.23%</span>、厚生年金 18.3%（会社と本人で半分ずつ）<br>
+    ・拠出金 <span class="fill">0.36%</span>（会社だけ）<br>
+    ・保険料は翌月末に納付します<br>
+    列は「納付月・何月分か・本人の分・会社の分・合計」にして、計算式も見せてください。<br>
+    <b>率は私が書いた数字だけを使い</b>、あとで差しかえられるように表の上にまとめてください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span>上の例の合計は<b>月91,080円</b>。AIの答えがこの額と合うか、まず確かめる。</span></li>
+    <li><span class="ck">✓</span><span>1月下旬以降に新しい率がわかったら、<b>数字だけ差しかえて</b>作り直す。</span></li>
+    <li><span class="ck-bad">✗</span><span>「最新の保険料率は？」とAIに聞いて、そのまま使わない。古い率を答えることがある。</span></li>
+  </ul>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📌 ⑩ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>協会けんぽの2027年度の<b>平均</b>保険料率は、9.9%で据え置き。</span></li>
+    <li><span class="n">2.</span><span>自分の都道府県の率は<b>1月26日に決まる予定</b>。介護保険・支援金・拠出金は発表待ち。</span></li>
+    <li><span class="n">3.</span><span>月30万円・40〜64歳・東京なら、会社が毎月納めるのは<b>約9.1万円</b>。年では約109万円。</span></li>
+    <li><span class="n">4.</span><span>切り替えは<b>4月と5月の2回</b>に分かれる見込み。いまカレンダーに入れておく。</span></li>
+  </ul>
+  <div class="info">✅ <b>今日やること（3分）</b>：カレンダーに「<b>2/15 県の保険料率を確認</b>」「<b>4月 報酬から引く額を確認①</b>」「<b>5月 同②</b>」の3つを登録する。</div>
+  <div class="source">
+    <b>出典：2027年度（令和9年度）の動き</b><br>
+    ・共同通信／Yahoo!ニュース「協会けんぽ、保険料率据え置き」（2026年12月21日）：<a href="https://news.yahoo.co.jp/articles/fd40cbfd0f749d3877429ae0424154e78fff600f">https://news.yahoo.co.jp/articles/fd40cbfd0f749d3877429ae0424154e78fff600f</a><br>
+    ・朝日新聞／Yahoo!ニュース（同日。今年度は34年ぶり引き下げ）：<a href="https://news.yahoo.co.jp/articles/716373a44ae6a98900c5b5da9f9767cae16e7b59">https://news.yahoo.co.jp/articles/716373a44ae6a98900c5b5da9f9767cae16e7b59</a><br>
+    ・NHK（2026年12月26日）：<a href="https://news.web.nhk/newsweb/na/nd-20261226de98022">https://news.web.nhk/newsweb/na/nd-20261226de98022</a><br>
+    ・社会保険料率の日程の解説（1月26日の予定。民間サイトが協会けんぽの資料を紹介）：<a href="https://nexion-lab.jp/blog/73-shakai-hokenryoritsu-2027/">https://nexion-lab.jp/blog/73-shakai-hokenryoritsu-2027/</a><br>
+    ・厚生労働省「雇用保険部会報告（案）」：<a href="https://www.mhlw.go.jp/content/11601000/001783319.pdf">https://www.mhlw.go.jp/content/11601000/001783319.pdf</a>／据え置きの方向の解説：<a href="https://www.kaiketsu-j.com/compliance/25497/">https://www.kaiketsu-j.com/compliance/25497/</a><br>
+    ・支援金0.29%の記載（個人の解説サイト・公式未確認）：<a href="https://fp1-hiro.com/kodomo-kosodate-shienkin/">https://fp1-hiro.com/kodomo-kosodate-shienkin/</a><br>
+    <b>出典：今の率（基準：2026年度〈令和8年度〉）</b><br>
+    ・協会けんぽ「令和8年度の保険料率は3月分（4月納付分）から改定されます」（都道府県別の率・介護1.62%・支援金0.23%）：<a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html">https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html</a><br>
+    ・こども家庭庁「子ども・子育て支援金制度について」（令和8年3月。率と総額の目安）：<a href="https://www.mhlw.go.jp/content/12401000/001670257.pdf">https://www.mhlw.go.jp/content/12401000/001670257.pdf</a><br>
+    ・厚生労働省「厚生年金保険料率の引上げが終了します」（18.3%で固定）：<a href="https://www.mhlw.go.jp/stf/houdou/0000175945.html">https://www.mhlw.go.jp/stf/houdou/0000175945.html</a><br>
+    ・弥生「2026年度の子ども・子育て拠出金率は据え置きです」（0.36%・会社のみ負担）：<a href="https://www.yayoi-kk.co.jp/lawinfo/detail.20260325/">https://www.yayoi-kk.co.jp/lawinfo/detail.20260325/</a><br>
+    ・日本年金機構「厚生年金保険料等の納付」（翌月末日・前月分を控除・毎月20日ごろ通知）：<a href="https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/nofu.html">https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/nofu.html</a><br>
+    ・山形労働局「令和8年度の雇用保険料率について」：<a href="https://jsite.mhlw.go.jp/yamagata-roudoukyoku/koyouhoken-20260316.html">https://jsite.mhlw.go.jp/yamagata-roudoukyoku/koyouhoken-20260316.html</a><br>
+    ・北海道ハローワーク Q&amp;A（取締役は原則、雇用保険の対象外）：<a href="https://jsite.mhlw.go.jp/hokkaido-hellowork/list/sapporo/menuflame/1683_qanda/05.html">https://jsite.mhlw.go.jp/hokkaido-hellowork/list/sapporo/menuflame/1683_qanda/05.html</a><br>
+    ※上記のサイトへ直接接続できなかったため、検索結果に表示された記載をもとにまとめています。<b>協会けんぽの12月21日の会議資料の原文は確認できていません。</b><br>
+    ・関連記事：<a href="2026-08-10.html">労使折半の計算方法（8/10）</a>、<a href="2026-08-07.html">子ども・子育て支援金の基礎（8/7）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。加入している健康保険・都道府県・年齢・報酬の額などによって結論は変わります。具体的な判断は、社会保険労務士・税理士・司法書士などの専門家にご相談ください。金額の計算は2026年度（令和8年度）の東京都の率を基準とし、2027年度（令和9年度）の内容は2026年12月27日時点で確認できた情報にもとづいています。今後の発表で変わる可能性があります。計算例は説明用の架空の例です。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
