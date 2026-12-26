@@ -7,7 +7,9 @@
 - スペイン語の過去分詞の不規則形(roto/abierto/hecho/puesto/escrito/visto)── 12-25の roto の発展
 - 英語の won't / wouldn't(物や人が「どうしても〜しない」)── 12-24の The door won't lock の発展
 - 英語の have + 人 + 原形 / get + 人 + to + 原形(have the plumber check it / get him to come=人に〜してもらう)── 12-26の発展
-- スペイン語で美容院に行く(Quería cortarme el pelo / solo las puntas / más corto / ¿Tiene hora?)── 12-26の Me he cortado el pelo の発展
+- 英語で美容院に行く(Just a trim / Take about an inch off / layers / fringe と bangs / How much do you want taken off?)── 12-27の逆向きブリッジ
+- 英語とスペイン語の「ニセの友だち」形容詞編(largo=長い、sensible=敏感な、actual=現在の、éxito=成功)── 12-27の largo の発展、既出回との重複を要確認
+- スペイン語の体・持ち物に付く el/la(Me lavo las manos / Me duele la cabeza、mi を使わない)── 12-27の el pelo の発展
 - 英語の不規則な過去分詞を形のグループで覚える(cut-cut-cut / steal-stole-stolen / take-took-taken)── 12-26の発展
 - 契約書・規則の助動詞 must/shall/may とスペイン語の deberá/podrá(未来形で書く義務・許可)── 12-23の発展
 - 英語の住所の書き方・読み方(flat number、street、postcode/ZIP code、英米の順番のちがい)── 12-21の英語部屋探しの続編、スペイン語住所回の逆向きブリッジ
@@ -338,3 +340,4 @@
 - 2026-12-17: スペイン語で銀行口座を開く(Quería abrir una cuenta、IBAN 24文字の読み方、domiciliar el alquiler/la nómina、comisión、cuenta de pago básica)── 12-15の役所手続きの次の生活ステップ
 - 2026-12-22: スペイン語の賃貸契約書を読む(arrendador/arrendatario、duración・prórroga 5年/7年、desistimiento 6か月+30日前の preaviso、indemnización、devolución de la fianza 1か月)── 12-20の内見の次のステップ
 - 2026-12-24: 英語で部屋の修理を頼む(isn't working / There's a leak / is blocked / won't lock の4つの型、since と for、修理依頼メール、ガスのにおいの緊急電話)── 12-23の契約書の次の生活ステップ
+- 2026-12-27: スペイン語で美容院に行く(Quería cortarme el pelo の分解、pedir hora と ¿Tiene hora? の2つの意味、Solo las puntas / dos dedos、por los lados など場所の言い方、largo のニセの友だち、料金の確認)── 12-26の Me he cortado el pelo の発展
