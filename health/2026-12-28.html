@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2026-12-28</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .tl { margin:16px 0; }
+  .tl-track { display:flex; border-radius:8px; overflow:hidden; font-size:.78rem; text-align:center; color:#fff; }
+  .tl-seg { padding:10px 4px; line-height:1.4; }
+  .tl-ok { background:#2aaa7a; flex:4; }
+  .tl-mid { background:#e09040; flex:3; }
+  .tl-ng { background:#c0524a; flex:1; }
+  .tl-bed { background:#0d3660; flex:0 0 64px; }
+  .tl-scale { display:flex; justify-content:space-between; font-size:.72rem; color:#777; margin-top:4px; padding:0 2px; }
+  .result-row { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed #ddd; font-size:.88rem; }
+  .result-row:last-child { border-bottom:none; }
+  .result-row .ico { font-size:1.4rem; line-height:1.2; }
+  .verdict { display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:8px; font-weight:700; margin-left:4px; }
+  .v-no { background:#e8e8e8; color:#555; }
+  .v-mix { background:#fff0c8; color:#8a6000; }
+  .v-yes { background:#fbe8e6; color:#a0291e; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">Health &amp; Nutrition Daily ・ 2026-12-28</div>
+  <h1>健康・栄養 最新トピック 2026-12-28 ── 地中海食で「腸のセロトニン」が変わる? “幸せホルモンが増えた”と読んではいけない理由</h1>
+  <div class="subtitle">セロトニンは「幸せホルモン」と呼ばれることがあります。では、食事で腸のセロトニンが変わったら、気分も明るくなるのでしょうか。2026年12月21日に公開された論文で考えます。</div>
+  <div style="margin-top:12px">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🫒 地中海食</span>
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🦠 腸内環境</span>
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🔍 二次解析の読み方</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📰 今日の話を一言で</h2>
+  <p>地中海食をとった人の<strong>便</strong>を調べると、たんぱく質の材料の一つが、<strong>セロトニンを作る道のほうへかたよっていました</strong>。でも、気分がよくなるかどうかを示した結果ではありません。</p>
+  <div class="num-row">
+    <div class="num-card"><div class="big">284<span class="unit">人</span></div><div class="desc">試験に参加した294人のうち<br>最初の便を調べられた人</div></div>
+    <div class="num-card blue-bg"><div class="big">18<span class="unit">か月</span></div><div class="desc">試験の長さ<br>(開始時・6・18か月に測定)</div></div>
+    <div class="num-card orange-bg"><div class="big">3<span class="unit">組</span></div><div class="desc">くじ引きで分けた<br>食事のグループ</div></div>
+  </div>
+  <p style="font-size:.8rem;color:#777">出典:Kamer ら、Gut Microbes 2026年12月21日公開(PubMed 43221860)。基準日 2026年12月</p>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉をそろえよう</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">トリプトファン</div>たんぱく質の材料(アミノ酸)の一つ。体で作れないので、<strong>食べ物からとります</strong>。</div>
+    <div class="def-item"><div class="dterm">セロトニン</div>細胞どうしの連絡に使う物質。脳だけでなく、<strong>腸の動きなどにも関わります</strong>。</div>
+    <div class="def-item"><div class="dterm">地中海食</div>野菜・豆・果物・ナッツ・オリーブ油・魚を多めに、赤身肉や加工食品を少なめにする食べ方。</div>
+    <div class="def-item"><div class="dterm">二次解析</div>終わった試験のデータを、<strong>あとから別の疑問で調べ直す</strong>こと。</div>
+  </div>
+</div>
+
+<div class="card purple">
+  <h2>🛤️ トリプトファンには「分かれ道」がある</h2>
+  <p>食べたトリプトファンは、腸でいくつかの物質に変わります。今回の研究は、どの道へ多く進んだかを、便の成分から推測しました。</p>
+  <div class="flow">
+    <div class="flow-step">🍽️ 食べ物の<br><strong>トリプトファン</strong></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step purp">🔀 腸の中で<br>道が分かれる</div>
+  </div>
+  <div class="compare4">
+    <div class="c3-col green"><h3>🟢 セロトニンの道</h3>おもに腸の細胞が作る。<br><strong>今回、こちら寄りになった</strong></div>
+    <div class="c3-col orange"><h3>🟠 キヌレニンの道</h3>体の細胞の酵素で進む。免疫などに関わる物質ができる</div>
+    <div class="c3-col blue"><h3>🔵 インドールの道</h3>腸内細菌が進める。菌ならではの物質ができる</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🔬 どんな試験? 3つの食事を比べた</h2>
+  <p>対象は、おなか周りの脂肪が多いか、血液の脂質に異常のある大人です。平均51歳で、<strong>88%が男性</strong>でした。3組とも運動もすすめられました。</p>
+  <table class="ev-table">
+    <tr><th>組</th><th>食事の内容</th><th>6か月後の体重</th></tr>
+    <tr><td>⚪ 健康的な食事の指導</td><td>一般的な健康食のアドバイス</td><td>−1.5kg</td></tr>
+    <tr><td>🫒 地中海食</td><td>地中海食+くるみ1日28g</td><td>−5.4kg</td></tr>
+    <tr><td>🌿 緑の地中海食</td><td>上の内容+緑茶+水草「マンカイ」の飲み物。赤身肉はさらに少なく</td><td>−6.2kg</td></tr>
+  </table>
+  <p>地中海食の2組は、<strong>体重も大きく減っています</strong>。この点が、あとで大事になります。</p>
+  <p style="font-size:.8rem;color:#777">体重・年齢・男女比は、同じ試験の最初の報告(Heart 2021年、294人)より。</p>
+</div>
+
+<div class="card orange">
+  <h2>📊 結果:便の中で何が変わった?</h2>
+  <div class="result-row"><div class="ico">⚖️</div><div><strong>セロトニンの道に対する、ほかの道の割合</strong><span class="verdict v-mix">2組とも下がった</span><br>6か月の時点で、地中海食でも緑の地中海食でも、セロトニンの道寄りになりました。</div></div>
+  <div class="result-row"><div class="ico">🧪</div><div><strong>便の中のセロトニンそのもの</strong><span class="verdict v-mix">緑の地中海食で増加</span><br>くり返し検定の補正をしても増加がはっきり残ったのは、<strong>緑の地中海食だけ</strong>でした。</div></div>
+  <div class="result-row"><div class="ico">🦠</div><div><strong>変わり方の個人差</strong><span class="verdict v-mix">腸内細菌と関連</span><br>もともとの腸内細菌の顔ぶれによって、変化の大きさや続き方がちがいました。</div></div>
+  <div class="result-row"><div class="ico">😊</div><div><strong>気分やうつ症状</strong><span class="verdict v-no">結果の記載は確認できず</span><br>要旨で示されているのは、便の成分・腸内細菌・体格や血液の指標です。</div></div>
+</div>
+
+<div class="card red">
+  <h2>🔎 読み方のコツ①:「腸のセロトニン」は「脳のセロトニン」ではない</h2>
+  <div class="num-row">
+    <div class="num-card orange-bg"><div class="big">約90<span class="unit">%</span></div><div class="desc">体のセロトニンのうち<br>腸の細胞が作る割合<br>(総説の目安。95%とする資料も)</div></div>
+  </div>
+  <p>こう聞くと「腸を整えれば幸せに」と思いたくなります。でも、間に<strong>関所</strong>があります。</p>
+  <div class="flow">
+    <div class="flow-step">🌀 腸の<br>セロトニン</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step warn2">🚧 血液脳関門<br><strong>通れない</strong></div>
+    <div class="flow-arrow">✕</div>
+    <div class="flow-step purp">🧠 脳の<br>セロトニン<br>(脳の中で作る)</div>
+  </div>
+  <p>血液脳関門(けつえきのうかんもん)は、血液から脳へ入る物質を選ぶしくみです。セロトニンはここを通れません。</p>
+  <p>腸と脳は、神経などを通じて影響し合うと考えられています。それでも、<strong>「便のセロトニンが増えた=脳でも増えた」とは言えません</strong>。</p>
+</div>
+
+<div class="card purple">
+  <h2>🔎 読み方のコツ②:「割合」が変わっても「量」が増えたとは限らない</h2>
+  <p>たとえば、別の道の量をセロトニンの道の量で割るとします(数字は説明用の作り話です)。</p>
+  <table class="ev-table">
+    <tr><th></th><th>別の道</th><th>セロトニンの道</th><th>割合</th></tr>
+    <tr><td>はじめ</td><td>100</td><td>10</td><td>10</td></tr>
+    <tr><td>Aさん:セロトニンが増えた</td><td>100</td><td><strong>20</strong></td><td><strong>5</strong></td></tr>
+    <tr><td>Bさん:別の道が減っただけ</td><td><strong>50</strong></td><td>10</td><td><strong>5</strong></td></tr>
+  </table>
+  <p>AさんもBさんも、割合は同じ「5」。でも中身はちがいます。今回も、割合は2組で下がりましたが、セロトニンそのものの増加がはっきり残ったのは1組でした。<strong>割合を見たら、元の量も確かめましょう</strong>。</p>
+</div>
+
+<div class="card blue">
+  <h2>🔎 読み方のコツ③:二次解析は「ヒント」として読む</h2>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">⭕ 強いところ</div>食事の組は<strong>くじ引き</strong>で決めたので、<strong>もともとのちがいが混ざりにくい</strong>。食べた物を思い出してもらうだけの調査より、食事の影響を調べやすい。</div>
+    <div class="mx-cell ng"><div class="mx-head">⚠️ 弱いところ</div>試験のあとで<strong>たくさんの成分</strong>を調べている。「セロトニン寄りの変化が、体格の改善につながった」という部分は、著者も<strong>探索的</strong>(手がかり探し)としている。</div>
+  </div>
+  <p>順番の問題もあります。便の成分が変わったからやせたのか、やせたから変わったのか。<strong>同じ時期に起きた変化だけでは、決められません</strong>。著者も、しくみの確認がさらに必要だとしています。</p>
+</div>
+
+<div class="card">
+  <h2>😊 では、地中海食で気分はよくなるの?</h2>
+  <p>これは、うつ症状を直接測った別の試験を見る必要があります。結果をまとめた研究どうしでも、答えは分かれています。</p>
+  <div class="compare4">
+    <div class="c3-col green"><h3>👍 よくなるという結果</h3>うつのある大人の試験<strong>5本・1,507人</strong>のまとめ。症状は中くらいの大きさで軽くなった。ただし著者の評価では、<strong>証拠の質は低い</strong>。<br><span style="font-size:.76rem;color:#777">(Nutrition Reviews 2025年1月)</span></div>
+    <div class="c3-col orange"><h3>🤔 はっきりしないという結果</h3>うつ病の人の食事試験をまとめた別の研究。短期間の地中海食では、<strong>はっきりした差は見られなかった</strong>。<br><span style="font-size:.76rem;color:#777">(Nutrients 2025年)</span></div>
+  </div>
+  <p>期待はあるものの、<strong>まだ確かとは言えません</strong>。食事は、うつの治療の代わりにはなりません。つらい気分が続くときは、早めに医療機関に相談してください。</p>
+</div>
+
+<div class="card orange">
+  <h2>🫒 同じ試験で、体の変化はどうだった?</h2>
+  <p>18か月後の<strong>内臓脂肪</strong>(おなかの臓器のまわりの脂肪)は、3組とも減りました。</p>
+  <div class="rtm-row"><div class="lbl">🌿 緑の地中海食</div><div style="flex:1"><div class="bar" style="width:100%;background:#1a7a5a">−14.1%</div></div></div>
+  <div class="rtm-row"><div class="lbl">🫒 地中海食</div><div style="flex:1"><div class="bar" style="width:42.6%;background:#e07b2a">−6.0%</div></div></div>
+  <div class="rtm-row"><div class="lbl">⚪ 健康食の指導</div><div style="flex:1"><div class="bar" style="width:29.8%;background:#888">−4.2%</div></div></div>
+  <p style="margin-top:12px">ただし、体重の減り方は18か月後には小さくなり、平均で緑の地中海食−3.9%、地中海食−2.7%、健康食の指導−0.4%でした。</p>
+  <p style="font-size:.8rem;color:#777">出典:BMC Medicine 2022年9月。同じ試験の別の報告です。</p>
+</div>
+
+<div class="card red">
+  <h2>⚠️ この研究でわからないこと</h2>
+  <div class="result-row"><div class="ico">👥</div><div>参加者の88%が男性で、おなか周りか血液の脂質に問題のある人でした。<strong>女性、若い人、やせた人</strong>に同じことが起きるかは不明です。</div></div>
+  <div class="result-row"><div class="ico">💩</div><div>測ったのは<strong>便</strong>です。便に多いからといって、腸で多く作られたとは限りません。吸収や分解のされ方でも変わります。</div></div>
+  <div class="result-row"><div class="ico">🌿</div><div>緑の地中海食は、緑茶・水草・赤身肉を減らすことの<strong>組み合わせ</strong>。どれが効いたのかは分けられません。</div></div>
+  <div class="result-row"><div class="ico">💰</div><div>試験全体の資金には、ドイツやイスラエルの公的な研究費のほか、<strong>くるみの業界団体</strong>も入っています。資金を出した側は、計画や分析に関わっていないと説明されています。</div></div>
+</div>
+
+<div class="card">
+  <h2>🧭 暮らしへの持ち帰り方</h2>
+  <ol class="step-list">
+    <li><div><strong>「幸せホルモンが増える食べ物」は、一歩引いて見る</strong> ── どこで測ったのか(便・血液・脳)、気分も調べたのかを確かめましょう。</div></li>
+    <li><div><strong>取り入れるなら、食事全体で</strong> ── 野菜・豆・魚を少し増やすなど、無理のない範囲で。1つの食品やサプリに頼る話ではありません。</div></li>
+    <li><div><strong>濃い緑茶サプリには注意</strong> ── 欧州の機関は、飲み物の緑茶はおおむね安全とする一方、サプリで成分のカテキン(EGCG)を1日800mg以上とると、肝臓に負担が出るおそれを指摘しています。</div></li>
+    <li><div><strong>ナッツアレルギー・持病・薬のある人は先に相談</strong> ── くるみは、アレルギーのある人には危険です。</div></li>
+  </ol>
+  <p style="font-size:.8rem;color:#777">※研究の結果をふまえた、本記事の一般的な提案です。</p>
+</div>
+
+<div class="card">
+  <h2>🏷️ 今日の情報のエビデンスの強さ</h2>
+  <table class="ev-table">
+    <tr><th>情報</th><th>研究の種類・規模</th><th>強さ</th></tr>
+    <tr><td>地中海食で、便の成分がセロトニンの道寄りになる</td><td>RCT(くじ引きで分けた試験)1本の二次解析・284人。別の試験での確認はこれから</td><td><span class="ev-badge ev-mid">低め〜中程度</span></td></tr>
+    <tr><td>その変化が、体格の改善につながる</td><td>同じ研究の探索的な分析</td><td><span class="ev-badge ev-low">低め</span></td></tr>
+    <tr><td>地中海食で、うつ症状が軽くなる</td><td>RCTのまとめ。結果が分かれ、質は低いとの評価</td><td><span class="ev-badge ev-low">低め</span></td></tr>
+    <tr><td>便のセロトニンが増えると、気分がよくなる</td><td>今回の研究からは言えない</td><td><span class="ev-badge ev-low">根拠なし</span></td></tr>
+  </table>
+  <p style="font-size:.8rem;color:#777">※強さの表示は、研究の種類と人数をもとにした本記事の目安です。論文の公式な評価ではありません。</p>
+</div>
+
+<div class="card blue">
+  <h2>✅ 今日のまとめ</h2>
+  <ul>
+    <li>地中海食の2組では、便の成分が<strong>セロトニンの道寄り</strong>になった。</li>
+    <li>セロトニンそのものの増加がはっきり残ったのは、<strong>緑の地中海食だけ</strong>。</li>
+    <li>腸のセロトニンは脳に入れない。<strong>「気分がよくなる」証拠ではない</strong>。</li>
+    <li>二次解析は、<strong>次の研究へのヒント</strong>として読む。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul>
+    <li>Kamer O, ほか. Mediterranean diets shift gastrointestinal tryptophan metabolism toward the serotonin pathway with responses linked to gut microbiome composition; insights from the DIRECT-PLUS trial. <em>Gut Microbes</em> 2026;18(1):2779946(2026年12月21日公開). <a href="https://pubmed.ncbi.nlm.nih.gov/43221860/">https://pubmed.ncbi.nlm.nih.gov/43221860/</a> / 本文 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13898549">https://pmc.ncbi.nlm.nih.gov/articles/PMC13898549</a></li>
+    <li>The effect of green Mediterranean diet on cardiometabolic risk; a randomised controlled trial. <em>Heart</em> 2021年(年齢・男女比・6か月の体重). <a href="https://pubmed.ncbi.nlm.nih.gov/33234670/">https://pubmed.ncbi.nlm.nih.gov/33234670/</a></li>
+    <li>The effect of high-polyphenol Mediterranean diet on visceral adiposity: the DIRECT PLUS randomized controlled trial. <em>BMC Medicine</em> 2022年9月(内臓脂肪・18か月の体重). <a href="https://link.springer.com/article/10.1186/s12916-022-02525-8">https://link.springer.com/article/10.1186/s12916-022-02525-8</a></li>
+    <li>試験登録 NCT03020186(2026年12月確認). <a href="https://clinicaltrials.gov/study/NCT03020186">https://clinicaltrials.gov/study/NCT03020186</a></li>
+    <li>試験の資金についての報道(業界サイト、2022年12月). <a href="https://www.nutraingredients.com/Article/2022/12/09/Going-green-Polyphenol-boosted-Mediterranean-diet-targets-visceral-fat/">https://www.nutraingredients.com/Article/2022/12/09/Going-green-Polyphenol-boosted-Mediterranean-diet-targets-visceral-fat/</a></li>
+    <li>Gut-derived serotonin and its emerging roles in immune function, inflammation, metabolism and the gut-brain axis(総説、2026年12月確認). <a href="https://pubmed.ncbi.nlm.nih.gov/35197425/">https://pubmed.ncbi.nlm.nih.gov/35197425/</a></li>
+    <li>腸のセロトニンの割合と血液脳関門について確認した総説(2026年12月確認). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8350061">https://pmc.ncbi.nlm.nih.gov/articles/PMC8350061</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8347425">https://pmc.ncbi.nlm.nih.gov/articles/PMC8347425</a></li>
+    <li>The impact of the Mediterranean diet on alleviating depressive symptoms in adults: a systematic review and meta-analysis of randomized controlled trials. <em>Nutrition Reviews</em> 2025年1月;83(1):29–39. <a href="https://pubmed.ncbi.nlm.nih.gov/38219230/">https://pubmed.ncbi.nlm.nih.gov/38219230/</a></li>
+    <li>Effect of Different Dietary Patterns on Patients with Depressive Disorders: A Systematic Review and Meta-Analysis of Randomized Controlled Trials. <em>Nutrients</em> 2025年. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11820241/">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11820241/</a></li>
+    <li>欧州食品安全機関(EFSA)「緑茶カテキンの安全性評価」(2018年4月). <a href="https://www.efsa.europa.eu/en/press/news/180418">https://www.efsa.europa.eu/en/press/news/180418</a></li>
+  </ul>
+  <p style="margin-top:8px">※作業環境のネットワーク制限で各ページを直接開けず、要旨・本文の抜粋を検索結果で確認しました。論文の全文は通読していません。</p>
+  <p style="margin-top:8px">※今回の論文について、セロトニンの増え方の大きさ、健康食の指導の組と直接比べた差、18か月時点の項目ごとの結果、著者が挙げた限界、この論文自体の資金と利益相反の説明は確認できませんでした。資金の説明は、試験全体についての2022年の報道によるものです。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。食事を変えたりサプリを始めたりする前に、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。特定の食事制限・サプリ・断食などを勧めるものではありません。
+</div>
+
+</div>
+</body>
+</html>
