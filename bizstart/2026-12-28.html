@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-28</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+
+  .hill { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; align-items:end; margin:16px 0 6px; }
+  .hb { text-align:center; font-size:0.7rem; line-height:1.45; color:#555; }
+  .hb .bar { border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:700; font-size:0.78rem; color:white; background:#1e7a5a; }
+  .hb .zero { background:#ddd; color:#777; height:28px; }
+  .hb .low { height:46px; background:#7fb79f; }
+  .hb .up { height:130px; background:linear-gradient(to bottom right, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .top { height:130px; }
+  .hb .down { height:130px; background:linear-gradient(to bottom left, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .cap { min-height:78px; border-top:3px solid #2a4d7a; padding-top:5px; }
+  .hb .cap b { display:block; color:#2a4d7a; font-size:0.74rem; }
+  @media (max-width: 540px) { table.cmp { font-size:0.78rem; } table.cmp tbody th { white-space:normal; width:27%; } table.cmp th, table.cmp td { padding:8px 7px; } }
+
+  .bars { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:end; margin:16px 0 8px; }
+  .bc { text-align:center; }
+  .bn { font-weight:700; color:#2a4d7a; font-size:1.1rem; margin-bottom:4px; }
+  .bb { background:#8fb0cc; border-radius:8px 8px 0 0; max-width:90px; margin:0 auto; }
+  .bt { border-top:3px solid #2a4d7a; padding-top:5px; font-size:0.72rem; color:#666; min-height:44px; }
+  .bt b { display:block; color:#2a4d7a; font-size:0.8rem; }
+  .bc.n .bn { color:#c8884a; } .bc.n .bb { background:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #6b4a1e 0%, #35220a 100%);">
+  <div class="meta">2026-12-28(月)・税務ニュース（【12/10「延滞税の基礎」の続報】2027年1月1日から新しい割合）</div>
+  <h1>⏳ 1人法人スタート 最新トピック 2026-12-28<br>税金の遅れにかかる「延滞税」が1月から上がる ── 払えないときは、だまって遅れず「猶予」の相談を</h1>
+  <div class="desc">税金の支払いが遅れると、利息のような「<b>延滞税</b>」がかかります。その割合が、2027年1月1日から上がります。どれくらい増えるのか、お金が足りないときはどうすればよいのかを、計算例と図で整理します。</div>
+  <div style="margin-top:10px"><span class="htag">#延滞税</span><span class="htag">#令和9年</span><span class="htag">#換価の猶予</span><span class="htag">#資金繰り</span><span class="htag">#源泉所得税</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="matrix">
+    <div class="mx t"><div class="mh">📅 遅れて2か月まで</div><div class="mb">年2.8% → <b style="font-size:1.5rem;color:#c8884a">年3.2%</b></div></div>
+    <div class="mx p"><div class="mh">🚨 2か月を過ぎた分</div><div class="mb">年9.1% → <b style="font-size:1.5rem;color:#b54040">年9.5%</b></div></div>
+  </div>
+  <p>矢印の左が2026年（令和8年）、右が2027年（令和9年）の割合です。どちらも0.4ポイント上がります。ただ、本当にこわいのは値上げの幅より、<span class="hlo">2か月を過ぎると割合が約3倍になること</span>です。</p>
+  <div class="info">📖 <b>延滞税</b>とは、国の税金を期限までに払わなかったとき、遅れた日数に応じてかかる税金のこと。法人税・消費税・源泉所得税などが対象です。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">📈 ② なぜ上がるの？</div>
+  <p>延滞税の割合は、銀行が会社に短い期間お金を貸すときの金利をもとに、毎年決め直されます。世の中の金利が上がると、延滞税も上がるしくみです。</p>
+  <div class="bars">
+    <div class="bc"><div class="bn">2.4%</div><div class="bb" style="height:72px"></div><div class="bt"><b>2022〜2025年</b>令和4〜7年</div></div>
+    <div class="bc"><div class="bn">2.8%</div><div class="bb" style="height:84px"></div><div class="bt"><b>2026年</b>令和8年</div></div>
+    <div class="bc n"><div class="bn">3.2%</div><div class="bb" style="height:96px"></div><div class="bt"><b>2027年</b>令和9年</div></div>
+  </div>
+  <p style="font-size:0.8rem">▲ 納期限（払う締め切り日）の翌日から2か月までの割合。2年続けて上がります。</p>
+</div>
+
+<div class="card">
+  <div class="sec-title">🧮 ③ 100万円の税金が遅れると、いくら？</div>
+  <p>9月決算の会社が、<b>2026年11月30日</b>が期限の法人税100万円を払い忘れた例です。年をまたぐと、<b>12月31日までは古い割合、1月1日からは新しい割合</b>で計算します。</p>
+  <div class="flow">
+    <div class="fb"><span class="ic">🙂</span><b>12/28に払う</b>28日遅れ<br><b style="font-size:1.1rem">2,100円</b></div><div class="fa">→</div>
+    <div class="fb"><span class="ic">😟</span><b>1/31に払う</b>62日遅れ<br><b style="font-size:1.1rem">5,000円</b></div><div class="fa">→</div>
+    <div class="fb me"><span class="ic">😱</span><b>3/31に払う</b>121日遅れ<br><b style="font-size:1.1rem;color:#b54040">20,400円</b></div>
+  </div>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>3/31に払う場合の内訳</th><th>日数</th><th>割合</th><th>金額</th></tr></thead>
+    <tbody>
+      <tr><th>12/1〜12/31</th><td>31日</td><td>年2.8%</td><td>2,378円</td></tr>
+      <tr><th>1/1〜1/31</th><td>31日</td><td>年3.2%</td><td>2,717円</td></tr>
+      <tr><th>2/1〜3/31</th><td>59日</td><td class="hi">年9.5%</td><td class="hi">15,356円</td></tr>
+      <tr><th>合計</th><td>121日</td><td>−</td><td><b>20,400円</b>（100円未満は切り捨て）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>最初の62日で5,000円。次の59日で、さらに約15,000円。後半の重さが目立ちます。</p>
+  <div class="warn">💸 <b>延滞税は、会社の経費（損金）になりません。</b>払っても、そのぶん法人税が安くなることはありません。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🔍 ④ 少ない額なら「0円」になることも</div>
+  <p>延滞税の計算には、端数を切り捨てるルールがあります。</p>
+  <ul class="check-list">
+    <li><span class="ck">1</span><span>もとの税金は、<b>1万円未満を切り捨てて</b>計算する。もとの税金が1万円未満なら、延滞税はかからない。</span></li>
+    <li><span class="ck">2</span><span>計算した延滞税が<b>1,000円未満なら、払わなくてよい</b>。</span></li>
+    <li><span class="ck">3</span><span>1,000円以上なら、100円未満を切り捨てる。</span></li>
+  </ul>
+  <div class="info">🧾 <b>例：1月20日が期限の源泉所得税12万円</b>（社長の報酬などから天引きした所得税）。2027年の割合で計算すると、71日遅れの994円までは0円、72日遅れ（4月2日）で1,000円になります。</div>
+  <div class="warn">⚠️ <b>「だから遅れても平気」ではありません。</b>源泉所得税には、延滞税とは別に<b>不納付加算税</b>（払わなかったことへの罰金のような税金。原則10%、自分から払えば5%）があります。くわしくは<a href="2026-12-10.html" style="color:#7a4010">12/10の記事</a>へ。</div>
+  <div class="warn">🙏 <b>12/10の記事の補足。</b>源泉所得税12万円の例で、延滞税を「約92円」「約414円」と書きました。これは端数の切り捨て前の金額です。どちらも1,000円未満なので、<b>実際に払う延滞税は0円</b>です。45日遅れの例（B）の合計は、約6,400円ではなく<b>6,000円</b>になります。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗂️ ⑤ 「割合が上がる境目」は、払う先でちがう</div>
+  <p>国の税金以外にも、似たしくみの「<b>延滞金</b>」があります。急に割合が高くなる時期を並べました。</p>
+  <div class="wrap-x">
+  <table class="cmp">
+    <thead><tr><th>払うもの</th><th>割合が上がる境目</th><th>2026年の割合</th><th>2027年の割合</th></tr></thead>
+    <tbody>
+      <tr><th>🏛️ 国の税金<br>（法人税・消費税・源泉所得税）</th><td><b>2か月</b></td><td>2.8%／9.1%</td><td class="hi">3.2%／9.5%</td></tr>
+      <tr><th>🏙️ 地方の税金<br>（法人住民税・事業税など）</th><td class="hi">1か月</td><td>2.8%／9.1%</td><td>各自治体の発表を確認</td></tr>
+      <tr><th>🏥 社会保険料<br>（健康保険・厚生年金）</th><td><b>3か月</b></td><td>2.8%／9.1%</td><td>年金機構の発表を確認</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>地方の税金と社会保険料も、計算のしくみはほぼ同じです。2027年も国と同じ割合になりそうですが、<b>公式の数字は確認できていません</b>。</p>
+  <div class="info">📮 社会保険料の延滞金は、<b>督促状</b>（「払ってください」という正式な手紙）に書かれた期限までに全額払えば、かかりません。その期限を過ぎると、もとの納付期限の翌日から数えて計算されます。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🆘 ⑥ 払えないときの制度「換価の猶予」</div>
+  <p><b>換価の猶予（かんかのゆうよ）</b>とは、税務署に申請して認められると、財産を売ってお金に換える手続きを待ってもらい、税金を分けて払える制度です。待ってもらう期間は<b>原則1年以内</b>です。</p>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">100万円を30日・2か月超</div><div class="sv" style="color:#b54040">7,808円</div><div class="su">年9.5%</div></div>
+    <div class="stat"><div class="sl">100万円を30日・2か月まで</div><div class="sv">2,630円</div><div class="su">年3.2%</div></div>
+    <div class="stat now"><div class="sl">100万円を30日・猶予中</div><div class="sv">1,397円</div><div class="su">年1.7%</div></div>
+  </div>
+  <p style="font-size:0.8rem">▲ 2027年の割合で、端数処理の前の金額を比べたもの。猶予中の割合も、2026年の1.3%から上がります。</p>
+  <p><b>認められるための主な条件（すべて必要）</b></p>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span>一度に払うと、<b>事業を続けるのがむずかしくなる</b>おそれがある</span></li>
+    <li><span class="ck">✓</span><span>税金をきちんと払う気持ち（<b>誠実な意思</b>）があると認められる</span></li>
+    <li><span class="ck">✓</span><span>猶予を受けたい税金のほかに、<b>国の税金の滞納がない</b></span></li>
+    <li><span class="ck">✓</span><span>納期限から<b>6か月以内</b>に申請書を出す</span></li>
+    <li><span class="ck">✓</span><span>原則として<b>担保</b>（払えないときの保証になる財産）を出す。ただし<b>100万円以下</b>、または<b>3か月以内</b>なら不要</span></li>
+  </ul>
+  <div class="warn">⏱️ 申請が遅れると、<b>納期限の翌日から申請した日までの延滞税は軽くなりません</b>。6か月あると思わず、払えないとわかった時点で相談を。社会保険料にも似た制度があり、相談先は年金事務所です。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧭 ⑦ 「足りないかも」と気づいたときの順番</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>申告書は期限どおりに出す</b> ── 払えなくても申告は別。出さないと、別のペナルティが加わることがある</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>いくら足りないかを書き出す</b> ── 預金残高、入ってくる予定、出ていく予定を1枚に</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>払える分だけ先に払う</b> ── もとの税金が減れば、延滞税も減る</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">4</div><div class="f-text"><b>期限の前に相談する</b> ── 国の税金は税務署、地方の税金は都道府県・市区町村、社会保険料は年金事務所</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">5</div><div class="f-text"><b>猶予を申請する</b> ── 申請書と「財産収支状況書」（お金の状況をまとめた書類）を出す。100万円を超えるときは「財産目録」と「収支の明細書」。e-Taxでも出せる</div></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📅 ⑧ 年明けに集まる支払い</div>
+  <div class="stats-row">
+    <div class="stat"><div class="sl">社会保険料（11月分）<br>10月決算の法人税・消費税</div><div class="sv">1/4(月)</div><div class="su">本来は12/31</div></div>
+    <div class="stat"><div class="sl">源泉所得税<br>（毎月払う会社）</div><div class="sv">1/12(火)</div><div class="su">12月に払った報酬の分</div></div>
+    <div class="stat now"><div class="sl">源泉所得税<br>（納期の特例）</div><div class="sv">1/20(水)</div><div class="su">7〜12月分をまとめて</div></div>
+    <div class="stat"><div class="sl">社会保険料<br>（12月分）</div><div class="sv">2/1(月)</div><div class="su">本来は1/31</div></div>
+  </div>
+  <p>年内の期限を過ぎた税金が残っているなら、早く払うほど軽くすみます。e-Taxは12/29〜1/3が休みです。くわしくは<a href="2026-12-23.html" style="color:#2a4d7a">12/23の記事</a>へ。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑨ 生成AIで「相談メモ」をつくる</div>
+  <p>税務署や税理士に相談する前に、状況を1枚にまとめると話が早く進みます。</p>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は社長1人の会社を経営しています。税金を一度に払えないかもしれないので、税務署に相談するためのメモを作ってください。<br>
+    ・払う税金：<span class="fill">源泉所得税 60万円</span>／期限：<span class="fill">2027年1月20日</span><br>
+    ・いまの預金：<span class="fill">70万円</span><br>
+    ・3か月の入金予定：<span class="fill">1月末40万円、2月末50万円、3月末50万円</span><br>
+    ・毎月かならず出ていくお金：<span class="fill">35万円</span><br>
+    作るもの：①月ごとの残高の表（計算式つき）②無理なく払える毎月の額の案 ③相談で聞かれそうな質問<br>
+    <b>税金の割合や制度の条件は書かず</b>、「税務署に確認」としてください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span>残高の表は、自分でも電卓で確かめる。</span></li>
+    <li><span class="ck-bad">✗</span><span>会社名・取引先名・口座番号・マイナンバーは入れない。</span></li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧠 ⑩ 社長のマインド：悪い知らせほど、早く出す</div>
+  <p>お金が足りないと、封筒を開けるのも電話をするのも気が重くなります。でも、1人会社では社長が動かないかぎり、だれも代わりに気づいてくれません。早く相談するほど、使える制度も選べる道も多く残ります。<span class="hlg">「払えない」より「だまっている」ほうが、あとで高くつきます。</span></p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📌 ⑪ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>2027年1月1日から、延滞税は<b>2か月まで年3.2%、過ぎた分は年9.5%</b>。</span></li>
+    <li><span class="n">2.</span><span>大事な境目は<b>2か月</b>。地方の税金は1か月、社会保険料は3か月。</span></li>
+    <li><span class="n">3.</span><span>延滞税が1,000円未満なら払わなくてよい。ただし、不納付加算税は別。</span></li>
+    <li><span class="n">4.</span><span>払えないときは<b>換価の猶予</b>。認められると、2027年は年1.7%に軽くなる。</span></li>
+  </ul>
+  <div class="info">✅ <b>今日やること（5分）</b>：⑧の4つの日付のうち自分の会社に関係するものを選び、<b>払う額と、その日の預金残高の見込み</b>を横に書く。足りない日があれば、年明け最初に相談の電話を入れる。</div>
+  <div class="source">
+    <b>出典（基準：延滞税などの割合は、令和8年＝2026年と令和9年＝2027年の各1月1日〜12月31日）</b><br>
+    ・国税庁 No.9205「延滞税について」（年3.2%・9.5%、年2.8%・9.1%）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9205.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9205.htm</a><br>
+    ・国税庁「延滞税の割合」：<a href="https://www.nta.go.jp/taxes/nozei/entaizei/keisan/entai_wariai.htm">https://www.nta.go.jp/taxes/nozei/entaizei/keisan/entai_wariai.htm</a><br>
+    ・国税庁「延滞税の計算方法」（端数の切り捨て）：<a href="https://www.nta.go.jp/taxes/nozei/entaizei/keisan/entai.htm">https://www.nta.go.jp/taxes/nozei/entaizei/keisan/entai.htm</a><br>
+    ・財務省「延滞税・利子税・還付加算金について」（猶予中の割合 令和8年1.3%・令和9年1.7%）：<a href="https://www.mof.go.jp/tax_policy/summary/tins/n04_5.pdf">https://www.mof.go.jp/tax_policy/summary/tins/n04_5.pdf</a><br>
+    ・国税庁 No.9206「国税を期限内に納付できないとき」：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9206.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9206.htm</a><br>
+    ・国税庁「猶予の申請の手引」（令和8年4月1日現在の法令等）：<a href="https://www.nta.go.jp/publication/pamph/sonota/yuyo-tebiki/index.htm">https://www.nta.go.jp/publication/pamph/sonota/yuyo-tebiki/index.htm</a><br>
+    ・国税庁 No.5300「損金の額に算入される租税公課等の範囲と損金算入時期」（延滞税は損金にならない）：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5300.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5300.htm</a><br>
+    ・日本年金機構「延滞金について」（3か月の境目、令和8年2.8%・9.1%）：<a href="https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/20141219-02.html">https://www.nenkin.go.jp/service/kounen/hokenryo/nofu/20141219-02.html</a><br>
+    ・日本年金機構「日本年金機構の取り組み（保険料徴収）」（事業主の換価の猶予）：<a href="https://www.nenkin.go.jp/service/kounen/info/torikumi/20120820.html">https://www.nenkin.go.jp/service/kounen/info/torikumi/20120820.html</a><br>
+    ・京都市「市税の延滞金について」（地方税の1か月の境目、令和8年2.8%・9.1%）：<a href="https://www.city.kyoto.lg.jp/gyozai/page/0000295058.html">https://www.city.kyoto.lg.jp/gyozai/page/0000295058.html</a><br>
+    ※上記のサイトへ直接接続できなかったため、検索結果に表示された記載をもとにまとめています。申告や申請の前に、必ず原文を確認してください。<br>
+    ・関連記事：<a href="2026-12-10.html">不納付加算税と延滞税の基礎（12/10）</a>、<a href="2026-12-16.html">年末年始の納付カレンダー（12/16）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。遅れた理由・税金の種類・会社の財産の状況などによって結論は変わります。猶予が認められるかどうかは、税務署などが審査して決めます。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。割合は令和8年（2026年）と令和9年（2027年）のもので、2026年12月28日時点で確認できた情報にもとづいています。計算例は説明用の架空の例です。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
