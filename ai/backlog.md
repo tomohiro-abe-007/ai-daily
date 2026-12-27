@@ -2,6 +2,8 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-28: OpenAI ChatGPT for Marketing（2026年12月18日発表と報道・調査/企画書/広告作成・Canva/Figma/HubSpot等連携・提供プランは報道で食い違い・公式未読・公式で要確認）
+
 - 2026-12-27: Google Geminiエージェント（メール・カレンダーの先回り通知・2026年12月14日報道）
 
 - 2026-12-26: Google DeepMind Lyria 4（2026年12月15日公開と報道・タイムスタンプ付き設計図・ステム/セクション編集・音声リファレンス・歌詞翻訳・約45秒〜5分・SynthID・Flow Music/Geminiアプリ/Gemini API段階提供・Google公式ブログは検索結果のみで本文未読・公式で要確認）
@@ -281,3 +283,5 @@
 
 - 候補: OpenAI GPT-Live-1.2 / ChatGPT for Mac「Skydive」・NVIDIA Nemotron 3.5 Decision（2026年12月・まとめ記事のみ・要一次確認）
 - 候補: Google DeepMind Gemini Titanium（Gemini 4系のサイバー特化・承認パートナー限定Fairwind Beacon層と報道・TechTargetのみ・要一次確認）
+
+- 候補: OpenAI ChatGPT for Sales（2026年11月ごろと報道・要一次確認）／ ChatGPT Plusへの常時稼働パーソナルエージェント展開（12月2日と一部recapが報道・要一次確認）
