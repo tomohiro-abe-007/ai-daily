@@ -2,6 +2,8 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-29: Google Search Console API にAI検索（AI Overviews/AI Mode）データ追加（2026年12月・12月9日と報じる記事あり・scope=generativeAi・5月18日分から・両者は合算・Search Engine Roundtable/PPC Land/Techwyse検索要約のみ・公式で要確認）
+
 - 2026-12-28: OpenAI ChatGPT for Marketing（2026年12月18日発表と報道・調査/企画書/広告作成・Canva/Figma/HubSpot等連携・提供プランは報道で食い違い・公式未読・公式で要確認）
 
 - 2026-12-27: Google Geminiエージェント（メール・カレンダーの先回り通知・2026年12月14日報道）
@@ -279,9 +281,11 @@
 - 候補: Lyria 4（Google DeepMind音楽生成・ステム編集/ジャンル変換・tech-noisy 2026-12-16付・要確認）
 - 候補: NVIDIA Nemotron 3.5 Decision（オープン決定モデル・要確認）
 - ~~Ai2 MolmoWeb 2~~ ← 2026-12-24 解説済み
-- 候補: Google Search Console API に生成AI関連の成績データ追加（2026年12月・要一次確認）／ WPP Media 生成AI検索広告予測（2026年$9.8B→2027年$22.9B・MarketingProfs 12/11要約・要確認）
+- 候補: ~~Search Console APIにAIデータ追加~~ ← 2026-12-29 解説済み／ WPP Media 生成AI検索広告予測（2026年$9.8B→2027年$22.9B・MarketingProfs 12/11要約・要確認）
 
 - 候補: OpenAI GPT-Live-1.2 / ChatGPT for Mac「Skydive」・NVIDIA Nemotron 3.5 Decision（2026年12月・まとめ記事のみ・要一次確認）
 - 候補: Google DeepMind Gemini Titanium（Gemini 4系のサイバー特化・承認パートナー限定Fairwind Beacon層と報道・TechTargetのみ・要一次確認）
 
 - 候補: OpenAI ChatGPT for Sales（2026年11月ごろと報道・要一次確認）／ ChatGPT Plusへの常時稼働パーソナルエージェント展開（12月2日と一部recapが報道・要一次確認）
+
+- 候補: Apple iOS 27.3 beta で Siri のAI要求の1日上限が320→20に減ったとする報道（単一まとめ記事・要一次確認）／ GitHub上の偽Claude Code skillsに資格情報窃取マルウェア（487リポジトリと報道・要一次確認）
