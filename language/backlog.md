@@ -7,7 +7,10 @@
 - スペイン語の過去分詞の不規則形(roto/abierto/hecho/puesto/escrito/visto)── 12-25の roto の発展
 - 英語の won't / wouldn't(物や人が「どうしても〜しない」)── 12-24の The door won't lock の発展
 - 英語の have + 人 + 原形 / get + 人 + to + 原形(have the plumber check it / get him to come=人に〜してもらう)── 12-26の発展
-- スペイン語の hasta と desde(Hasta los hombros / Hasta mañana / desde ~ hasta ~、「〜まで」の時間と場所)── 12-28の発展
+- 英語の by と until(「までに」と「まで」、not until、by the time)── 12-29の「まで/までに」のワナの英語側の深掘り
+- スペイン語の hasta que + 接続法/直説法(Espera hasta que llegue / Esperé hasta que llegó)── 12-29の hasta の発展
+- スペイン語の hasta =「〜でさえ」(Hasta un niño lo sabe、incluso との比較)── 12-29の hasta の別の意味
+- スペイン語のお店の営業時間とセールの掲示を読む(horario/festivos/cerrado por vacaciones/rebajas)── 12-29の街の表示の発展
 - 英語の take + off / out / back / up など、take の句動詞(切る・脱ぐ・差し引く)── 12-28の take an inch off の発展
 - 英語の leave の使い方(Leave it / leave the door open / leave home、「そのままにする」と「去る」)── 12-28の Leave the fringe の発展
 - 英語とスペイン語の「ニセの友だち」形容詞編(largo=長い、sensible=敏感な、actual=現在の、éxito=成功)── 12-27の largo の発展、既出回との重複を要確認
@@ -129,6 +132,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-29: スペイン語の desde と hasta(時間・場所・量の「まで」、until/to/up to→hasta、from/since→desde、desde el lunes hasta el viernes と de lunes a viernes の冠詞の差、まで=hasta/までに=para、no abrimos hasta las diez、Hasta luego/ahora/mañana、広告の hasta 50 %・desde 20 €)── 12-28の Hasta los hombros の発展
 - 2026-12-28: 英語で美容院に行く(appointment と reservation、walk-ins、Just a trim、off=切る量 と to=残す位置、インチとセンチ、fringe/bangs・layers・thin it out、on the sides/on top、How much do you want taken off?、Leave the fringe、米英のチップの目安、パッチテスト、hasta los hombros)── 12-27の逆向きブリッジ
 - 2026-12-26: 英語で「やってもらった」を言う(I cut my hair と I had my hair cut、have/get + 物 + 過去分詞、have と get の文体差、時制は have だけ動く、I have fixed it との語順の差、くらしの表現8つ、スマホ修理の会話、被害の I had my bike stolen、スペイン語 Me he cortado el pelo / llevar a arreglar / mandar arreglar)── 12-24・12-25の修理依頼の続編
 - 2026-12-25: スペイン語で部屋の修理を頼む(何が→いつから→お願い、No funciona/Hay una fuga/está atascado/Se ha roto の4型、He roto・Se ha roto・Se me ha roto の違い、caldera/grifo/gotera/enchufe/persiana/cerradura、fontanero/electricista/cerrajero/técnico、avería、desde と desde hace、llevamos dos días sin〜、entre las ~ y las ~、修理依頼メール・burofax、LAU21条と RDL 29/2026 の15日ルール、12-22の違約金の訂正、Huele a gas→外から112)── 12-24の英語版と対
