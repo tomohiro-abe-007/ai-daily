@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-29</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+
+  .hill { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; align-items:end; margin:16px 0 6px; }
+  .hb { text-align:center; font-size:0.7rem; line-height:1.45; color:#555; }
+  .hb .bar { border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:700; font-size:0.78rem; color:white; background:#1e7a5a; }
+  .hb .zero { background:#ddd; color:#777; height:28px; }
+  .hb .low { height:46px; background:#7fb79f; }
+  .hb .up { height:130px; background:linear-gradient(to bottom right, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .top { height:130px; }
+  .hb .down { height:130px; background:linear-gradient(to bottom left, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .cap { min-height:78px; border-top:3px solid #2a4d7a; padding-top:5px; }
+  .hb .cap b { display:block; color:#2a4d7a; font-size:0.74rem; }
+  @media (max-width: 540px) { table.cmp { font-size:0.78rem; } table.cmp tbody th { white-space:normal; width:27%; } table.cmp th, table.cmp td { padding:8px 7px; } }
+
+  .bars { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:end; margin:16px 0 8px; }
+  .bc { text-align:center; }
+  .bn { font-weight:700; color:#2a4d7a; font-size:1.1rem; margin-bottom:4px; }
+  .bb { background:#8fb0cc; border-radius:8px 8px 0 0; max-width:90px; margin:0 auto; }
+  .bt { border-top:3px solid #2a4d7a; padding-top:5px; font-size:0.72rem; color:#666; min-height:44px; }
+  .bt b { display:block; color:#2a4d7a; font-size:0.8rem; }
+  .bc.n .bn { color:#c8884a; } .bc.n .bb { background:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #2a5a7a 0%, #12293a 100%);">
+  <div class="meta">2026-12-29(火)・制度ニュース（12/15に第4回の受付が終了、12/25に来年度の予算案が閣議決定）</div>
+  <h1>🌱 1人法人スタート 最新トピック 2026-12-29<br>設立1年以内の会社だけが使える「持続化補助金・創業型」── 次の募集の前に、今できる準備</h1>
+  <div class="desc">小さな会社の「お客さんを増やす取り組み」を国が応援する補助金があります。その中の「創業型」は、設立から1年以内の会社が対象です。直近の募集は終わりましたが、次に間に合うかどうかは、今からの準備で変わります。</div>
+  <div style="margin-top:10px"><span class="htag">#持続化補助金</span><span class="htag">#創業型</span><span class="htag">#特定創業支援等事業</span><span class="htag">#GビズID</span><span class="htag">#資金繰り</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">第4回募集（2026年）のルール</div>
+    <div class="bv">「会社の設立」も「創業の講座」も<br>締切からさかのぼって1年以内</div>
+    <div class="bs">講座は、市区町村などが行う「特定創業支援等事業」のこと</div>
+  </div>
+  <p>講座は<span class="hlo">1か月以上かかるのが原則</span>です。募集が始まってから探すと、間に合わないことがあります。次の募集の日程は、12月29日の時点では確認できていません。だから先に、日程が決まる前でもできることを進めます。</p>
+  <div class="info">📖 <b>補助金</b>とは、国などが事業の費用の一部を出してくれるお金。返す必要は原則ありませんが、審査があり、全員がもらえるわけではありません。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">📰 ② いま、どうなっている？</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">🚪</div><b>12/15</b>第4回の受付が終了</div><div class="fa">→</div>
+    <div class="fb me"><div class="ic">📜</div><b>12/25</b>来年度（令和9年度）の予算案を閣議決定</div><div class="fa">→</div>
+    <div class="fb"><div class="ic">🏛️</div><b>年明け〜</b>国会で話し合い</div><div class="fa">→</div>
+    <div class="fb"><div class="ic">❓</div><b>時期は未確認</b>次の募集</div>
+  </div>
+  <p>予算案は、まだ「案」です。国会で認められて、はじめて決まります。民間の解説記事では、持続化補助金に447億円が盛り込まれ、「成長志向枠」という新しい枠ができる案と伝えられています。ただし、<b>国の資料の原文では確かめられていません</b>。創業型が同じ条件で続くかどうかも、まだわかりません。</p>
+  <div class="warn">⚠️ この先で紹介する補助金の金額や条件は、<b>すべて終わった第4回のもの</b>です。次の募集では変わることがあります。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">💴 ③ いくら出る？（第4回の場合）</div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">補助の上限</div><div class="sv">200万円</div><div class="su">創業型</div></div>
+    <div class="stat"><div class="sl">条件に合えば上乗せ</div><div class="sv">＋50万円</div><div class="su">インボイス特例</div></div>
+    <div class="stat"><div class="sl">補助される割合</div><div class="sv">3分の2</div><div class="su">残りは自分の会社で払う</div></div>
+  </div>
+  <table class="cmp">
+    <thead><tr><th>くらべる点</th><th>創業型</th><th>一般型・通常枠</th></tr></thead>
+    <tbody>
+      <tr><th>設立からの年数</th><td class="hi">締切前の1年以内</td><td>1年を過ぎていても対象になりうる</td></tr>
+      <tr><th>創業の講座</th><td class="hi">必要</td><td>創業型のような必須の条件ではない</td></tr>
+      <tr><th>上限の基本額</th><td class="hi">200万円</td><td>50万円（特例の上乗せあり）</td></tr>
+      <tr><th>同時の申請</th><td colspan="2" style="text-align:center">両方には申請できない</td></tr>
+    </tbody>
+  </table>
+  <p>使い道は、チラシや広告、展示会への出展、機械の購入、新しい商品の開発など、お客さんを増やすための費用です。ホームページの費用は上限が30万円で、<b>それだけでの申請はできません</b>でした。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🙋 ④ 1人社長の会社は対象になる？</div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span><b>従業員が少ない</b> ── 商業・サービス業は5人以下、宿泊・娯楽業や製造業などは20人以下。会社の役員は原則として数えないので、社長1人なら0人</span></li>
+    <li><span class="ck">✓</span><span><b>設立日が締切前の1年以内</b> ── 登記事項証明書の「会社成立の年月日」で確かめる</span></li>
+    <li><span class="ck">✓</span><span><b>特定創業支援等事業を受けた日も1年以内</b> ── 市区町村が出す証明書で示す</span></li>
+    <li><span class="ck-bad">！</span><span><b>個人事業から会社にした人は要注意</b> ── 民間の解説では、会社の設立日ではなく<b>個人で開業した日</b>から数えるとされています。申請の前に事務局へ確認を</span></li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">📆 ⑤ 「1年以内」を自分の会社で数える</div>
+  <p>たとえば、次の締切が<b>2027年6月30日だったとします</b>（説明用の仮の日付で、実際の予定ではありません）。対象になる設立日は、おおよそ2026年7月から後です。</p>
+  <div class="wrap-x"><table class="cmp">
+    <thead><tr><th>会社</th><th>設立</th><th>締切までの期間</th><th>創業型</th></tr></thead>
+    <tbody>
+      <tr><th>A社</th><td>2026年3月</td><td>約1年3か月</td><td style="color:#b54040;font-weight:700">✗ 1年を過ぎた → 通常枠を検討</td></tr>
+      <tr><th>B社</th><td>2026年9月</td><td>約9か月</td><td style="color:#1e7a5a;font-weight:700">○ 講座を受ければ候補</td></tr>
+      <tr><th>C社</th><td>2027年1月</td><td>約5か月</td><td style="color:#1e7a5a;font-weight:700">○ 講座を受ければ候補</td></tr>
+    </tbody>
+  </table></div>
+  <p>締切が遅くなるほど、古い会社から順に外れます。<span class="hlg">自分の会社の「1年後の日付」を、まずカレンダーに書いておきましょう。</span></p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🏫 ⑥ 「特定創業支援等事業」って何？</div>
+  <p>市区町村が、商工会議所などと協力して行う創業者向けの講座や個別相談です。次の4つを、<b>原則4回以上・1か月以上</b>かけて学びます。</p>
+  <div class="stats-row">
+    <div class="stat"><div class="sv">🧭</div><div class="su">経営</div></div>
+    <div class="stat"><div class="sv">💰</div><div class="su">お金（財務）</div></div>
+    <div class="stat"><div class="sv">👥</div><div class="su">人を育てる</div></div>
+    <div class="stat"><div class="sv">📣</div><div class="su">お客さんを増やす</div></div>
+  </div>
+  <p>修了したら、市区町村に証明書を申請します。発行に1〜2週間ほどかかる自治体が多いようです。講座の時期や費用、設立したあとの会社が受けられるかどうかは、自治体ごとに違います。</p>
+  <div class="info">💡 <b>これから会社をつくる人へ</b>：設立の<b>前</b>に証明書をもらうと、登記の税金（登録免許税）が半分になることがあります。最低額の場合、株式会社は15万円→7.5万円、合同会社は6万円→3万円です。設立後に出しても安くなりません。期限のある制度なので、使う前に最新の扱いを確認してください。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🪜 ⑦ お金が入るのは、いちばん最後</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>申請する</b> ── 商工会・商工会議所に「事業支援計画書」を出してもらってから。第4回では、この受付が本番の締切より<b>11日早い12/4</b>に終わった</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>採択（さいたく）</b> ── 審査に通ること。第4回は締切から約3か月後の2027年3月頃に発表予定</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">3</div><div class="f-text"><b>交付決定</b> ── 見積書などの確認が終わり、「始めてよい」と正式に決まること。<b>注文・契約・支払いは、この日から</b></div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>取り組みを行い、全額を自分で払う</b></div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">5</div><div class="f-text"><b>報告 → 検査 → 請求 → 入金</b></div></div>
+  <div class="warn">🚨 採択の知らせが来ても、<b>交付決定の前に注文した分は対象外</b>です。うれしくてすぐ発注する、が典型的な失敗です。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🧮 ⑧ 90万円の取り組みなら、手元にいくら必要？</div>
+  <div class="flow">
+    <div class="fb me"><div class="ic">💸</div><b>先に払う</b><span style="font-size:1.25rem;font-weight:700;color:#b54040">90万円</span></div><div class="fa">−</div>
+    <div class="fb"><div class="ic">🏦</div><b>あとから入る</b><span style="font-size:1.25rem;font-weight:700;color:#1e7a5a">60万円</span></div><div class="fa">＝</div>
+    <div class="fb"><div class="ic">🏢</div><b>会社の負担</b><span style="font-size:1.25rem;font-weight:700;color:#2a4d7a">30万円</span></div>
+  </div>
+  <p>90万円×3分の2＝60万円です（全額が対象と認められた架空の例。消費税は考えていません）。60万円もらえる取り組みでも、いったんは90万円が出ていきます。</p>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span><b>法人税</b>：受け取った補助金は、原則として会社の利益に入る。機械などを買った場合は、課税を先に延ばす「圧縮記帳」が使えることもある</span></li>
+    <li><span class="ck">✓</span><span><b>消費税</b>：補助金を受け取ることには、ふつう消費税はかからない</span></li>
+  </ul>
+</div>
+
+<div class="card green">
+  <div class="sec-title">📊 ⑨ 通るのは、約10社に4社</div>
+  <div class="bars">
+    <div class="bc"><div class="bn">37.9%</div><div class="bb" style="height:76px"></div><div class="bt"><b>第1回</b>3,883件中1,473件</div></div>
+    <div class="bc"><div class="bn">38.0%</div><div class="bb" style="height:76px"></div><div class="bt"><b>第2回</b>3,220件中1,225件</div></div>
+    <div class="bc n"><div class="bn">41.2%</div><div class="bb" style="height:82px"></div><div class="bt"><b>第3回</b>1,919件中791件</div></div>
+  </div>
+  <p style="font-size:0.8rem">▲ 創業型で審査に通った割合（民間サイトの集計）。第3回から対象が「創業後1年以内」に短くなりました。</p>
+  <p>半分以上は通りません。<span class="hlo">「もらえなくても会社が回る」計画にしておくこと</span>が、いちばん大事な備えです。</p>
+</div>
+
+<div class="card">
+  <div class="sec-title">✅ ⑩ 募集の前にできる4つの準備</div>
+  <div class="matrix">
+    <div class="mx t"><div class="mh">1️⃣ 設立日を確かめる</div><div class="mb">登記事項証明書を見て、「1年後の日付」をカレンダーに書く。</div></div>
+    <div class="mx k"><div class="mh">2️⃣ 講座を探す</div><div class="mb">「市区町村名　特定創業支援等事業」で検索。次の開始日と、設立後でも受けられるかを役所に聞く。</div></div>
+    <div class="mx m"><div class="mh">3️⃣ GビズIDを取る</div><div class="mb">国の手続きに使う会社用のID。申請に使うのは「プライム」。スマホとマイナンバーカードなら最短で即日、郵送は1週間〜1か月ほど。</div></div>
+    <div class="mx p"><div class="mh">4️⃣ 作戦を1枚に書く</div><div class="mb">だれに、何を、どう届けて、いくら売上を増やすか。補助金が出なくても役に立つ。</div></div>
+  </div>
+  <p>年末年始は、役所や商工会議所の多くが休みです。電話は年明けに回し、休みの間は1と4を進めましょう。</p>
+  <div class="info">🏠 <b>令和8年熊本地震で被害を受けた事業者の方へ</b>：別の「災害支援枠」の第3次募集があります。受付は2027年1月12日〜2月12日で、商工会・商工会議所への確認書の依頼は2月5日までです。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑪ 生成AIで「作戦1枚」の下書き</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    私は設立したばかりの1人会社の社長です。お客さんを増やす計画を、A4で1枚に整理したいです。<br>
+    ・売っているもの：<span class="fill">小さなお店向けの写真撮影</span><br>
+    ・いまのお客さん：<span class="fill">月3件、知人の紹介が中心</span><br>
+    ・困っていること：<span class="fill">新しい人に知ってもらえない</span><br>
+    ・やりたいこと：<span class="fill">チラシ、展示会への出展</span>／予算：<span class="fill">90万円</span><br>
+    まず、足りない情報を私に<b>5つ質問</b>してください。答えたあとで、①お客さん ②強み ③やること ④費用 ⑤売上の見込み（計算式つき）の順にまとめてください。<br>
+    <b>数字や実績は作らず</b>、わからない所は「要確認」と書いてください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck">✓</span><span>AIの文章は、自分の言葉に直す。説明できない計画は、実行もできません。</span></li>
+    <li><span class="ck-bad">✗</span><span>補助金の条件や締切をAIに聞いて、そのまま信じない。必ず最新の公募要領（募集のルールブック）で確認する。</span></li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧠 ⑫ 社長のマインド：補助金のために事業を曲げない</div>
+  <p>「補助金が出るから、これを買おう」と考えると、いらない物に3分の1を払うことになります。順番は逆です。<span class="hlg">先に「お金を出してでもやりたいこと」を決め、それに合う補助金があれば使う。</span>この順番なら、審査に落ちても計画は残ります。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📌 ⑬ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>創業型は<b>設立も講座も、締切前の1年以内</b>（第4回のルール）。上限200万円、割合は3分の2。</span></li>
+    <li><span class="n">2.</span><span>第4回は12/15に終了。<b>次の日程と条件はまだ確認できていない</b>。</span></li>
+    <li><span class="n">3.</span><span>講座は原則1か月以上。<b>募集を待たずに探す</b>。</span></li>
+    <li><span class="n">4.</span><span>注文は<b>交付決定のあと</b>。入金はいちばん最後なので、全額を先に払えるお金が必要。</span></li>
+  </ul>
+  <div class="info">✅ <b>今日やること（5分）</b>：会社の設立日を確かめ、<b>「1年後の日付」</b>をカレンダーに書く。次に「自分の市区町村名　特定創業支援等事業」で検索し、講座のページを保存しておく。</div>
+  <div class="source">
+    <b>出典（基準：補助金の条件は2026年の第4回募集〈令和7年度補正予算〉、2026年12月29日時点）</b><br>
+    ・「小規模事業者持続化補助金＜創業型＞第4回公募 公募要領」（ミラサポplus掲載。1年以内の条件・日程・対象経費・従業員数）：<a href="https://mirasapo-plus.go.jp/wordpress/wp-content/uploads/2026/05/27181419/r6_koubover8_sogyo4.pdf">https://mirasapo-plus.go.jp/wordpress/wp-content/uploads/2026/05/27181419/r6_koubover8_sogyo4.pdf</a><br>
+    ・中小企業庁「小規模事業者持続化補助金（創業型）」チラシ（上限・補助率）：<a href="https://www.chusho.meti.go.jp/koukai/yosan/r8/jizoku_sougyo.pdf">https://www.chusho.meti.go.jp/koukai/yosan/r8/jizoku_sougyo.pdf</a><br>
+    ・J-Net21「創業型 第4回公募要領を公開」：<a href="https://j-net21.smrj.go.jp/news/nskto60000020fl4.html">https://j-net21.smrj.go.jp/news/nskto60000020fl4.html</a><br>
+    ・「一般型 通常枠 第20回公募 公募要領」（上限50万円・同時申請不可）：<a href="https://mirasapo-plus.go.jp/wordpress/wp-content/uploads/2026/05/27181402/r6_koubover7_ip20.pdf">https://mirasapo-plus.go.jp/wordpress/wp-content/uploads/2026/05/27181402/r6_koubover7_ip20.pdf</a><br>
+    ・持続化補助金事務局「採択者向け情報」（採択後の手続き）：<a href="https://official.jizokukanb.com/info">https://official.jizokukanb.com/info</a><br>
+    ・経済産業省「令和9年度経済産業省関連予算案等の概要」（2026年12月25日閣議決定）：<a href="https://www.meti.go.jp/main/yosan/yosan_fy2027/index.html">https://www.meti.go.jp/main/yosan/yosan_fy2027/index.html</a><br>
+    ・「創業支援／創業機運醸成のガイドライン」（令和6年9月、いわき市掲載。原則4回以上・1か月以上）：<a href="https://www.city.iwaki.lg.jp/www/contents/1477443205554/simple/0609tebiki.pdf">https://www.city.iwaki.lg.jp/www/contents/1477443205554/simple/0609tebiki.pdf</a><br>
+    ・福岡市「特定創業支援等事業のご案内」（登録免許税は設立前の証明書が条件）：<a href="https://www.city.fukuoka.lg.jp/keizai/r-support/business/tokutei-sougyou-sientoujigyou.html">https://www.city.fukuoka.lg.jp/keizai/r-support/business/tokutei-sougyou-sientoujigyou.html</a><br>
+    ・GビズID 公式サイト（発行までの期間）：<a href="https://gbiz-id.go.jp/top/faq/faq.html">https://gbiz-id.go.jp/top/faq/faq.html</a><br>
+    ・国税庁 No.6157「課税の対象とならないもの（不課税）の具体例」：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6157.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6157.htm</a><br>
+    ・J-Net21「保険金や国の補助金など…課税の繰延べ―圧縮記帳」：<a href="https://j-net21.smrj.go.jp/accounts/tax_benefits/20140328_21.html">https://j-net21.smrj.go.jp/accounts/tax_benefits/20140328_21.html</a><br>
+    ・J-Net21「熊本地震で被災した小規模事業者支援 第3次公募」：<a href="https://j-net21.smrj.go.jp/news/e4uma1000000c1be.html">https://j-net21.smrj.go.jp/news/e4uma1000000c1be.html</a><br>
+    <b>民間の解説（公的資料では未確認の部分）</b><br>
+    ・予算案の447億円・成長志向枠：<a href="https://mbp-japan.com/kanagawa/makeitwork01/column/5250511/">https://mbp-japan.com/kanagawa/makeitwork01/column/5250511/</a>、<a href="https://listing-partners.com/gbiz/gbiz_column/r9-yosanan-hojokin/">https://listing-partners.com/gbiz/gbiz_column/r9-yosanan-hojokin/</a><br>
+    ・採択率：<a href="https://london3.jp/reports/2026shoukibojizokuka.html">https://london3.jp/reports/2026shoukibojizokuka.html</a>、<a href="https://soyogi-office.jp/2026/07/29/jizokuka_sogyo3_saitaku/">https://soyogi-office.jp/2026/07/29/jizokuka_sogyo3_saitaku/</a><br>
+    ・法人成りの開業日の数え方：<a href="https://hojyokin-portal.jp/columns/jizokuka_sogyo">https://hojyokin-portal.jp/columns/jizokuka_sogyo</a><br>
+    ※上記のサイトへ直接接続できなかったため、検索結果に表示された記載をもとにまとめています。申請の前に、必ず最新の公募要領の原文を確認してください。<br>
+    ・関連記事：<a href="2026-07-16.html">1人法人の資金調達入門（7/16）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。設立の時期・業種・会社の状況などによって結論は変わります。補助金は審査があり、受け取れることを約束するものではありません。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家や、商工会・商工会議所にご相談ください。補助金の金額と条件は2026年の第4回募集のもので、2026年12月29日時点で確認できた情報にもとづいています。計算例と会社の例は説明用の架空のものです。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
