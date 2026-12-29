@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インサイドセールス 最新トピック 2026-12-30</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* ── カバー ── */
+  .cover {
+    background: linear-gradient(135deg, #6d1b1b 0%, #a13a2c 50%, #d98a2e 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 60px 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 820px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent, transparent 28px,
+      rgba(255,255,255,0.05) 28px, rgba(255,255,255,0.05) 29px
+    );
+  }
+  .cover-emoji { font-size: 64px; display: block; margin-bottom: 16px; }
+  .cover h1 {
+    font-family: 'Klee One', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .cover .subtitle { font-size: 1.05rem; opacity: 0.85; margin-bottom: 8px; position: relative; }
+  .cover .date-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 1rem;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  /* ── カード共通 ── */
+  .card {
+    background: #fff9f0;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 820px;
+    margin-bottom: 24px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-body {
+    padding: 40px 36px 28px 64px;
+    background: repeating-linear-gradient(0deg, transparent, transparent 31px, #e0d8c8 31px, #e0d8c8 32px);
+    background-color: #fff9f0;
+  }
+  .card-tab {
+    display: inline-block;
+    background: #a13a2c;
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 16px;
+    border-radius: 0 0 6px 6px;
+    position: absolute;
+    top: 0; left: 32px;
+    letter-spacing: 0.05em;
+  }
+  .card h2 {
+    font-size: 1.22rem;
+    color: #6d1b1b;
+    margin-bottom: 16px;
+    margin-top: 4px;
+    line-height: 1.5;
+    border-left: 4px solid #c0532b;
+    padding-left: 12px;
+  }
+  p { line-height: 1.85; color: #333; font-size: 0.97rem; margin-bottom: 12px; }
+
+  /* ── 数字カード ── */
+  .num-cards { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; }
+  .num-card {
+    flex: 1; min-width: 170px;
+    background: #6d1b1b; color: white;
+    border-radius: 10px; padding: 20px 16px; text-align: center;
+  }
+  .num-card.orange { background: #a13a2c; }
+  .num-card.gold   { background: #b06b1a; }
+  .num-card.gray   { background: #6b6b6b; }
+  .num-card .big-num {
+    font-family: 'Caveat', cursive;
+    font-size: 1.7rem; font-weight: 700; line-height: 1.15;
+    color: #ffd8b0;
+  }
+  .num-card .num-label { font-size: 0.78rem; margin-top: 8px; opacity: 0.92; line-height: 1.6; }
+
+  /* ── ステップフロー ── */
+  .step-flow { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dotted #ddd;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #a13a2c;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body { flex: 1; }
+  .step-title { font-size: 0.97rem; font-weight: 700; color: #6d1b1b; margin-bottom: 4px; }
+  .step-desc  { font-size: 0.85rem; color: #555; line-height: 1.7; margin: 0; }
+
+  /* ── 対比カード(2〜3列) ── */
+  .compare-flow { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; align-items: stretch; }
+  .compare-col {
+    flex: 1; min-width: 200px;
+    background: #fdf2ea;
+    border: 1.5px solid #e8c8a8;
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .compare-col.highlight-col { background: #f6e2c8; border-color: #d98a2e; }
+  .compare-col h3 { font-size: 0.93rem; color: #6d1b1b; margin-bottom: 10px; }
+  .compare-col ol, .compare-col ul { padding-left: 18px; }
+  .compare-col li { font-size: 0.82rem; color: #555; line-height: 1.85; }
+  .cause-down {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #a13a2c;
+    margin: 10px 0 -2px;
+  }
+  .result-box {
+    background: #6d1b1b;
+    color: white;
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* ── マトリクス表 ── */
+  .matrix-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.85rem; }
+  .matrix-table th, .matrix-table td {
+    border: 1px solid #e0d0b8; padding: 10px 12px; text-align: left; vertical-align: top;
+  }
+  .matrix-table th { background: #f6e2c8; color: #6d1b1b; font-weight: 700; }
+  .matrix-table td { color: #444; line-height: 1.6; }
+  .matrix-table tr:nth-child(even) td { background: #fdf9f2; }
+  .matrix-table tr.warn td { background: #f8e6e0; }
+
+  /* ── 今日の一歩 ── */
+  .today-box {
+    background: linear-gradient(135deg, #6d1b1b, #c0532b);
+    color: white; border-radius: 8px;
+    padding: 24px 28px; margin: 16px 0; text-align: center;
+  }
+  .today-box .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+  .today-box .title { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+  .today-box .desc  { font-size: 0.92rem; opacity: 0.92; line-height: 1.8; text-align: left; }
+
+  /* ── 共通パーツ ── */
+  .highlight { background: #f6e2c8; border-radius: 4px; padding: 1px 6px; color: #6d1b1b; font-weight: 600; }
+  .callout {
+    border-radius: 6px; padding: 14px 16px; margin-top: 14px;
+  }
+  .callout.yellow { background: #fef9e7; border-left: 4px solid #d98a2e; }
+  .callout.green  { background: #eafaf1; border-left: 4px solid #27ae60; }
+  .callout.blue   { background: #e8f4fd; border-left: 4px solid #2980b9; }
+  .callout.wine   { background: #f6e9e4; border-left: 4px solid #a13a2c; }
+
+  /* ── 免責 ── */
+  .disclaimer {
+    background: #fff; border: 1px solid #ddd; border-radius: 6px;
+    padding: 16px 20px; font-size: 0.8rem; color: #777; line-height: 1.7;
+    width: 100%; max-width: 820px; margin-bottom: 16px;
+  }
+  .disclaimer strong { color: #555; }
+
+  /* ── 出典 ── */
+  .sources {
+    background: #fff9f0; border-radius: 6px; padding: 16px 24px;
+    width: 100%; max-width: 820px; margin-bottom: 24px;
+    font-size: 0.8rem; color: #666; line-height: 1.8;
+  }
+  .sources h3 { font-size: 0.85rem; color: #6d1b1b; margin-bottom: 8px; }
+  .sources a { color: #a13a2c; text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .sources ul { padding-left: 16px; }
+  .sources li { overflow-wrap: anywhere; }
+
+  /* ── バックリンク ── */
+  .back-link { text-align: center; margin-bottom: 20px; font-size: 0.9rem; }
+  .back-link a { color: #a13a2c; text-decoration: none; }
+  .back-link a:hover { text-decoration: underline; }
+
+  .bars { margin: 18px 0; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.85rem; color: #444; }
+  .bar-row .lbl { width: 190px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f0e6d6; border-radius: 6px; height: 22px; overflow: hidden; }
+  .bar-fill { background: #a13a2c; height: 100%; border-radius: 6px; }
+  .bar-fill.top { background: #b06b1a; }
+  .bar-row .val { width: 52px; flex-shrink: 0; font-size: 0.8rem; }
+  .arr { font-size:1.6rem; color:#a13a2c; flex:0 0 auto; text-align:center; }
+  @media (max-width: 560px) {
+    .bar-row .lbl { width: 116px; }
+    .card-body { padding: 40px 18px 24px 24px; }
+    .matrix-table { display: block; overflow-x: auto; white-space: nowrap; }
+    .compare-flow { flex-direction: column; }
+    .arr { transform: rotate(90deg); }
+    .matrix-table.wrap { display: table; white-space: normal; font-size: 0.8rem; }
+    .matrix-table.wrap th, .matrix-table.wrap td { padding: 8px 6px; }
+  }
+  .choice-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .choice { flex: 1; min-width: 150px; border: 2px dashed #d98a2e; border-radius: 10px; padding: 10px 12px; background: #fffdf8; font-size: 0.85rem; color: #444; line-height: 1.6; text-align: center; }
+  .choice b { display: block; font-family: 'Caveat', cursive; font-size: 1.5rem; color: #6d1b1b; }
+  .memo { background:#fffdf8; border:2px solid #6d1b1b; border-radius:8px; padding:16px 18px; margin:18px 0; }
+  .memo-title { text-align:center; font-weight:600; color:#6d1b1b; border-bottom:2px dashed #d98a2e; padding-bottom:8px; margin-bottom:8px; }
+  .memo-row { display:flex; gap:12px; padding:8px 0; border-bottom:1px dotted #ddd; font-size:0.86rem; line-height:1.6; color:#444; }
+  .memo-row:last-child { border-bottom:none; }
+  .memo-row b { flex:0 0 118px; color:#6d1b1b; }
+  .memo-row span { flex:1; }
+  .memo-row.opt { background:#f3f0ea; }
+  .mail { background:#fff; border:1.5px solid #e0d0b8; border-radius:8px; padding:16px 18px; margin:16px 0; font-size:0.88rem; color:#444; line-height:1.9; }
+  .matrix-table.wrap th:first-child, .matrix-table.wrap td:first-child { width: 24%; }
+  @media (max-width: 560px) { .choice-row { flex-direction: column; } .choice { min-width: 0; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <span class="cover-emoji">📈🔍🎍</span>
+  <h1>「求人倍率3倍」なら受かりやすい?<br>数字の読み方と、1月の動き方</h1>
+  <div class="subtitle">インサイドセールス 最新トピック 2026-12-30</div>
+  <div class="date-badge">テレアポ・インサイドセールス 毎朝解説</div>
+</div>
+
+<div class="card">
+  <span class="card-tab">01 今日のテーマ</span>
+  <div class="card-body">
+<h2>📈 11月の求人倍率は、2つの調査とも上がった</h2>
+<p><span class="highlight">求人倍率</span>とは、仕事を探す人1人に対して、求人が何人分あるかを表す数字です。2倍なら、1人に対して2人分の席がある計算です。11月分の数字が、12月に2つ公表されました。</p>
+<div class="num-cards">
+<div class="num-card"><div class="big-num">1.20倍</div><div class="num-label"><strong>🏛️ 有効求人倍率</strong><br>ハローワーク・全職種<br>前月より0.01ポイント上昇</div></div>
+<div class="num-card orange"><div class="big-num">3.09倍</div><div class="num-label"><strong>💻 転職求人倍率</strong><br>転職サービスdoda・全職種<br>前月より0.17ポイント上昇</div></div>
+</div>
+<p>同じ11月なのに、1.20倍と3.09倍。どちらかが間違っているのではなく、<strong>数えている場所が違います</strong>。今日は、この数字の読み方と、年明けの仕事探しへの生かし方を紹介します。</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">02 2つの違い</span>
+  <div class="card-body">
+<h2>⚖️ 「どこで数えたか」で、数字は変わる</h2>
+<table class="matrix-table wrap">
+<tr><th></th><th>🏛️ 有効求人倍率</th><th>💻 転職求人倍率</th></tr>
+<tr><td><strong>出している所</strong></td><td>厚生労働省</td><td>doda(民間の転職サービス)</td></tr>
+<tr><td><strong>数える場所</strong></td><td>全国のハローワーク</td><td>dodaの会員と、dodaの中途採用の求人</td></tr>
+<tr><td><strong>向いている使い方</strong></td><td>世の中全体の流れを見る</td><td>転職サービスを使う人が、流れを見る</td></tr>
+<tr><td><strong>営業の数字</strong></td><td>2.05倍<br>(2026年8月)</td><td>3.21倍<br>(2026年9月)</td></tr>
+</table>
+<p>営業の数字は、どちらの調査でも全体より高めです。同じ月の全体は、dodaの9月が2.89倍でした。営業は、仕事を探す人に対して求人が多い職種といえます。</p>
+<div class="callout wine">⚠️ 「営業」には、訪問する営業なども入っています。インサイドセールスや在宅だけの倍率ではありません。11月分の営業の数字は、今回は確認できませんでした。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">03 よくある誤解</span>
+  <div class="card-body">
+<h2>🤔 3倍でも、「3社に1社受かる」ではない</h2>
+<p>倍率が3倍だと、1人に3つの席が用意されているように見えます。でも、多くの人は何社にも応募します。架空の数字で考えてみましょう。</p>
+<div class="choice-row">
+<div class="choice"><b>300</b>💺 求人の席の数</div>
+<div class="choice"><b>100</b>🙋 仕事を探す人<br>=倍率は<strong>3倍</strong></div>
+<div class="choice"><b>1,000</b>📨 1人が10社に応募<br>=応募の合計</div>
+</div>
+<div class="cause-down">⬇</div>
+<div class="result-box">1,000 ÷ 300 = 1つの席に、約3.3件の応募</div>
+<p style="margin-top:14px;">倍率が3倍でも、1つの席には平均3件以上の応募が届きます。人気の求人なら、もっと集まるはずです。</p>
+<div class="compare-flow">
+<div class="compare-col highlight-col"><h3>🙆 倍率からわかること</h3><ul><li>席と人の、だいたいのバランス</li><li>先月や去年と比べた動き</li></ul></div>
+<div class="compare-col"><h3>🙅 倍率ではわからないこと</h3><ul><li>自分が受かる確率</li><li>未経験で応募できる席の数</li><li>在宅の席の数や、給料</li></ul></div>
+</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">04 数字で見る</span>
+  <div class="card-body">
+<h2>🎍 前回の年明けは、倍率が下がった</h2>
+<p>dodaの転職求人倍率(全職種)を、この1年で並べてみます。</p>
+<div class="bars">
+<div class="bar-row"><div class="lbl">2025年11月</div><div class="bar-track"><div class="bar-fill" style="width:77%"></div></div><div class="val">2.70倍</div></div>
+<div class="bar-row"><div class="lbl">🎄 2025年12月</div><div class="bar-track"><div class="bar-fill top" style="width:85%"></div></div><div class="val">2.96倍</div></div>
+<div class="bar-row"><div class="lbl">🎍 2026年1月</div><div class="bar-track"><div class="bar-fill top" style="width:73%"></div></div><div class="val">2.57倍</div></div>
+<div class="bar-row"><div class="lbl">2026年2月</div><div class="bar-track"><div class="bar-fill" style="width:69%"></div></div><div class="val">2.40倍</div></div>
+<div class="bar-row"><div class="lbl">2026年3月</div><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><div class="val">2.39倍</div></div>
+<div class="bar-row"><div class="lbl">2026年9月</div><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div><div class="val">2.89倍</div></div>
+<div class="bar-row"><div class="lbl">2026年10月</div><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div><div class="val">2.92倍</div></div>
+<div class="bar-row"><div class="lbl">2026年11月</div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><div class="val">3.09倍</div></div>
+</div>
+<p style="font-size:0.85rem;">※4〜8月は省いています。2025年11月と2026年2月は、公表された前月・前年との差から計算した値です。</p>
+<p>12月から1月にかけて、2.96倍から2.57倍へ下がりました。求人が減ったのでしょうか? 中身を見ると、違いました。</p>
+<div class="num-cards">
+<div class="num-card gray"><div class="big-num">+0.3%</div><div class="num-label"><strong>🏢 求人の数</strong><br>2026年1月・前月との比較</div></div>
+<div class="num-card gold"><div class="big-num">+15.5%</div><div class="num-label"><strong>🙋 転職したい人の数</strong><br>2026年1月・前月との比較</div></div>
+</div>
+<p>求人はほぼ同じで、<strong>探す人が一気に増えた</strong>のです。今年の11月はその逆でした。求人は0.2%増とほぼ横ばいで、探す人が5.4%減ったため、倍率が上がりました。</p>
+<div class="callout yellow">💡 倍率が動いたら、「求人」と「人」のどちらが動いたのかを見る。これだけで、ニュースの読み方が変わります。</div>
+<div class="callout blue">🔮 来月も同じ動きになるとは限りません。前回と同じなら1月は探す人が増える、という目安として使いましょう。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">05 流れで見る</span>
+  <div class="card-body">
+<h2>🗓️ 年末年始から1月後半までの動き方</h2>
+<p>探す人が増える時期は、準備ができている人ほど落ち着いて動けます。日付は目安です。</p>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">📝 12/30〜1/3:書類を整える</div><p class="step-desc">ハローワークは1月3日まで休みで、多くの会社も連絡が止まります。職務経歴書(=これまでの仕事をまとめた書類)を見直す時間にします。</p></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">🔎 1/4〜1/8:求人を選んで応募する</div><p class="step-desc">気になる求人を5つほど並べ、条件を比べます。仕事始めの週は返事が遅くなりがちなので、あせらず待ちます。</p></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">🎤 1/12〜1/22:面接と、次の応募</div><p class="step-desc">11日(月)は成人の日です。面接で聞かれたことをメモし、次に生かします。</p></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">📊 1月下旬:数字と結果を見直す</div><p class="step-desc">前回は、12月分の倍率が1月22日に公表されました。自分の応募の結果とあわせて見直します。</p></div></div>
+</div>
+<div class="callout green">🌱 早く応募すれば受かる、という意味ではありません。準備不足で急ぐより、合う求人をていねいに選ぶほうが大切です。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">06 自分の数字</span>
+  <div class="card-body">
+<h2>🧮 世の中の倍率より、「自分の通過率」を見る</h2>
+<p>倍率は自分では変えられません。でも、応募の結果なら見直せます。営業でアポの数字を見るのと、同じ考え方です。</p>
+<table class="matrix-table wrap">
+<tr><th>段階</th><th>架空の例</th><th>少ないときに見直すこと</th></tr>
+<tr><td>📨 <strong>応募した</strong></td><td>10社</td><td>条件をしぼりすぎていないか</td></tr>
+<tr class="warn"><td>📄 <strong>書類が通った</strong></td><td>1社(10%)</td><td>募集の条件に合う経験を、書類の上のほうに書けているか</td></tr>
+<tr><td>🎤 <strong>面接が進んだ</strong></td><td>1社</td><td>質問に、結論から答えられているか</td></tr>
+</table>
+<p>この例なら、面接の練習より先に、書類と応募先の選び方を見直します。</p>
+<div class="callout blue">🔢 10社くらいでは、たまたまの影響も大きい数字です。落ちた数で自分を責めず、次に直す場所を選ぶために使いましょう。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">07 求人票の見方</span>
+  <div class="card-body">
+<h2>🔎 倍率に出ない3つを、求人票で確かめる</h2>
+<table class="matrix-table wrap">
+<tr><th>確かめること</th><th>見る場所</th><th>面接での聞き方</th></tr>
+<tr><td>🌱 <strong>未経験でもよいか</strong></td><td>「必須」と「歓迎」の条件を分けて読む</td><td>「未経験で入った方は、最初の1か月に何をしますか?」</td></tr>
+<tr><td>🏠 <strong>どこまで在宅か</strong></td><td>「フルリモート」「一部在宅」「研修中は出社」など</td><td>「出社が必要なのは、どんなときですか?」</td></tr>
+<tr><td>🤝 <strong>働き方の種類</strong></td><td>雇用か、業務委託(=雇われず、仕事ごとに契約する働き方)か</td><td>「契約の形と、報酬の決まり方を教えてください」</td></tr>
+</table>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">08 マトリクス</span>
+  <div class="card-body">
+<h2>🗺️ 経験 × 急ぎ具合で、動き方を決める</h2>
+<table class="matrix-table wrap">
+<tr><th></th><th>⏰ 早く決めたい</th><th>🐢 じっくり選びたい</th></tr>
+<tr><th>💪 電話や接客の経験がある</th><td>📨 <strong>1月前半から応募</strong><br>実績を数字で書いて出す</td><td>⚖️ <strong>条件を先に3つ決める</strong><br>合う求人だけに出す</td></tr>
+<tr><th>🌱 はじめて</th><td>🚪 <strong>在宅以外も候補に</strong><br>出社や一部在宅の求人も見る</td><td>🎧 <strong>練習しながら探す</strong><br>電話の練習と書類づくりを進める</td></tr>
+</table>
+<p style="font-size:0.85rem;">※本記事で整理した目安です。生活費や今の仕事の都合に合わせて選んでください。</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">09 今日の一歩</span>
+  <div class="card-body">
+<h2>👣 気になる求人を1つ、3行でメモする</h2>
+<div class="today-box"><span class="emoji">✅</span><div class="title">今日からできる一歩</div><div class="desc"><strong>求人を1つ開き、「必須の条件」「在宅の範囲」「契約の形」を1行ずつ書き出しましょう。</strong>次に、必須の条件に合う自分の経験を1つ横に書きます。それが、職務経歴書に最初に書く内容の候補になります。</div></div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>【免責事項】</strong><br>
+  報酬・採用の結果には個人差があり、市場・時期・スキルによって変わります。本記事は一般的な解説で、採用や収入を保証するものではありません。応募数や通過率の例は架空のものです。紹介する求人媒体・企業・ツール・サービスの条件は変わるため、最新情報は各公式でご確認ください。
+</div>
+
+<div class="sources">
+  <h3>📎 参考情報・出典(基準日:2026年12月)</h3>
+  <p style="font-size:0.8rem;margin-bottom:6px;">以下は2026-12-30に検索結果の要約で確認したもので、原文ページは直接開けていません。</p>
+  <ul>
+    <li>有効求人倍率 2026年11月分(1.20倍・季節調整値、2026年12月25日公表):<a href="https://www.mhlw.go.jp/stf/newpage_78177.html">mhlw.go.jp</a>、<a href="https://www.psrn.jp/topics/detail.php?id=44171">psrn.jp</a></li>
+    <li>転職求人倍率 2026年11月分(3.09倍、求人数 前月比+0.2%、転職希望者数 −5.4%、2026年12月公表):<a href="https://doda.jp/guide/kyujin_bairitsu/">doda.jp</a>、<a href="https://www.zaikei.co.jp/releases/3783708/">zaikei.co.jp</a></li>
+    <li>同 2025年12月分(2.96倍、2026年1月22日公表):<a href="https://www.persol-career.co.jp/newsroom/news/research/2026/20260122_2082/">persol-career.co.jp</a></li>
+    <li>同 2026年1月分(2.57倍、求人数 +0.3%、転職希望者数 +15.5%、2026年2月19日公表):<a href="https://www.persol-career.co.jp/newsroom/news/research/2026/20260219_2096/">persol-career.co.jp</a></li>
+    <li>同 2026年3月分(2.39倍、2026年4月23日公表):<a href="https://www.persol-career.co.jp/newsroom/news/research/2026/20260423_2171/">persol-career.co.jp</a></li>
+    <li>同 2026年9月分(全体2.89倍、2026年10月22日公表)と営業の値(3.21倍):<a href="https://www.persol-career.co.jp/newsroom/news/research/2026/20261022_2335/">persol-career.co.jp</a>、<a href="https://doda.jp/guide/kyujin_bairitsu/data/">doda.jp</a></li>
+    <li>ハローワークの営業の値(2.05倍、2026年8月):<a href="https://innovel.jp/hiring-guide-sales/">innovel.jp</a>。民間サイトでの紹介をもとにしており、厚生労働省の職業別の表は直接確認できていません。</li>
+    <li>2つの倍率の決まりごと:<a href="https://directscout.recruit.co.jp/contents/article/17236/">directscout.recruit.co.jp</a>、<a href="https://doda.jp/guide/kyujin_bairitsu/index">doda.jp</a></li>
+    <li>応募の計算例・日程・マトリクスは、本記事で整理したものです。</li>
+  </ul>
+</div>
+
+<div class="back-link">
+  <a href="index.html">&larr; バックナンバー一覧へ</a>
+</div>
+
+</body>
+</html>
