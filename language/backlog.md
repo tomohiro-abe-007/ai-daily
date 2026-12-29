@@ -10,7 +10,10 @@
 - 英語の by と until(「までに」と「まで」、not until、by the time)── 12-29の「まで/までに」のワナの英語側の深掘り
 - スペイン語の hasta que + 接続法/直説法(Espera hasta que llegue / Esperé hasta que llegó)── 12-29の hasta の発展
 - スペイン語の hasta =「〜でさえ」(Hasta un niño lo sabe、incluso との比較)── 12-29の hasta の別の意味
-- スペイン語のお店の営業時間とセールの掲示を読む(horario/festivos/cerrado por vacaciones/rebajas)── 12-29の街の表示の発展
+- スペイン語で服を試着・返品する会話(¿Me lo puedo probar?/Me queda grande/Quería devolver esto)── 12-30の返品の貼り紙の発展
+- 英語で返品・交換を頼む(I'd like to return this / Can I exchange it? / receipt / refund と store credit)── 12-30の英語側の発展
+- スペイン語の tirar のいろいろな意味(引く・捨てる・投げる、tirar de)── 12-30のドアの表示の発展
+- スペイン語の por と「理由」(cerrado por reformas / gracias por / por eso)── 12-30の cerrado por の発展、por/para 既出回との重複を要確認
 - 英語の take + off / out / back / up など、take の句動詞(切る・脱ぐ・差し引く)── 12-28の take an inch off の発展
 - 英語の leave の使い方(Leave it / leave the door open / leave home、「そのままにする」と「去る」)── 12-28の Leave the fringe の発展
 - 英語とスペイン語の「ニセの友だち」形容詞編(largo=長い、sensible=敏感な、actual=現在の、éxito=成功)── 12-27の largo の発展、既出回との重複を要確認
@@ -132,6 +135,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-30: お店の貼り紙を読む(読む順番、Abierto/Cerrado/Horario、Sale と For sale、horario partido/ininterrumpido、festivo/laborable、cerrado por vacaciones/reformas、Volvemos el 7、rebajas/oferta/2ª unidad al 50 %/2x1 の計算、cambio/devolución、Tirar/Empujar)── 12-29の街の表示の発展
 - 2026-12-29: スペイン語の desde と hasta(時間・場所・量の「まで」、until/to/up to→hasta、from/since→desde、desde el lunes hasta el viernes と de lunes a viernes の冠詞の差、まで=hasta/までに=para、no abrimos hasta las diez、Hasta luego/ahora/mañana、広告の hasta 50 %・desde 20 €)── 12-28の Hasta los hombros の発展
 - 2026-12-28: 英語で美容院に行く(appointment と reservation、walk-ins、Just a trim、off=切る量 と to=残す位置、インチとセンチ、fringe/bangs・layers・thin it out、on the sides/on top、How much do you want taken off?、Leave the fringe、米英のチップの目安、パッチテスト、hasta los hombros)── 12-27の逆向きブリッジ
 - 2026-12-26: 英語で「やってもらった」を言う(I cut my hair と I had my hair cut、have/get + 物 + 過去分詞、have と get の文体差、時制は have だけ動く、I have fixed it との語順の差、くらしの表現8つ、スマホ修理の会話、被害の I had my bike stolen、スペイン語 Me he cortado el pelo / llevar a arreglar / mandar arreglar)── 12-24・12-25の修理依頼の続編
