@@ -2,6 +2,10 @@
 
 ## 未解説テーマ（エバーグリーン）
 
+- スペイン語の「〜しますように」¡Que + 接続法!(¡Que tengas un buen día! / ¡Que te mejores! / ¡Que aproveche!)── 12-31のあいさつの発展、既出回との重複を要確認
+- スペインの1月6日 Reyes(公現祭)の言葉(los Reyes Magos / roscón / cabalgata / regalo)── 12-31の年末年始の続編、1月5日ごろ向き
+- 英語とスペイン語の「お祝いの一言」(Congratulations! / ¡Enhorabuena! / ¡Felicidades! の使い分け)── 12-31の feliz の発展
+- 英語の going to と will、スペイン語の voy a と未来形の使い分け ── 12-31の抱負の発展、既出回との重複を要確認
 - スペインの賃貸ルール2026年改正で契約書の読み方はどう変わる?(RDL 29/2026: 途中解約の違約金なし、修理の15日ルール、契約延長)── 12-22・12-25の更新回、最新の公式条文を要確認
 - スペイン語の「うっかりの se」(Se me ha caído / Se me ha olvidado / Se me han perdido las llaves)── 12-25の Se me ha roto の発展
 - スペイン語の過去分詞の不規則形(roto/abierto/hecho/puesto/escrito/visto)── 12-25の roto の発展
@@ -135,6 +139,7 @@
 - スペイン語の電話の受け答え(¿Diga?/¿Sí?/De parte de quién/Se ha equivocado)── 12-19の番号を伝える会話の続編
 
 ## 解説済みテーマ
+- 2026-12-31: 年越しのあいさつと新年の抱負(Have a happy New Year と Happy New Year、a と 's のワナ、año と ano、¡Feliz entrada de año!、igualmente、Nochevieja と12粒のぶどう・cuartos、1〜12の数、I'm going to と Voy a)── 大みそかの季節回
 - 2026-12-30: お店の貼り紙を読む(読む順番、Abierto/Cerrado/Horario、Sale と For sale、horario partido/ininterrumpido、festivo/laborable、cerrado por vacaciones/reformas、Volvemos el 7、rebajas/oferta/2ª unidad al 50 %/2x1 の計算、cambio/devolución、Tirar/Empujar)── 12-29の街の表示の発展
 - 2026-12-29: スペイン語の desde と hasta(時間・場所・量の「まで」、until/to/up to→hasta、from/since→desde、desde el lunes hasta el viernes と de lunes a viernes の冠詞の差、まで=hasta/までに=para、no abrimos hasta las diez、Hasta luego/ahora/mañana、広告の hasta 50 %・desde 20 €)── 12-28の Hasta los hombros の発展
 - 2026-12-28: 英語で美容院に行く(appointment と reservation、walk-ins、Just a trim、off=切る量 と to=残す位置、インチとセンチ、fringe/bangs・layers・thin it out、on the sides/on top、How much do you want taken off?、Leave the fringe、米英のチップの目安、パッチテスト、hasta los hombros)── 12-27の逆向きブリッジ
