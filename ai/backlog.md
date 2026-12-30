@@ -2,6 +2,8 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2026-12-31: OpenAI ChatGPT for Mac「Skydive」（2026年12月14日ごろ報道・ライブ画面で操作・17倍/26倍速はOpenAI主張・有料プラン中心・モデル名/対象は記事で差・Zapier/Mac Observer/Let's Data Science検索要約のみ・公式で要確認）
+
 - 2026-12-30: Google Gemini Helium（2026年12月18日公開とGoogle公式ブログ・検索結果で確認・Hydrogen後継・サブエージェント向け・Gemini API/AI Studio/Antigravity/Geminiアプリ・知識は2026年3月ごろ・数値/料金は未採用・本文未読・公式で要確認）
 
 - 2026-12-29: Google Search Console API にAI検索（AI Overviews/AI Mode）データ追加（2026年12月・12月9日と報じる記事あり・scope=generativeAi・5月18日分から・両者は合算・Search Engine Roundtable/PPC Land/Techwyse検索要約のみ・公式で要確認）
@@ -291,3 +293,5 @@
 - 候補: OpenAI ChatGPT for Sales（2026年11月ごろと報道・要一次確認）／ ChatGPT Plusへの常時稼働パーソナルエージェント展開（12月2日と一部recapが報道・要一次確認）
 
 - 候補: Apple iOS 27.3 beta で Siri のAI要求の1日上限が320→20に減ったとする報道（単一まとめ記事・要一次確認）／ GitHub上の偽Claude Code skillsに資格情報窃取マルウェア（487リポジトリと報道・要一次確認）
+
+- 候補: Moonshot Kimi K3.2 Flash（画像・動画対応・100万トークン・2026年12月・まとめ記事のみ・要一次確認）／ Meta Muse Video 2・Image 2 / Google EmbeddingGemma for Biomedicine（要一次確認）
