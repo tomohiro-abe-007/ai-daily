@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2026-12-31</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+
+  .hill { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; align-items:end; margin:16px 0 6px; }
+  .hb { text-align:center; font-size:0.7rem; line-height:1.45; color:#555; }
+  .hb .bar { border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:700; font-size:0.78rem; color:white; background:#1e7a5a; }
+  .hb .zero { background:#ddd; color:#777; height:28px; }
+  .hb .low { height:46px; background:#7fb79f; }
+  .hb .up { height:130px; background:linear-gradient(to bottom right, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .top { height:130px; }
+  .hb .down { height:130px; background:linear-gradient(to bottom left, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .cap { min-height:78px; border-top:3px solid #2a4d7a; padding-top:5px; }
+  .hb .cap b { display:block; color:#2a4d7a; font-size:0.74rem; }
+  @media (max-width: 540px) { table.cmp { font-size:0.78rem; } table.cmp tbody th { white-space:normal; width:27%; } table.cmp th, table.cmp td { padding:8px 7px; } }
+
+  .bars { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:end; margin:16px 0 8px; }
+  .bc { text-align:center; }
+  .bn { font-weight:700; color:#2a4d7a; font-size:1.1rem; margin-bottom:4px; }
+  .bb { background:#8fb0cc; border-radius:8px 8px 0 0; max-width:90px; margin:0 auto; }
+  .bt { border-top:3px solid #2a4d7a; padding-top:5px; font-size:0.72rem; color:#666; min-height:44px; }
+  .bt b { display:block; color:#2a4d7a; font-size:0.8rem; }
+  .bc.n .bn { color:#c8884a; } .bc.n .bb { background:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #1f5f73 0%, #0e2c3a 100%);">
+  <div class="meta">2026-12-31(木)・税制ニュース（12/25に閣議決定された大綱より）＋手続きの基礎</div>
+  <h1>🛠️ 1人法人スタート 最新トピック 2026-12-31<br>大きな設備は「買う前の認定」で税金が変わる ── 経営強化税制は3年延長の方針</h1>
+  <div class="desc">機械やソフトなど、大きな買い物をした会社の税金を軽くする「中小企業経営強化税制」。2027年3月末で終わる予定でしたが、延長の方針が決まりました。ただし、買ってから知っても間に合わないことが多い制度です。来年の買い物リストを作る前に、順番だけは覚えておきましょう。</div>
+  <div style="margin-top:10px"><span class="htag">#中小企業経営強化税制</span><span class="htag">#経営力向上計画</span><span class="htag">#設備投資</span><span class="htag">#即時償却</span><span class="htag">#税額控除</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">この税制を使うときの順番</div>
+    <div class="bv">計画 → 国の認定 → 買う</div>
+    <div class="bs">先に買ってしまうと、使えなくなることがある</div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">いまの期限</div><div class="sv">2027年<br>3月31日</div><div class="su">この日までに手に入れ、<br>使い始める</div></div>
+    <div class="stat now"><div class="sl">大綱の方針</div><div class="sv">3年延長</div><div class="su">2030年3月31日まで<br>（法律はまだ成立前）</div></div>
+    <div class="stat"><div class="sl">1人社長には</div><div class="sv">40万円〜</div><div class="su">これより安い備品は<br>別の制度の出番</div></div>
+  </div>
+  <div class="info">📖 <b>大綱</b>（たいこう）とは、来年度の税金のルールをどう変えるかをまとめた政府の方針書。国会で法律が通って、はじめて正式に決まります。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🎁 ② どう得になる？ 2つから1つを選ぶ</div>
+  <div class="matrix">
+    <div class="mx m"><div class="mh">⏩ 即時償却（そくじしょうきゃく）</div><div class="mb">ふつうは何年かに分ける設備の費用を、<b>最初の年に全額</b>経費にできる。<br>→ 税金を<b>先送り</b>する効果。何年かの合計で見た経費の額は同じ。</div></div>
+    <div class="mx k"><div class="mh">✂️ 税額控除（ぜいがくこうじょ）</div><div class="mb">買った金額の<b>10%</b>を、法人税から直接引ける（資本金3,000万円以下の場合。3,000万円超1億円以下は7%）。<br>→ 税金そのものが<b>減る</b>効果。</div></div>
+  </div>
+  <p><b>例：200万円の機械を買い、その年の法人税が75万円だった会社</b>（資本金300万円・架空の例）</p>
+  <div class="flow">
+    <div class="fb"><b>計算上の控除</b>200万円×10%<br><span style="font-size:1.1rem;font-weight:700;color:#2a4d7a">20万円</span></div><div class="fa">→</div>
+    <div class="fb me"><b>今年引ける上限</b>75万円×20%<br><span style="font-size:1.1rem;font-weight:700;color:#c8884a">15万円</span></div><div class="fa">＋</div>
+    <div class="fb"><b>残りは翌年へ</b>1年だけ持ち越し<br><span style="font-size:1.1rem;font-weight:700;color:#1e7a5a">5万円</span></div>
+  </div>
+  <p>控除には「法人税額の20%まで」という上限があります。つまり<span class="hlo">赤字で法人税が0円の年は、引く相手がありません</span>。設立まもない会社では、思ったほど効かないこともあります。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧭 ③ そもそも対象？ 値段と種類で見分ける</div>
+  <table class="cmp">
+    <thead><tr><th>買うもの</th><th>この税制の最低金額<br>（1台・1つあたり）</th></tr></thead>
+    <tbody>
+      <tr><th>⚙️ 機械装置</th><td class="hi">160万円以上</td></tr>
+      <tr><th>🖨️ 工具・器具備品</th><td class="hi">40万円以上<br>（2026年3月までの取得は30万円以上）</td></tr>
+      <tr><th>💡 建物附属設備<br>（照明・空調など）</th><td class="hi">60万円以上</td></tr>
+      <tr><th>💻 ソフトウェア</th><td class="hi">70万円以上</td></tr>
+    </tbody>
+  </table>
+  <ul class="check-list">
+    <li><span class="ck-bad">✗</span><span><b>中古品</b>や、<b>人に貸すためのもの</b>は対象外</span></li>
+    <li><span class="ck-bad">✗</span><span>複数台の<b>合計</b>で最低金額をこえてもダメ。1台ごとに見る</span></li>
+    <li><span class="ck-bad">！</span><span>金額をこえても、性能や使い道、<b>業種</b>の条件がある。自社の仕事が対象の事業（指定事業）か、先に確認</span></li>
+    <li><span class="ck">✓</span><span><b>青色申告</b>をしている中小企業であること</span></li>
+  </ul>
+  <div class="info">🖥️ <b>20万円のパソコンなら？</b> この税制ではなく「少額減価償却資産の特例」を考えます。1つ40万円未満のものを、年300万円まで、その年の経費にできる制度です（青色申告の中小企業など。2026年4月以後に取得する場合）。<b>国の認定はいりません。</b></div>
+</div>
+
+<div class="card">
+  <div class="sec-title">🔤 ④ よく使われる「A類型」と「B類型」</div>
+  <table class="cmp">
+    <thead><tr><th>くらべる点</th><th>A類型<br>（良い設備かどうか）</th><th>B類型<br>（もうかる計画かどうか）</th></tr></thead>
+    <tbody>
+      <tr><th>条件</th><td>古いモデルより、生産性が年平均1%以上アップ</td><td>投資の利益率が年平均7%以上の見込み</td></tr>
+      <tr><th>最初に<br>もらう紙</th><td class="hi">メーカーを通じて<br>「工業会の証明書」</td><td class="hi">投資計画を<br>経済産業局が確認した書類</td></tr>
+      <tr><th>向く人</th><td>カタログにある製品を買う</td><td>設備を組み合わせて使う</td></tr>
+    </tbody>
+  </table>
+  <p>1人社長が最初に調べるなら、書類の少ないA類型からが入りやすいでしょう。販売店に<span class="hlg">「経営強化税制のA類型の証明書は出ますか？」</span>と聞けば、対象の製品かどうかの手がかりになります。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🪜 ⑤ 手続きの流れ（A類型の場合）</div>
+  <div class="f-step"><div class="f-num">1</div><div class="f-text"><b>見積もりをとる</b> ── 販売店に証明書のことも聞く</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>工業会の証明書を受け取る</b></div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>「経営力向上計画」を出す</b> ── 会社をどう良くするかを書く書類。提出先は業種ごとの役所</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num now">4</div><div class="f-text"><b>認定を受ける</b> ── ふつう30日ほどが目安。書き直しがあれば、もっとかかる</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">5</div><div class="f-text"><b>設備を買って、使い始める</b> ── 買っただけではダメ。仕事で使って初めて対象</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">6</div><div class="f-text"><b>決算の申告で書類をつける</b> ── 明細書と、計画・認定書の写しなど</div></div>
+  <div class="warn">🚑 <b>先に買ってしまったら</b>：買った日から<b>60日以内</b>に申請書が役所に届けば、認められる例外があります（A・B類型など。使えない類型もある）。さらに、<b>使い始めた事業年度のうちに認定まで</b>受ける必要があります。例外をあてにせず、先に認定を受けるのが安全です。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">⏰ ⑥ 3月決算の会社は「年度末のわな」に注意</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">🛒</div><b>3月上旬に購入</b>先に使い始める</div><div class="fa">→</div>
+    <div class="fb"><div class="ic">📮</div><b>3月中旬に申請</b>60日以内なので安心？</div><div class="fa">→</div>
+    <div class="fb me"><div class="ic">😱</div><b>認定が4月</b>年度をまたぎ、使えないおそれ</div>
+  </div>
+  <p>60日ルールを守っても、認定が決算日をこえると間に合いません。3月までに使いたい人は、<span class="hlo">1月のうちに販売店と税理士へ相談</span>しましょう。延長の法律が通れば、4月以降に落ち着いて買う道もあります。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">📰 ⑦ 大綱で何が変わる？（令和9年度・まだ方針）</div>
+  <table class="cmp">
+    <thead><tr><th>項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><th>📅 期限</th><td>3年延長。ただしD類型（会社の買収などに使う型）は、2027年3月31日で終わる</td></tr>
+      <tr><th>🤖 新しい型</th><td>「省力化投資」の型を追加。人手を減らす設備などが対象。計画には、<b>続けて働く社員の給料を3%以上増やす</b>目標などが必要</td></tr>
+      <tr><th>⚠️ きびしい点</th><td>新しい型は、使い始めた年度に賃上げなどの目標へ届かないと、優遇を受けられない</td></tr>
+      <tr><th>🧰 似た制度</th><td>「中小企業投資促進税制」は2年延長。認定なしで、30%の特別償却（多めの経費）か7%の税額控除を選ぶ（控除は資本金3,000万円以下）</td></tr>
+    </tbody>
+  </table>
+  <p>今回の調べで<b>確認できなかったこと</b>は2つ。A・B類型の細かな条件が4月以降も同じかどうかと、社員のいない会社が新しい型を使えるかどうかです。春に出る中小企業庁の新しい手引きを待ちましょう。</p>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🌱 ⑧ 設立1年目でも申請できる？</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">⭕ できる場合がある</div><div class="mb">最初の決算がまだでも、計画の対象になる。数か月の実績を1年分に換算するなど、<b>合理的な方法で「今の数字」を出せる</b>ことが前提。</div></div>
+    <div class="mx p"><div class="mh">❌ できない</div><div class="mb"><b>「これから開業するため」の計画</b>は対象外。事業を良くするための制度なので、比べるもとの実績がないと申請できない。</div></div>
+  </div>
+  <p>だから設立直後は、まず<span class="hlg">毎月の売上と経費をきちんと記録する</span>のが近道です。その数字が、計画の「今」の欄になります。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑨ 生成AIで「買い物リスト」を仕分ける</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    来年買う予定の設備を、税理士に相談する前に整理したいです。<br>
+    ・業種：<span class="fill">印刷業</span>／決算月：<span class="fill">3月</span>／資本金：<span class="fill">300万円</span>／青色申告：<span class="fill">あり</span><br>
+    ・買うもの：<span class="fill">印刷機 200万円・新品・2月／パソコン 20万円・新品・4月</span><br>
+    <b>①品名 ②1台の金額 ③新品か中古か ④買う月と使い始める月 ⑤買わないと困ること</b>の表にしてください。<br>
+    最後に、販売店への質問と税理士への質問を3つずつ。税制の対象かどうかは断定せず、質問の形にしてください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✗</span><span>税率や期限をAIの答えだけで決めない。改正の前後は、古い数字がまざりやすい時期です。</span></li>
+    <li><span class="ck-bad">✗</span><span>見積書を丸ごと貼らない。取引先の名前や担当者名は消してから使いましょう。</span></li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧠 ⑩ 社長のマインド：「税金が減るから買う」をやめる</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">💸</div><b>出ていくお金</b><span style="font-size:1.15rem;font-weight:700;color:#b54040">200万円</span></div><div class="fa">＞</div>
+    <div class="fb"><div class="ic">✂️</div><b>税額控除の最大</b><span style="font-size:1.15rem;font-weight:700;color:#1e7a5a">20万円</span></div>
+  </div>
+  <p>税金の優遇は、買い物の「おまけ」です。必要のない機械を買えば、手元のお金は減ります。順番は<b>「仕事に必要か」→「払っても資金は回るか」→「使える税制はあるか」</b>。この3つ目だけを先に考えないようにしましょう。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📌 ⑪ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>経営強化税制は<b>3年延長の方針</b>（2030年3月31日まで）。まだ法律は成立していない。</span></li>
+    <li><span class="n">2.</span><span>順番は<b>計画 → 認定 → 買う</b>。後から申請できる60日の例外は、あてにしない。</span></li>
+    <li><span class="n">3.</span><span>40万円未満の備品は、認定のいらない<b>少額の特例</b>を先に考える。</span></li>
+    <li><span class="n">4.</span><span>赤字の年は、税額控除の効果が出にくい。どちらを選ぶかは税理士と試算を。</span></li>
+  </ul>
+  <div class="info">✅ <b>今日やること（5分）</b>：2027年に買いたいものを3つ書き、横に「1台の金額」と「買いたい月」をメモする。40万円以上のものがあれば、丸をつけて、年明けに税理士か販売店へ聞きましょう。</div>
+  <div class="source">
+    <b>出典：令和9年度税制改正（方針の段階）</b><br>
+    ・財務省「令和9年度税制改正の大綱」（令和8年12月25日 閣議決定。3年延長）：<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/20261225taikou.pdf">https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/20261225taikou.pdf</a><br>
+    ・EY税理士法人「令和9年度税制改正大綱（概要版）」（D類型の廃止・省力化投資の型・投資促進税制の2年延長）：<a href="https://www.ey.com/ja_jp/technical/ey-japan-tax-library/tax-alerts/2026/tax-alerts-12-23">https://www.ey.com/ja_jp/technical/ey-japan-tax-library/tax-alerts/2026/tax-alerts-12-23</a><br>
+    ・タクスリンク税理士事務所（2030年3月31日までの延長、新しい型の条件）：<a href="https://suehirotax.jp/blog/14330">https://suehirotax.jp/blog/14330</a><br>
+    <b>出典：いまの制度（令和8年度）</b><br>
+    ・中小企業庁「支援措置活用の手引き」（令和8年4月1日版。控除率・期限・60日の例外）：<a href="https://www.chusho.meti.go.jp/keiei/kyoka/pdf/tebiki_zeiseikinyu.pdf">https://www.chusho.meti.go.jp/keiei/kyoka/pdf/tebiki_zeiseikinyu.pdf</a><br>
+    ・中小企業庁「経営力向上計画 策定の手引き」（取得前の認定が原則）：<a href="https://www.chusho.meti.go.jp/keiei/kyoka/pdf/tebiki_keieiryoku.pdf">https://www.chusho.meti.go.jp/keiei/kyoka/pdf/tebiki_keieiryoku.pdf</a><br>
+    ・J-Net21「中小企業経営強化税制、中小企業投資促進税制」（20%の上限・翌年への繰越し）：<a href="https://j-net21.smrj.go.jp/support/publicsupport/ffsr28000000caa6.html">https://j-net21.smrj.go.jp/support/publicsupport/ffsr28000000caa6.html</a><br>
+    ・農林水産省の税制資料（設備ごとの最低金額）：<a href="https://www.maff.go.jp/j/aid/zeisei/nou/attach/pdf/index-111.pdf">https://www.maff.go.jp/j/aid/zeisei/nou/attach/pdf/index-111.pdf</a><br>
+    ・国税庁「令和8年度 法人税関係法令の改正の概要」（少額の特例40万円未満・年300万円）：<a href="https://www.nta.go.jp/publication/pamph/hojin/kaisei_gaiyo2026/pdf/G.pdf">https://www.nta.go.jp/publication/pamph/hojin/kaisei_gaiyo2026/pdf/G.pdf</a><br>
+    ・厚生労働省 北海道厚生局「よくある質問」（実績が短い場合の扱い。古い版の可能性あり）：<a href="https://kouseikyoku.mhlw.go.jp/hokkaido/000390774.pdf">https://kouseikyoku.mhlw.go.jp/hokkaido/000390774.pdf</a><br>
+    ・経営力向上計画の解説（60日の例外と、同じ年度内の認定。民間）：<a href="https://kmp.or.jp/keieiryoku-kojo-keikaku-nintei/">https://kmp.or.jp/keieiryoku-kojo-keikaku-nintei/</a><br>
+    ※上記のサイトへ直接接続できなかったため、検索結果に表示された記載をもとにまとめています。年度内の認定、標準30日、設立1年目の扱いは、民間の解説や古い版の資料で確認したものを含みます。申請の前に、必ず最新の手引きを確認してください。<br>
+    ・関連記事：<a href="2026-12-22.html">備品の10万円・20万円の線が変わる（12/22）</a>、<a href="2026-07-10.html">少額の特例は40万円未満に（7/10）</a>、<a href="2026-12-19.html">大綱の3つのポイント（12/19）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。業種・資本金・決算月・設備の内容など、会社の状況によって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家にご相談ください。現行制度の金額・率は2026年度（令和8年度）のもの、改正の内容は令和9年度税制改正の大綱（2026年12月25日閣議決定）の段階のもので、今後の国会審議などで変わる可能性があります。2026年12月31日時点で確認できた情報にもとづいています。計算例は説明用の架空のものです。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
