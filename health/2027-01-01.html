@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2027-01-01</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .tl { margin:16px 0; }
+  .tl-track { display:flex; border-radius:8px; overflow:hidden; font-size:.78rem; text-align:center; color:#fff; }
+  .tl-seg { padding:10px 4px; line-height:1.4; }
+  .tl-ok { background:#2aaa7a; flex:4; }
+  .tl-mid { background:#e09040; flex:3; }
+  .tl-ng { background:#c0524a; flex:1; }
+  .tl-bed { background:#0d3660; flex:0 0 64px; }
+  .tl-scale { display:flex; justify-content:space-between; font-size:.72rem; color:#777; margin-top:4px; padding:0 2px; }
+  .result-row { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed #ddd; font-size:.88rem; }
+  .result-row:last-child { border-bottom:none; }
+  .result-row .ico { font-size:1.4rem; line-height:1.2; }
+  .verdict { display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:8px; font-weight:700; margin-left:4px; }
+  .v-no { background:#e8e8e8; color:#555; }
+  .v-mix { background:#fff0c8; color:#8a6000; }
+  .v-yes { background:#fbe8e6; color:#a0291e; }
+</style>
+<style>
+  .ci{position:relative;height:74px;margin:18px 6px 4px;border-bottom:2px solid #999}
+  .ci .zero{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #888}
+  .ci .line{position:absolute;top:38px;height:6px;border-radius:3px;background:#7a5abf}
+  .ci .pt{position:absolute;top:32px;width:18px;height:18px;border-radius:50%;background:#5a3a9a;transform:translateX(-50%)}
+  .ci .n{position:absolute;top:6px;font-size:.78rem;transform:translateX(-50%);white-space:nowrap;color:#5a3a9a;font-weight:700}
+  .ci-l{display:flex;justify-content:space-between;font-size:.76rem;color:#666;gap:8px}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">Health &amp; Nutrition Daily ・ 2027-01-01</div>
+  <h1>健康・栄養 最新トピック 2027-01-01 ── 塩を「カリウム入り」にかえると、血圧が下がる人・下がらない人がいる? 608人の試験で「体質の差」が消えた理由を読む</h1>
+  <div class="subtitle">「私は塩に強い体質」「あの人は塩に弱い体質」。そんな個人差は、1回ためせばわかるのでしょうか。塩の置きかえ試験を調べ直した論文から、「自分に合う食事」を考えるときの大事なコツを学びます。</div>
+  <div style="margin-top:12px"><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🧂 塩とカリウム</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🧬 精密栄養学</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🎲 個人差の読み方</span></div>
+</div>
+
+<div class="card">
+  <h2>📰 今日の話を一言で</h2>
+  <p>カリウム入りの塩を4週間ためして、「よく効いた人」と「効かなかった人」に分けました。ところが、その後の12か月を見ると、<strong>2つの組の効き方に、はっきりした差は見つかりませんでした</strong>。最初の差の多くは、体質ではなく<strong>血圧の「たまたまのゆれ」</strong>だったと、著者らは考えています。</p>
+  <div class="num-row">
+    <div class="num-card"><div class="big">608<span class="unit">人</span></div><div class="desc">最初の4週間に<br>血圧の変化を調べた人数</div></div>
+    <div class="num-card blue-bg"><div class="big">4<span class="unit">週間</span></div><div class="desc">「効いた・効かない」を<br>分けたおためし期間</div></div>
+    <div class="num-card orange-bg"><div class="big">12<span class="unit">か月</span></div><div class="desc">その後、本当に差があるか<br>を確かめた期間</div></div>
+  </div>
+  <p style="font-size:.8rem;color:#777">出典:Hypertension 2026年1月号(2025年11月オンライン公開)。基準日 2026年12月</p>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉をそろえよう</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">カリウム入りの塩</div>ふつうの塩(塩化ナトリウム)の一部を、<strong>塩化カリウム</strong>などにかえた塩。ナトリウムが減り、カリウムが増えます。</div>
+    <div class="def-item"><div class="dterm">上の血圧</div>心臓が縮んで血液を押し出すときの圧力。単位は<strong>mmHg</strong>(ミリメートル水銀柱)。</div>
+    <div class="def-item"><div class="dterm">食塩感受性</div>塩のとり方で<strong>血圧が変わりやすい性質</strong>。人によって差があると考えられています。</div>
+    <div class="def-item"><div class="dterm">平均への回帰</div>たまたま高く(低く)出た数字は、<strong>測り直すと、ふだんの値に近づきやすい</strong>こと。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🔬 どうやって調べた?</h2>
+  <p>中国の農村で行われた、2007年発表のランダム化比較試験(くじ引きで組を分ける試験)のデータを使っています。参加したのは、心臓や血管の病気がある人など、<strong>病気のリスクが高い人たち</strong>です。</p>
+  <div class="flow">
+    <div class="flow-step">1️⃣ 全員が4週間<br><strong>カリウム入りの塩</strong></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step purp">2️⃣ 血圧の変化で<br><strong>「効いた」「効かない」</strong><br>に見かけ上分ける</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step alt">3️⃣ くじ引きで<br>カリウム入りの塩<br>または ふつうの塩</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">4️⃣ 12か月<br>血圧を追う</div>
+  </div>
+  <p>使った塩の中身は、塩化ナトリウム65%、塩化カリウム25%、硫酸マグネシウム10%でした。</p>
+</div>
+
+<div class="card purple">
+  <h2>📊 結果:「効かなかった人」にも効いていた</h2>
+  <p>その後の12か月で、上の血圧がどれだけ下がったか(平均の効果)を並べます。</p>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">😀 最初「よく効いた」組</div><div style="font-size:1.7rem;font-weight:700">−2.2<span style="font-size:.85rem"> mmHg</span></div></div>
+    <div class="mx-cell" style="background:#efe8fb;border:2px solid #7a5abf"><div class="mx-head" style="color:#5a3a9a">😐 最初「効かなかった」組</div><div style="font-size:1.7rem;font-weight:700">−7.2<span style="font-size:.85rem"> mmHg</span></div></div>
+  </div>
+  <p>もし体質で決まるなら、「よく効いた」組のほうが大きく下がるはずです。でも、<strong>そうはなりませんでした</strong>。</p>
+  <div class="warn"><strong>💡 「効かなかった組のほうがよく効く」とも読めません:</strong>2つの組の差は、偶然でも起こりうる範囲でした(P=0.068。ふつう0.05より小さいと「差がある」と判断します)。言えるのは<strong>「最初の分類は、その後の効き方を言い当てなかった」</strong>ということです。</div>
+</div>
+
+<div class="card red">
+  <h2>🎲 なぜ「見かけの体質差」が生まれるの?</h2>
+  <p>血圧は、同じ人でも測るたびにゆれます。<strong>たとえ話</strong>で見てみましょう。ふだんの血圧がどちらも140で、塩の効果もどちらも「−5」の2人がいるとします。</p>
+  <p style="margin-top:12px"><strong>Aさん:1回目が、たまたま高く出た</strong></p>
+  <div class="rtm-row"><div class="lbl">1回目</div><div class="rtm-track"><div class="rtm-dot" style="left:77%;width:40px;border-radius:9px;background:#c0392b;font-size:.72rem">148</div></div><div style="min-width:86px">たまたま高い</div></div>
+  <div class="rtm-row"><div class="lbl">4週間後</div><div class="rtm-track"><div class="rtm-dot" style="left:33%;width:40px;border-radius:9px;background:#1a7a5a;font-size:.72rem">135</div></div><div style="min-width:86px"><strong>−13</strong> 😀</div></div>
+  <p style="margin-top:12px"><strong>Bさん:1回目が、たまたま低く出た</strong></p>
+  <div class="rtm-row"><div class="lbl">1回目</div><div class="rtm-track"><div class="rtm-dot" style="left:23%;width:40px;border-radius:9px;background:#1a5e8a;font-size:.72rem">132</div></div><div style="min-width:86px">たまたま低い</div></div>
+  <div class="rtm-row"><div class="lbl">4週間後</div><div class="rtm-track"><div class="rtm-dot" style="left:33%;width:40px;border-radius:9px;background:#1a7a5a;font-size:.72rem">135</div></div><div style="min-width:86px"><strong>+3</strong> 😐</div></div>
+  <p style="margin-top:12px">本当の効果は同じなのに、Aさんは「よく効く体質」、Bさんは「効かない体質」に見えてしまいます。</p>
+  <p style="font-size:.8rem;color:#777">※この2人の数字は、しくみを説明するための架空の例です。研究のデータではありません。</p>
+  <p>実際の研究でも、「よく効いた」とされた人たちは、<strong>最初の血圧がかなり高め</strong>でした。著者らは、これを平均への回帰のしるしと見ています。</p>
+</div>
+
+<div class="card orange">
+  <h2>⚖️ でも「個人差はない」と決めるのは早い</h2>
+  <p>塩と血圧の個人差については、ちがう見方の研究もあります。</p>
+  <div class="scroll"><table class="ev-table">
+    <tr><th>研究</th><th>調べたこと</th><th>わかったこと</th></tr>
+    <tr><td><strong>今回の論文</strong><br>608人</td><td>塩を<strong>カリウム入りにかえた</strong>ときの反応</td><td>本当の個人差は<strong>見つからなかった</strong></td></tr>
+    <tr><td><strong>2013年</strong><br>中国の大人487人</td><td>塩の<strong>量を減らす・増やす</strong>食事を、約4年半あけて2回</td><td>1回目と2回目の反応に<strong>ゆるい関係</strong>(相関係数0.37)。著者らは「再現性がある」と結論</td></tr>
+    <tr><td><strong>2003年</strong><br>188人</td><td>塩の量を3段階にかえた食事</td><td>変化の幅は<strong>−32〜+17 mmHg</strong>と大きい。ただし別の比べ方どうしの一致は弱め</td></tr>
+  </table></div>
+  <div class="def-item" style="margin:12px 0"><div class="dterm">📏 相関係数0.37って、どのくらい?</div>1なら「1回目がわかれば2回目もぴったりわかる」、0なら「関係なし」。0.37は、<strong>集団では傾向が見えるけれど、1人ひとりの予想には心もとない</strong>くらいです。</div>
+  <p>「塩の量を変える」と「カリウム入りにかえる」は、別の実験です。そのため、<strong>食塩感受性そのものが否定されたわけではありません</strong>。</p>
+</div>
+
+<div class="card">
+  <h2>🧩 全体では、どのくらい下がる?</h2>
+  <div class="num-row">
+    <div class="num-card"><div class="big">−4.61</div><div class="desc">上の血圧の平均の変化(mmHg)<br>95%信頼区間 −6.07〜−3.14</div></div>
+    <div class="num-card blue-bg"><div class="big">21<span class="unit">試験</span></div><div class="desc">合計31,949人をまとめた<br>メタ分析(2022年)</div></div>
+  </div>
+  <p>このメタ分析(複数の研究を合わせた分析)では、年齢・性別・体格・もとの血圧などで分けても、下がり方は<strong>おおむね同じ</strong>でした。今回の結果とも合います。</p>
+  <div class="compare4">
+    <div class="c3-col green"><h3>👍 前向きな見方</h3>1人あたりの変化は小さくても、<strong>多くの人が続ければ</strong>、社会全体では意味がある</div>
+    <div class="c3-col orange"><h3>🤔 慎重な見方</h3>別のまとめ(コクラン・レビュー、2022年)は、下がり方は<strong>「わずか」</strong>と評価。血圧が高くない人の証拠も限られるとした</div>
+  </div>
+</div>
+
+<div class="card red">
+  <h2>🚨 効き方より大事な個人差:「安全かどうか」</h2>
+  <p>血圧の下がり方には大きな個人差が見つからなくても、<strong>安全性には、はっきり注意すべき人がいます</strong>。余ったカリウムは、おもに腎臓から外に出されるからです。</p>
+  <div class="flow">
+    <div class="flow-step alt">🫘 腎臓の働きが<br>弱い など</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step alt">⬆️ カリウムが<br>体にたまる</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step warn2">💔 <strong>高カリウム血症</strong><br>重いと心臓の動きが乱れ<br>命に関わることも</div>
+  </div>
+  <div class="warn"><strong>⚠️ 自己判断で使わないでほしい人</strong>
+    <ul style="padding-left:1.3em;margin-top:6px">
+      <li><strong>腎臓の病気</strong>がある人、腎臓の働きが低いと言われた人</li>
+      <li><strong>血圧や心臓の薬</strong>を飲んでいる人(カリウムを上げやすい薬があります)</li>
+      <li>カリウムの制限を受けている人</li>
+      <li><strong>妊娠中の人、子ども</strong></li>
+    </ul>
+    必ず医師や薬剤師に確認してください。世界保健機関の2025年の指針も、腎臓の働きに問題がある人、妊婦、子どもを勧める対象から外しています。
+  </div>
+  <p>コクラン・レビューによると、対象になった試験は、カリウムのとりすぎが害になるとわかっている人を<strong>はじめから除いていました</strong>。「試験で安全だった」は、そうした人には当てはまりません。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 今日の持ち帰り方</h2>
+  <div class="num-row">
+    <div class="num-card gray-bg"><div class="big">9.7<span class="unit">g</span></div><div class="desc">日本の大人がとる食塩<br>1日の平均(令和7年の調査)</div></div>
+    <div class="num-card"><div class="big">7<span class="unit">g</span></div><div class="desc">国の健康づくり計画の<br>目標値(1日の平均)</div></div>
+  </div>
+  <ol class="step-list">
+    <li><div><strong>1回の数字で「体質」を決めない</strong> ── 「減塩したのに下がらない。私には効かない」と、1回の測定で判断するのは早すぎます。</div></li>
+    <li><div><strong>同じ条件で、何日も測る</strong> ── 時間や姿勢をそろえ、平均で見ると、ゆれの影響が小さくなります。</div></li>
+    <li><div><strong>まずは塩の量から</strong> ── めん類の汁を残す、しょうゆは「かける」より「つける」、だしや酢を使うなど。おせちや雑煮が続く時期は、汁の量も意識してみましょう。</div></li>
+    <li><div><strong>薬は自分でやめない</strong> ── 血圧が下がっても、薬を減らすかどうかは主治医と決めてください。</div></li>
+  </ol>
+  <div class="quote-box">「体質に合わせた食事」という情報を見たら、<strong>「同じ人が2回ためしても、同じ結果になる?」</strong>と問いかけてみましょう。</div>
+</div>
+
+<div class="card">
+  <h2>🏷️ 今日の情報のエビデンスの強さ</h2>
+  <div class="scroll"><table class="ev-table">
+    <tr><th>情報</th><th>研究の種類・規模</th><th>強さ</th></tr>
+    <tr><td>カリウム入りの塩で、血圧が平均で少し下がる</td><td>ランダム化試験21件のメタ分析・約3.2万人</td><td><span class="ev-badge ev-high">高め</span></td></tr>
+    <tr><td>4週間の反応では、その後の効き方を予想できない</td><td>ランダム化試験1件の追加分析・608人・中国の高リスクの人</td><td><span class="ev-badge ev-mid">中程度</span></td></tr>
+    <tr><td>塩の量への反応は、数年後もある程度くり返す</td><td>同じ人への食事試験2回・487人</td><td><span class="ev-badge ev-mid">中程度</span></td></tr>
+    <tr><td>カリウム入りの塩への反応に、個人差はまったくない</td><td>「見つからない」だけで「ない」の証明ではない</td><td><span class="ev-badge ev-low">言い切れない</span></td></tr>
+    <tr><td>腎臓病の人にも安全</td><td>試験から除かれている</td><td><span class="ev-badge ev-low">示されていない</span></td></tr>
+  </table></div>
+  <p style="font-size:.8rem;color:#777">※強さの表示は、研究の種類と人数をもとにした本記事の目安です。論文の公式な評価ではありません。</p>
+</div>
+
+<div class="card blue">
+  <h2>✅ 今日のまとめ</h2>
+  <ul>
+    <li>最初の4週間で「効いた人・効かない人」に分けても、<strong>その後の効き方は言い当てられなかった</strong>。</li>
+    <li>見かけの差の多くは、<strong>血圧のゆれと「平均への回帰」</strong>で説明できると著者らは考えている。</li>
+    <li>塩の量への反応には個人差がありそうだという研究もあり、<strong>議論は続いている</strong>。</li>
+    <li>カリウム入りの塩は、<strong>腎臓病や薬によっては危険</strong>。使う前に専門家へ相談を。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2026年12月)</h3>
+  <ul><li>Kissock ほか. Consistency of Blood Pressure Response to Potassium-Enriched Salt in the China Salt Substitute Study. <em>Hypertension</em> 2026;83(1):167-176(2025年11月20日オンライン公開). DOI: 10.1161/HYPERTENSIONAHA.125.24723. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12711297/">https://pmc.ncbi.nlm.nih.gov/articles/PMC12711297/</a></li><li>China Salt Substitute Study の試験の概要(元の論文は <em>Journal of Hypertension</em> 2007;25(10):2011-8). 米国心臓病学会の解説ページ. <a href="https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2013/05/23/10/09/CSSS">https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2013/05/23/10/09/CSSS</a></li><li>Gu ほか. Reproducibility of blood pressure responses to dietary sodium and potassium interventions: The GenSalt study. <em>Hypertension</em> 2013;62(3):499-505. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4364515">https://pmc.ncbi.nlm.nih.gov/articles/PMC4364515</a></li><li>Obarzanek ほか. Individual blood pressure responses to changes in salt intake: results from the DASH-Sodium trial. <em>Hypertension</em>(2003年). <a href="https://pubmed.ncbi.nlm.nih.gov/12953018/">https://pubmed.ncbi.nlm.nih.gov/12953018/</a></li><li>Yin ほか. Effects of salt substitutes on clinical outcomes: a systematic review and meta-analysis. <em>Heart</em> 2022;108(20):1608-1615. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9386782">https://pmc.ncbi.nlm.nih.gov/articles/PMC9386782</a></li><li>Brand ほか. Replacing salt with low-sodium salt substitutes (LSSS) for cardiovascular health in adults, children and pregnant women. コクラン・レビュー CD015207(2022年8月). <a href="https://www.cochrane.org/CD015207">https://www.cochrane.org/CD015207</a></li><li>世界保健機関「Use of lower-sodium salt substitutes: WHO guideline」(2025年1月27日). <a href="https://www.who.int/publications/i/item/9789240105591">https://www.who.int/publications/i/item/9789240105591</a></li><li>厚生労働省「令和7年 国民健康・栄養調査結果の概要」(2026年12月確認). <a href="https://www.mhlw.go.jp/content/10900000/001774559.pdf">https://www.mhlw.go.jp/content/10900000/001774559.pdf</a></li><li>厚生労働省「令和6年 国民健康・栄養調査結果の概要」(健康日本21の目標値との比較、2026年12月確認). <a href="https://www.mhlw.go.jp/content/10900000/001603146.pdf">https://www.mhlw.go.jp/content/10900000/001603146.pdf</a></li></ul>
+  <p style="margin-top:8px">※作業環境のネットワーク制限で各ページを直接開けず、要旨などの抜粋を検索結果で確認しました。論文の全文は通読していません。組ごとの人数、「効いた・効かない」を分けた基準、−2.2と−7.2の信頼区間、資金と利益相反は確認できませんでした。</p>
+  <p style="margin-top:8px">※塩の目安とカリウム入りの塩の大規模試験は<a href="2026-10-24.html">2026-10-24の回</a>、食塩感受性と遺伝子は<a href="2026-06-25.html">2026-06-25の回</a>で扱いました。今回は「個人差」についてのアップデートです。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。食事や塩の種類を変える前には、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。特定の食事制限・サプリ・断食を勧めるものではありません。
+</div>
+
+</div>
+</body>
+</html>
