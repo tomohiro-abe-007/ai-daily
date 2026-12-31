@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2027-01-01</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+
+  .hill { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; align-items:end; margin:16px 0 6px; }
+  .hb { text-align:center; font-size:0.7rem; line-height:1.45; color:#555; }
+  .hb .bar { border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:700; font-size:0.78rem; color:white; background:#1e7a5a; }
+  .hb .zero { background:#ddd; color:#777; height:28px; }
+  .hb .low { height:46px; background:#7fb79f; }
+  .hb .up { height:130px; background:linear-gradient(to bottom right, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .top { height:130px; }
+  .hb .down { height:130px; background:linear-gradient(to bottom left, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .cap { min-height:78px; border-top:3px solid #2a4d7a; padding-top:5px; }
+  .hb .cap b { display:block; color:#2a4d7a; font-size:0.74rem; }
+  @media (max-width: 540px) { table.cmp { font-size:0.78rem; } table.cmp tbody th { white-space:normal; width:27%; } table.cmp th, table.cmp td { padding:8px 7px; } }
+
+  .bars { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:end; margin:16px 0 8px; }
+  .bc { text-align:center; }
+  .bn { font-weight:700; color:#2a4d7a; font-size:1.1rem; margin-bottom:4px; }
+  .bb { background:#8fb0cc; border-radius:8px 8px 0 0; max-width:90px; margin:0 auto; }
+  .bt { border-top:3px solid #2a4d7a; padding-top:5px; font-size:0.72rem; color:#666; min-height:44px; }
+  .bt b { display:block; color:#2a4d7a; font-size:0.8rem; }
+  .bc.n .bn { color:#c8884a; } .bc.n .bb { background:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #a8452f 0%, #4f1a12 100%);">
+  <div class="meta">2027-01-01(金)・今日から始まる制度（労働安全衛生）＋けがのお金の備え</div>
+  <h1>⛑️ 1人法人スタート 最新トピック 2027-01-01<br>社長の「仕事中のけが」も国への報告の対象に ── 今日スタートの新制度と、お金の備え</h1>
+  <div class="desc">あけましておめでとうございます。今日から、社員ではない人（1人社長や一人親方など）が仕事で大けがをしたときの、新しい報告制度が始まりました。ただし「報告される」ことと「お金が出る」ことは別の話です。年のはじめに、両方をまとめて整理しましょう。</div>
+  <div style="margin-top:10px"><span class="htag">#労働安全衛生法</span><span class="htag">#個人事業者等死傷病報告</span><span class="htag">#特別加入</span><span class="htag">#健康保険</span><span class="htag">#傷病手当金</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">仕事中にけがをしたら、やることは2つ</div>
+    <div class="bv">① 仕事先に知らせる<br>② 使える保険を確かめる</div>
+    <div class="bs">①は今日からの新制度。②は前からある制度で、自分で動かないと始まらない</div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat now"><div class="sl">スタート</div><div class="sv">2027年<br>1月1日</div><div class="su">報告制度の施行日</div></div>
+    <div class="stat"><div class="sl">対象のけが</div><div class="sv">休業4日<br>以上</div><div class="su">または亡くなったとき</div></div>
+    <div class="stat"><div class="sl">報告しなかったときの罰則</div><div class="sv">なし</div><div class="su">ただし法令上の義務</div></div>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🔄 ② 何が変わった？ 昨日までと今日から</div>
+  <table class="cmp">
+    <thead><tr><th>けがをした人</th><th>昨日まで</th><th>今日から</th></tr></thead>
+    <tbody>
+      <tr><th>👷 社員</th><td>会社が労働基準監督署へ報告</td><td>同じ</td></tr>
+      <tr><th>🧍 1人社長・<br>一人親方など</th><td>国への報告のしくみがなかった</td><td class="hi">仕事を出した側などが、労働基準監督署へ報告</td></tr>
+    </tbody>
+  </table>
+  <div class="info">📖 <b>労働基準監督署</b>（ろうどうきじゅんかんとくしょ）とは、働く人の安全や労働条件を守るための国の役所。集まった報告は、同じ事故をくり返さないために役立てられます。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧭 ③ 私は対象？ 3つがそろったとき</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">🏢</div><b>立場</b>1人社長・役員、<br>個人事業主など</div><div class="fa">＋</div>
+    <div class="fb me"><div class="ic">👥</div><b>場所</b>どこかの会社の社員と<br>「同一の場所」で作業中</div><div class="fa">＋</div>
+    <div class="fb"><div class="ic">🤕</div><b>けがの重さ</b>仕事が原因で<br>4日以上休む・死亡</div>
+  </div>
+  <p>「法人だから関係ない」ではありません。この法律では、<span class="hlo">人を雇わずに事業をする人は、法人の社長も「個人事業者」</span>に入ります。</p>
+  <div class="matrix">
+    <div class="mx p"><div class="mh">⭕ 対象になりやすい例</div><div class="mb">・工事現場で、元請けの社員と一緒に作業<br>・取引先の工場で、社員のそばで機械を修理<br>・イベント会場で、主催会社の社員と設営</div></div>
+    <div class="mx k"><div class="mh">➖ 対象になりにくい例</div><div class="mb">・自宅で1人、パソコン作業中にけが<br>・社員のいる場所から完全に区切られ、危険も届かない場所での作業</div></div>
+  </div>
+  <p>「同一の場所」は、<b>同じ危険がおよぶ範囲かどうか</b>で、ひとつずつ判断されます。上の例は目安です。迷ったら労働基準監督署に聞きましょう。</p>
+  <div class="info">🧠 脳や心臓の病気、心の病気は、この義務の報告からは外れています。別に、<b>本人が労働基準監督署へ任意で報告できる</b>しくみがあります。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📣 ④ だれが報告する？ 「社員がいるか」で分かれる</div>
+  <table class="cmp">
+    <thead><tr><th>くらべる点</th><th>社員ゼロの1人社長</th><th>社員のいる小さな会社の社長</th></tr></thead>
+    <tbody>
+      <tr><th>報告する人</th><td class="hi">仕事を出し、同じ場所で自分も仕事をしている会社<br>（特定注文者）</td><td class="hi">自分の会社</td></tr>
+      <tr><th>いないとき</th><td>その場所を管理する会社など</td><td>──</td></tr>
+      <tr><th>報告先</th><td>けがをした場所を受け持つ労働基準監督署</td><td>自分の会社を受け持つ労働基準監督署</td></tr>
+      <tr><th>方法</th><td colspan="2">電子申請が原則（当分の間は書面でもよい）。遅れずに出す</td></tr>
+    </tbody>
+  </table>
+  <div class="warn">📞 <b>社員ゼロの社長にも役目があります。</b>連絡できる状態なら、<b>本人から特定注文者などへ、遅れずに知らせる</b>ことになっています。意識がないなど、連絡できないときは別です。</div>
+  <p>「知らせたら仕事を切られるかも」という心配には、ルールがあります。<span class="hlg">報告を理由に、取引をやめるなどの不利な扱いをすることは禁止</span>です。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🪜 ⑤ けがをした日の動き方（社員ゼロの社長の場合）</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>まず治療</b> ── 病院では「仕事中のけがで、法人の役員です」と正直に伝える</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>仕事先に連絡</b> ── いつ・どこで・何をしていて・どうなったか</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>記録を残す</b> ── 現場の写真、休んだ日、診断の内容、連絡した相手と時刻</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>休みが4日以上になりそうなら、もう一度知らせる</b> ── 仕事先が報告できるように</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num opt">5</div><div class="f-text"><b>お金の相談</b> ── 労災の特別加入の窓口か、協会けんぽへ（⑥を見る）</div></div>
+  <p style="margin-top:8px">報告する会社がどこにもないときは、報告の義務は生まれません。その場合も、本人から労働基準監督署へ情報を伝えることはできます。</p>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">💰 ⑥ ここが大事：「報告＝お金が出る」ではない</div>
+  <div class="flow">
+    <div class="fb"><div class="ic">📝</div><b>新しい報告制度</b>事故を国が知り、<br>防ぐためのもの</div><div class="fa">≠</div>
+    <div class="fb me"><div class="ic">💴</div><b>治療費・生活費</b>自分が入っている<br>保険から出るもの</div>
+  </div>
+  <p>社長は原則、<b>労災保険</b>（仕事中のけがに備える国の保険）の対象外です。そこで、次の3つの順で確かめます。</p>
+  <table class="cmp">
+    <thead><tr><th>確かめる順</th><th>使えるのはどんなとき？</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><th>① 労災保険の<br>特別加入</th><td>自分で申し込んで入っている場合。入れる条件は、社員の有無や仕事の種類で変わる</td><td>けがをした後に入っても、そのけがには使えない</td></tr>
+      <tr><th>② 会社の<br>健康保険</th><td class="hi">健康保険に入っている人が会社に5人未満（役員も数える）で、ふつうの社員と同じような仕事をしていたとき</td><td>①の対象になるけがは除く</td></tr>
+      <tr><th>③ 民間の保険<br>・手元のお金</th><td>①も②も使えない場合の支え</td><td>「業務中も対象か」を契約書で確認</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🔁 ⑦ 12/13の記事の訂正：小さな会社には例外がある</div>
+  <p>12月13日の「傷病手当金」の記事では、「仕事中・通勤中のけがは対象外」と書きました。これは原則の説明で、<b>小さな会社の役員についての例外が抜けていました</b>。おわびして補います。</p>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">⭕ 健康保険の対象になりうる</div><div class="mb">入っている人が<b>5人未満</b>の会社の役員が、<b>社員がするような仕事</b>（配達・修理・制作など）でけがをした。<br>→ 治療費に加え、<b>傷病手当金</b>も対象。</div></div>
+    <div class="mx p"><div class="mh">❌ 対象にならない</div><div class="mb"><b>役員ならではの仕事</b>でのけが。<br>例：経営者団体の会議への出席中。</div></div>
+  </div>
+  <div class="info">📖 <b>傷病手当金</b>とは、けがや病気で働けず、給料が出ないときに健康保険から出るお金。役員報酬を満額もらい続けていると、原則出ません。</div>
+  <div class="warn">❓ 社員がゼロの会社では、「社員と同じ仕事」をどう見るかが場面ごとの判断になります。<b>使えると決めつけず</b>、協会けんぽの都道府県支部に聞いてください。</div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🗓️ ⑧ 次は4月1日：自分を守る義務も始まる</div>
+  <div class="flow">
+    <div class="fb me"><b>2027年1月1日</b>けがの報告制度<br>（今日から）</div><div class="fa">→</div>
+    <div class="fb"><b>2027年4月1日</b>社員と同じ場所で働く<br>1人社長などにも義務</div>
+  </div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✗</span><span>安全装置のない機械などを使うことは<b>禁止</b></span></li>
+    <li><span class="ck">✓</span><span>決められた機械は、<b>定期的に自分で点検</b></span></li>
+    <li><span class="ck">✓</span><span>危険・有害な決められた作業の前に、<b>安全の教育を受ける</b></span></li>
+  </ul>
+  <p>建設・製造・修理・運送などの仕事をする人は、使う機械と必要な教育を、1〜3月のうちに仕事先と確認しておきましょう。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑨ 生成AIで「けがをしたときの連絡カード」を作る</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    社員のいない1人会社の社長です。仕事中にけがをしたとき用の、A4で1枚の連絡カードを作ってください。<br>
+    ・仕事の内容：<span class="fill">店舗の設備の修理</span>／主な作業場所：<span class="fill">取引先の店</span><br>
+    <b>①最初の10分にすること ②仕事先に伝える文章のひな形（日時・場所・作業・けがの様子） ③残す記録 ④相談先を書く空欄</b>の順にしてください。<br>
+    名前や電話番号は空欄にし、保険が使えるかどうかは断定しないでください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✗</span><span>けがの診断書や、取引先の名前をAIに貼らない。空欄のまま作り、印刷してから手で書く。</span></li>
+    <li><span class="ck-bad">✗</span><span>「報告が必要か」「保険が出るか」をAIの答えで決めない。役所や窓口で確認する。</span></li>
+  </ul>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🧠 ⑩ 社長のマインド：今年の目標に「けがをしない」を入れる</div>
+  <p>1人会社では、社長が休むと売上も止まります。売上の目標を立てる前に、「危ない作業を1つやめる」「無理な日程を1つ断る」と決めておく。<span class="hlg">自分の体を守ることも、立派な経営の仕事</span>です。</p>
+</div>
+
+<div class="card red">
+  <div class="sec-title">📌 ⑪ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>今日から、1人社長などが<b>社員と同じ場所での仕事</b>で4日以上休むけがをすると、労働基準監督署への報告の対象になる。</span></li>
+    <li><span class="n">2.</span><span>社員ゼロなら<b>仕事を出した側など</b>が、社員がいれば<b>自分の会社</b>が報告する。</span></li>
+    <li><span class="n">3.</span><span>報告してもお金は自動では出ない。<b>特別加入 → 健康保険 → 民間保険</b>の順に確かめる。</span></li>
+    <li><span class="n">4.</span><span>健康保険に入る人が5人未満の会社には、仕事中のけがの<b>例外</b>がある。</span></li>
+  </ul>
+  <div class="info">✅ <b>今日やること（5分）</b>：「労災の特別加入に入っているか」「民間の保険は仕事中も対象か」の2つを紙に書き、分からないものに丸をつける。窓口が開いたら、丸のところだけ電話で聞きましょう。</div>
+  <div class="source">
+    <b>出典：報告制度（2027年1月1日施行）</b><br>
+    ・厚生労働省リーフレット「個人事業者等も、業務上災害にあった場合には労働基準監督署への電子申請による報告が必要になります」：<a href="https://www.mhlw.go.jp/content/001779321.pdf">https://www.mhlw.go.jp/content/001779321.pdf</a><br>
+    ・厚生労働省 通達（令和8年6月24日 基発0624第5号。報告の流れ・不利な扱いの禁止・罰則なし）：<a href="https://www.mhlw.go.jp/content/11300000/001713372.pdf">https://www.mhlw.go.jp/content/11300000/001713372.pdf</a><br>
+    ・滋賀労働局「個人事業者等の死傷病報告制度が新たに始まります」（令和8年11月。特定注文者の意味・本人からの連絡・情報提供）：<a href="https://jsite.mhlw.go.jp/shiga-roudoukyoku/content/contents/002920065.pdf">https://jsite.mhlw.go.jp/shiga-roudoukyoku/content/contents/002920065.pdf</a><br>
+    ・林材業労災防止協会「改正労働安全衛生法の主なポイント」（令和8年6月。「労働者と同一の場所」の考え方）：<a href="https://okrinsaibou.jp/cms/wp-content/uploads/2026/06/syuuchi_rinsaibou_R8.6.29.pdf">https://okrinsaibou.jp/cms/wp-content/uploads/2026/06/syuuchi_rinsaibou_R8.6.29.pdf</a><br>
+    <b>出典：2027年4月1日からの義務</b><br>
+    ・厚生労働省「改正労働安全衛生法説明会 ～個人事業者等の安全衛生対策の推進について～」：<a href="https://www.mhlw.go.jp/content/001670024.pdf">https://www.mhlw.go.jp/content/001670024.pdf</a><br>
+    <b>出典：小さな会社の役員と健康保険（平成25年10月から続く取扱い）</b><br>
+    ・厚生労働省「健康保険法の第1条（目的規定）等の改正に関するQ&amp;A」（平成25年8月14日）：<a href="https://www.mhlw.go.jp/web/t_doc?dataId=00tb9650&amp;dataType=1&amp;pageNo=1">https://www.mhlw.go.jp/web/t_doc?dataId=00tb9650&amp;dataType=1&amp;pageNo=1</a><br>
+    ・協会けんぽ「健康保険の被保険者又は被扶養者の業務上の負傷等について」：<a href="https://www.kyoukaikenpo.or.jp/g7/cat710/sb3160/sb3190/sbb3193/250920/">https://www.kyoukaikenpo.or.jp/g7/cat710/sb3160/sb3190/sbb3193/250920/</a><br>
+    ・健康保険法施行規則 第52条の2（労働新聞社の法令検索）：<a href="https://www.rodo.co.jp/laws/123567/">https://www.rodo.co.jp/laws/123567/</a><br>
+    <b>確認の方法と、確認できなかったこと</b><br>
+    ・公的サイトの本文は直接開けなかったため、検索結果に表示された記載で確認しました。大事な判断の前に、上のリンクで原文をご確認ください。<br>
+    ・「休業4日」にけがをした当日を数えるかどうかは、確認できませんでした。<br>
+    ・関連記事：<a href="2026-12-13.html">傷病手当金と休んでも回る会社（12/13）</a>、<a href="2026-07-19.html">労災の特別加入の基礎（7/19）</a>、<a href="2026-09-10.html">一人親方等の特別加入（9/10）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務・労務の個別アドバイスではありません。仕事の内容・作業場所・社員の有無・保険の加入状況など、会社の状況によって結論は変わります。具体的な判断は、社会保険労務士・税理士・司法書士などの専門家や、労働基準監督署・協会けんぽにご相談ください。制度の内容は令和8年度（2026年度）時点のもので、2027年1月1日時点で確認できた情報にもとづいています。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
