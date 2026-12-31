@@ -217,6 +217,7 @@
 - 2026-10-05: OpenAI×Synopsys「GPT-Synopsys」共同開発発表（2026年9月30日）・半導体（チップ）設計を自動化する専用 AI モデル・EDA（電子設計自動化）ツールを自律操作するエージェント型 AI・設計プロセスから「数週間〜数ヶ月」を削減できると主張・顧客設計データは学習に不使用・暗号化保管・大手半導体企業との早期試験導入が進行中・一般向け提供時期・料金は未発表（公式要確認）（出典：roic.ai / CryptoBriefing / Unite.AI / Phemex News・2026年9月30日）
 
 - 2026-11-21: Dataland（ロサンゼルスのAIアート美術館・2026年6月20日開館報道）
+- 2027-01-01: Google Workspace Studio ステップごとの承認（2026年12月14日・Google Workspace Updates公式）
 
 ## 未解説の候補トピック（今後の参考）
 
@@ -295,3 +296,5 @@
 - 候補: Apple iOS 27.3 beta で Siri のAI要求の1日上限が320→20に減ったとする報道（単一まとめ記事・要一次確認）／ GitHub上の偽Claude Code skillsに資格情報窃取マルウェア（487リポジトリと報道・要一次確認）
 
 - 候補: Moonshot Kimi K3.2 Flash（画像・動画対応・100万トークン・2026年12月・まとめ記事のみ・要一次確認）／ Meta Muse Video 2・Image 2 / Google EmbeddingGemma for Biomedicine（要一次確認）
+
+- 候補: Google Gemini Helium（2026年12月18日と報道・要一次確認）／ OpenAI Voyager・GPT-Ada（12月21日と報道・単一情報源・要確認）／ Workspace Studio のGmailラベルトリガー・Webhookヘッダー追加（同日の公式ブログ）
