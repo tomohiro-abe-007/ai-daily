@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インサイドセールス 最新トピック 2027-01-01</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* ── カバー ── */
+  .cover {
+    background: linear-gradient(135deg, #6d1b1b 0%, #a13a2c 50%, #d98a2e 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 60px 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 820px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent, transparent 28px,
+      rgba(255,255,255,0.05) 28px, rgba(255,255,255,0.05) 29px
+    );
+  }
+  .cover-emoji { font-size: 64px; display: block; margin-bottom: 16px; }
+  .cover h1 {
+    font-family: 'Klee One', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .cover .subtitle { font-size: 1.05rem; opacity: 0.85; margin-bottom: 8px; position: relative; }
+  .cover .date-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 1rem;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  /* ── カード共通 ── */
+  .card {
+    background: #fff9f0;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 820px;
+    margin-bottom: 24px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-body {
+    padding: 40px 36px 28px 64px;
+    background: repeating-linear-gradient(0deg, transparent, transparent 31px, #e0d8c8 31px, #e0d8c8 32px);
+    background-color: #fff9f0;
+  }
+  .card-tab {
+    display: inline-block;
+    background: #a13a2c;
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 16px;
+    border-radius: 0 0 6px 6px;
+    position: absolute;
+    top: 0; left: 32px;
+    letter-spacing: 0.05em;
+  }
+  .card h2 {
+    font-size: 1.22rem;
+    color: #6d1b1b;
+    margin-bottom: 16px;
+    margin-top: 4px;
+    line-height: 1.5;
+    border-left: 4px solid #c0532b;
+    padding-left: 12px;
+  }
+  p { line-height: 1.85; color: #333; font-size: 0.97rem; margin-bottom: 12px; }
+
+  /* ── 数字カード ── */
+  .num-cards { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; }
+  .num-card {
+    flex: 1; min-width: 170px;
+    background: #6d1b1b; color: white;
+    border-radius: 10px; padding: 20px 16px; text-align: center;
+  }
+  .num-card.orange { background: #a13a2c; }
+  .num-card.gold   { background: #b06b1a; }
+  .num-card.gray   { background: #6b6b6b; }
+  .num-card .big-num {
+    font-family: 'Caveat', cursive;
+    font-size: 1.7rem; font-weight: 700; line-height: 1.15;
+    color: #ffd8b0;
+  }
+  .num-card .num-label { font-size: 0.78rem; margin-top: 8px; opacity: 0.92; line-height: 1.6; }
+
+  /* ── ステップフロー ── */
+  .step-flow { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dotted #ddd;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #a13a2c;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body { flex: 1; }
+  .step-title { font-size: 0.97rem; font-weight: 700; color: #6d1b1b; margin-bottom: 4px; }
+  .step-desc  { font-size: 0.85rem; color: #555; line-height: 1.7; margin: 0; }
+
+  /* ── 対比カード(2〜3列) ── */
+  .compare-flow { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; align-items: stretch; }
+  .compare-col {
+    flex: 1; min-width: 200px;
+    background: #fdf2ea;
+    border: 1.5px solid #e8c8a8;
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .compare-col.highlight-col { background: #f6e2c8; border-color: #d98a2e; }
+  .compare-col h3 { font-size: 0.93rem; color: #6d1b1b; margin-bottom: 10px; }
+  .compare-col ol, .compare-col ul { padding-left: 18px; }
+  .compare-col li { font-size: 0.82rem; color: #555; line-height: 1.85; }
+  .cause-down {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #a13a2c;
+    margin: 10px 0 -2px;
+  }
+  .result-box {
+    background: #6d1b1b;
+    color: white;
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* ── マトリクス表 ── */
+  .matrix-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.85rem; }
+  .matrix-table th, .matrix-table td {
+    border: 1px solid #e0d0b8; padding: 10px 12px; text-align: left; vertical-align: top;
+  }
+  .matrix-table th { background: #f6e2c8; color: #6d1b1b; font-weight: 700; }
+  .matrix-table td { color: #444; line-height: 1.6; }
+  .matrix-table tr:nth-child(even) td { background: #fdf9f2; }
+  .matrix-table tr.warn td { background: #f8e6e0; }
+
+  /* ── 今日の一歩 ── */
+  .today-box {
+    background: linear-gradient(135deg, #6d1b1b, #c0532b);
+    color: white; border-radius: 8px;
+    padding: 24px 28px; margin: 16px 0; text-align: center;
+  }
+  .today-box .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+  .today-box .title { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+  .today-box .desc  { font-size: 0.92rem; opacity: 0.92; line-height: 1.8; text-align: left; }
+
+  /* ── 共通パーツ ── */
+  .highlight { background: #f6e2c8; border-radius: 4px; padding: 1px 6px; color: #6d1b1b; font-weight: 600; }
+  .callout {
+    border-radius: 6px; padding: 14px 16px; margin-top: 14px;
+  }
+  .callout.yellow { background: #fef9e7; border-left: 4px solid #d98a2e; }
+  .callout.green  { background: #eafaf1; border-left: 4px solid #27ae60; }
+  .callout.blue   { background: #e8f4fd; border-left: 4px solid #2980b9; }
+  .callout.wine   { background: #f6e9e4; border-left: 4px solid #a13a2c; }
+
+  /* ── 免責 ── */
+  .disclaimer {
+    background: #fff; border: 1px solid #ddd; border-radius: 6px;
+    padding: 16px 20px; font-size: 0.8rem; color: #777; line-height: 1.7;
+    width: 100%; max-width: 820px; margin-bottom: 16px;
+  }
+  .disclaimer strong { color: #555; }
+
+  /* ── 出典 ── */
+  .sources {
+    background: #fff9f0; border-radius: 6px; padding: 16px 24px;
+    width: 100%; max-width: 820px; margin-bottom: 24px;
+    font-size: 0.8rem; color: #666; line-height: 1.8;
+  }
+  .sources h3 { font-size: 0.85rem; color: #6d1b1b; margin-bottom: 8px; }
+  .sources a { color: #a13a2c; text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .sources ul { padding-left: 16px; }
+  .sources li { overflow-wrap: anywhere; }
+
+  /* ── バックリンク ── */
+  .back-link { text-align: center; margin-bottom: 20px; font-size: 0.9rem; }
+  .back-link a { color: #a13a2c; text-decoration: none; }
+  .back-link a:hover { text-decoration: underline; }
+
+  .bars { margin: 18px 0; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.85rem; color: #444; }
+  .bar-row .lbl { width: 190px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f0e6d6; border-radius: 6px; height: 22px; overflow: hidden; }
+  .bar-fill { background: #a13a2c; height: 100%; border-radius: 6px; }
+  .bar-fill.top { background: #b06b1a; }
+  .bar-row .val { width: 52px; flex-shrink: 0; font-size: 0.8rem; }
+  .arr { font-size:1.6rem; color:#a13a2c; flex:0 0 auto; text-align:center; }
+  @media (max-width: 560px) {
+    .bar-row .lbl { width: 116px; }
+    .card-body { padding: 40px 18px 24px 24px; }
+    .matrix-table { display: block; overflow-x: auto; white-space: nowrap; }
+    .compare-flow { flex-direction: column; }
+    .arr { transform: rotate(90deg); }
+    .matrix-table.wrap { display: table; white-space: normal; font-size: 0.8rem; }
+    .matrix-table.wrap th, .matrix-table.wrap td { padding: 8px 6px; }
+  }
+  .choice-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .choice { flex: 1; min-width: 150px; border: 2px dashed #d98a2e; border-radius: 10px; padding: 10px 12px; background: #fffdf8; font-size: 0.85rem; color: #444; line-height: 1.6; text-align: center; }
+  .choice b { display: block; font-family: 'Caveat', cursive; font-size: 1.5rem; color: #6d1b1b; }
+  .memo { background:#fffdf8; border:2px solid #6d1b1b; border-radius:8px; padding:16px 18px; margin:18px 0; }
+  .memo-title { text-align:center; font-weight:600; color:#6d1b1b; border-bottom:2px dashed #d98a2e; padding-bottom:8px; margin-bottom:8px; }
+  .memo-row { display:flex; gap:12px; padding:8px 0; border-bottom:1px dotted #ddd; font-size:0.86rem; line-height:1.6; color:#444; }
+  .memo-row:last-child { border-bottom:none; }
+  .memo-row b { flex:0 0 118px; color:#6d1b1b; }
+  .memo-row span { flex:1; }
+  .memo-row.opt { background:#f3f0ea; }
+  .mail { background:#fff; border:1.5px solid #e0d0b8; border-radius:8px; padding:16px 18px; margin:16px 0; font-size:0.88rem; color:#444; line-height:1.9; }
+  .matrix-table.wrap th:first-child, .matrix-table.wrap td:first-child { width: 24%; }
+  @media (max-width: 560px) { .choice-row { flex-direction: column; } .choice { min-width: 0; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <span class="cover-emoji">🎍📞💴</span>
+  <h1>派遣の時給、<br>「平均」と比べて高い?安い?</h1>
+  <div class="subtitle">インサイドセールス 最新トピック 2027-01-01</div>
+  <div class="date-badge">テレアポ・インサイドセールス 毎朝解説</div>
+</div>
+
+<div class="card">
+  <span class="card-tab">01 今日のテーマ</span>
+  <div class="card-body">
+<h2>💴 同じ11月なのに、平均時給が2つある</h2>
+<p>インサイドセールス(=電話やメールで商談のきっかけを作る仕事)は、派遣(=派遣会社にやとわれて、別の会社で働く形)の求人も多い仕事です。年明けに探す人へ、時給の数字の読み方をまとめます。</p>
+<p>2026年12月に、11月分の「派遣の平均時給」が2社から発表されました。どちらも三大都市圏(関東・東海・関西)の求人を集計したものです。</p>
+<div class="num-cards">
+<div class="num-card orange"><div class="big-num">1,726円</div><div class="num-label"><strong>エン</strong><br>前の年の同じ月より18円高い<br>前の月より2円低い</div></div>
+<div class="num-card gold"><div class="big-num">1,660円</div><div class="num-label"><strong>ディップ</strong><br>前の年の同じ月より24円高い<br>前の月より4円低い</div></div>
+</div>
+<p>金額は66円ちがいます。ただ、<strong>「1年前より少し高く、前の月とはほぼ同じ」という動きは同じ</strong>です。</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">02 数字の読み方</span>
+  <div class="card-body">
+<h2>🔍 自分に近い職種の数字を見る</h2>
+<p>全体の平均には、ITや事務などいろいろな仕事が混ざっています。営業に近い区分だけを見ると、こうなります。</p>
+<table class="matrix-table wrap">
+<tr><th>発表した会社</th><th>営業を含む区分</th><th>平均時給</th></tr>
+<tr><td><strong>エン</strong></td><td>営業・販売・サービス系</td><td><strong>1,704円</strong><br>前の年より67円高く、過去最高</td></tr>
+<tr><td><strong>ディップ</strong></td><td>販売・営業・飲食・サービス系</td><td><strong>1,629円</strong></td></tr>
+</table>
+<div class="callout wine">⚠️ どちらも、お店の販売などの仕事を含みます。<strong>インサイドセールスだけの平均ではありません。</strong>2社は集めた求人も分け方も違うため、「エンのほうが時給が高い」とも言えません。</div>
+<p style="margin-top:16px;">では、インサイドセールスの求人はどうでしょうか。検索で見つかった派遣の掲載例を並べます。</p>
+<div class="choice-row">
+<div class="choice"><b>1,500〜1,750円</b>完全在宅・未経験OKの例</div>
+<div class="choice"><b>1,900円</b>在宅が多めの例</div>
+<div class="choice"><b>2,300円</b>都内・長期の例</div>
+</div>
+<p style="font-size:0.85rem;">※数件の例で、平均ではありません。すでに募集が終わっている場合もあります。在宅や未経験OKの求人が、いつも低いとも限りません。</p>
+<div class="result-box">平均は「ものさし」。最後は、条件の近い求人どうしで比べる</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">03 派遣のしくみ</span>
+  <div class="card-body">
+<h2>🔺 給料を払う会社と、指示を出す会社が別</h2>
+<div class="compare-flow">
+<div class="compare-col highlight-col"><h3>🏢 派遣会社</h3><ul><li>あなたをやとう</li><li>給料を払う</li><li>困ったときの相談先</li></ul></div>
+<div class="arr">➡</div>
+<div class="compare-col"><h3>🙋 あなた</h3><ul><li>契約は派遣会社と結ぶ</li><li>実際に働くのは派遣先</li></ul></div>
+<div class="arr">⬅</div>
+<div class="compare-col highlight-col"><h3>🏬 派遣先</h3><ul><li>毎日の仕事を教える</li><li>仕事の指示を出す</li></ul></div>
+</div>
+<p>そのため、時給や契約の相談は、派遣先の上司ではなく<strong>派遣会社の担当者</strong>にします。</p>
+<div class="callout blue">🧾 派遣先が払う料金と、働く人の賃金の差を「マージン」と呼びます。国の集計(2024年度)では、1日8時間あたりの平均で料金26,257円、賃金16,735円でした。差は約36%です(料金は消費税込み)。ただし、すべてが派遣会社のもうけではありません。社会保険料、有給休暇、研修などの費用も含まれます。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">04 時給の比べ方</span>
+  <div class="card-body">
+<h2>🧮 1,900円より、1,850円が得なことも</h2>
+<p>見落としやすいのが交通費です。「時給に含む」と「別に支給」では、手元に残る額が変わります。</p>
+<p style="font-size:0.85rem;">架空の例:1日8時間、月20日出社、電車代は往復800円</p>
+<div class="compare-flow">
+<div class="compare-col"><h3>🅰️ 時給1,900円(交通費込み)</h3><ul><li>時給の合計:304,000円</li><li>自分で払う電車代:16,000円</li><li><strong>残り:288,000円</strong></li><li>1時間あたり1,800円</li></ul></div>
+<div class="compare-col highlight-col"><h3>🅱️ 時給1,850円(交通費は別)</h3><ul><li>時給の合計:296,000円</li><li>電車代:会社が全額支給</li><li><strong>残り:296,000円</strong></li><li>1時間あたり1,850円</li></ul></div>
+</div>
+<div class="result-box">時給は50円低いのに、月8,000円多く残る</div>
+<p style="margin-top:14px;font-size:0.85rem;">※税金や社会保険料を引く前の計算です。交通費に上限がある求人もあります。</p>
+<div class="callout yellow">💡 計算のコツ:<strong>往復の電車代 ÷ 1日の勤務時間</strong>。この例では800円÷8時間=100円です。「交通費込み」の時給から、この金額を引いて比べます。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">05 求人票の確認</span>
+  <div class="card-body">
+<h2>📋 時給のほかに見る6つ</h2>
+<table class="matrix-table wrap">
+<tr><th>見る場所</th><th>確かめること</th></tr>
+<tr><td>🚃 <strong>交通費</strong></td><td>別に出るか。上限はいくらか</td></tr>
+<tr><td>🎓 <strong>研修中の時給</strong></td><td>同じ額か。下がるなら、いつまでか</td></tr>
+<tr><td>🏠 <strong>在宅の始まり</strong></td><td>初日からか。「2か月目から」などの条件があるか</td></tr>
+<tr><td>📞 <strong>電話の相手</strong></td><td>問い合わせた人か、初めて連絡する会社か</td></tr>
+<tr><td>⏱️ <strong>時間と日数</strong></td><td>週に何日、1日何時間か。残業はあるか</td></tr>
+<tr><td>📆 <strong>契約の期間</strong></td><td>最初の契約は何か月か。更新はどう決まるか</td></tr>
+</table>
+<div class="callout green">🔎 「在宅」と書かれた求人には、業務委託(=会社にやとわれず、仕事ごとに契約する形)も混ざっています。時給が高く見えても、社会保険や有給休暇の扱いが違います。まず<strong>雇用の形</strong>の欄を見ましょう。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">06 働き始めるまで</span>
+  <div class="card-body">
+<h2>🚶 登録から初日までの5ステップ</h2>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">📝 派遣会社に登録する</div><p class="step-desc">これまでの仕事、希望の時給、働ける曜日を伝えます。</p></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">💬 仕事を紹介してもらう</div><p class="step-desc">求人票の6つの項目を、担当者に質問します。</p></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">👀 希望すれば職場を見学する</div><p class="step-desc">自分から希望して見学できます。仕事の内容や雰囲気を確かめる場です。</p></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">📄 条件を書面で確認する</div><p class="step-desc">時給、仕事の内容、期間などを、始める前に確かめます。口で聞いた話と違えば、すぐ聞きます。</p></div></div>
+<div class="step-item"><div class="step-num">5</div><div class="step-body"><div class="step-title">🎧 仕事を始める</div><p class="step-desc">最初の1週間は、わからない点を派遣先に、契約の困りごとは派遣会社に相談します。</p></div></div>
+</div>
+<div class="callout wine">📌 ふつうの派遣では、派遣先が働く前に面接をして人を選ぶことは、原則として禁止されています。例外は<strong>紹介予定派遣</strong>(=派遣先に直接やとわれることを前提に、最長6か月派遣で働く形)で、こちらは面接があります。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">07 質問の見本</span>
+  <div class="card-body">
+<h2>💬 担当者には、こう聞けばいい</h2>
+<div class="mail">
+<strong>① 交通費</strong><br>「交通費は、時給とは別にいただけますか?上限はありますか?」<br><br>
+<strong>② 電話の中身</strong><br>「お電話する相手は、問い合わせをくださった方が中心ですか?1日に何件くらいかけますか?」<br><br>
+<strong>③ 在宅</strong><br>「在宅は、いつから始められますか?パソコンや電話は貸していただけますか?」<br><br>
+<strong>④ 時給の見直し</strong><br>「契約を更新するとき、時給の相談はできますか?どんな点を見て決まりますか?」
+</div>
+<div class="compare-flow">
+<div class="compare-col"><h3>🙅 伝わりにくい相談</h3><p style="font-size:0.88rem;margin:0;">「もう少し時給が上がりませんか?」</p></div>
+<div class="arr">➡</div>
+<div class="compare-col highlight-col"><h3>🙆 理由のある相談</h3><p style="font-size:0.88rem;margin:0;">「新人の方への説明役も担当するようになりました。次の更新で、時給のご相談はできますか?」</p></div>
+</div>
+<p style="font-size:0.85rem;">※相談すれば必ず上がるわけではありません。担当する仕事が増えた事実を、具体的に伝えるのがコツです。</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">08 マトリクス</span>
+  <div class="card-body">
+<h2>🗺️ 経験 × 大事にしたいことで、探し方を変える</h2>
+<table class="matrix-table wrap">
+<tr><th></th><th>🏠 在宅で働きたい</th><th>🌱 長く働きたい</th></tr>
+<tr><th>🔰 初めて</th><td><strong>途中から在宅になる求人</strong><br>最初は職場で教わり、慣れてから家で働く</td><td><strong>紹介予定派遣</strong><br>働きながら、会社との相性を確かめる</td></tr>
+<tr><th>💪 経験あり</th><td><strong>初日から在宅の求人</strong><br>使ったツールと、担当した件数を伝える</td><td><strong>派遣と正社員の求人を並べて比較</strong><br>賞与や昇給も入れて、1年分で比べる</td></tr>
+</table>
+<p style="font-size:0.85rem;">※本記事で整理した目安です。</p>
+<div class="callout blue">⏳ 派遣では、同じ会社の同じ部署(課など)で働けるのは、原則3年までです。派遣会社と期間の決まりのない契約を結んでいる場合など、例外もあります。紹介予定派遣でも、必ず直接やとわれるとは限りません。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">09 今日の一歩</span>
+  <div class="card-body">
+<h2>👣 求人を2つ、同じ条件にそろえて比べる</h2>
+<div class="today-box"><span class="emoji">✅</span><div class="title">今日からできる一歩</div><div class="desc"><strong>派遣のインサイドセールス求人を2つ開き、「時給・交通費・在宅の始まり」の3つをメモしましょう。</strong>片方が「交通費込み」なら、往復の電車代÷1日の勤務時間を時給から引きます。書かれていない項目は、そのまま担当者への質問になります。</div></div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>【免責事項】</strong><br>
+  報酬・採用の結果には個人差があり、市場・時期・スキルによって変わります。本記事は一般的な解説で、採用や収入を保証するものではありません。計算や会話の例は架空のものです。紹介する求人媒体・企業・ツール・サービスの条件は変わるため、最新情報は各公式でご確認ください。契約や制度で迷ったときは、都道府県の労働局などにご相談ください。
+</div>
+
+<div class="sources">
+  <h3>📎 参考情報・出典(基準日:2027年1月1日)</h3>
+  <p style="font-size:0.8rem;margin-bottom:6px;">以下は検索結果の要約で確認したもので、原文ページは直接開けていません。</p>
+  <ul>
+    <li>エンの平均時給(2026年11月分、2026年12月16日発表。全体1,726円、営業・販売・サービス系1,704円):<a href="https://prtimes.jp/main/html/rd/p/000001328.000000725.html">prtimes.jp</a>、<a href="https://news.toremaga.com/economy/research/4413578.html">toremaga.com</a></li>
+    <li>ディップの平均時給(2026年11月分、2026年12月発表。全体1,660円、販売・営業・飲食・サービス系1,629円):<a href="https://www.dip-net.co.jp/news/2202">dip-net.co.jp</a>、<a href="https://news.mynavi.jp/techplus/article/20261217-5556145/">mynavi.jp</a></li>
+    <li>インサイドセールスの派遣求人の掲載例(2027年1月1日に検索。各求人の掲載日は未確認):<a href="https://www.tempstaff.co.jp/jbch/keyword/%E3%82%A4%E3%83%B3%E3%82%B5%E3%82%A4%E3%83%89%E3%82%BB%E3%83%BC%E3%83%AB%E3%82%B9%E3%80%80%E6%B4%BE%E9%81%A3/">ジョブチェキ(派遣)</a>、<a href="https://www.tempstaff.co.jp/jbch/keyword/%E3%83%95%E3%83%AB%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E3%80%80%E3%82%A4%E3%83%B3%E3%82%B5%E3%82%A4%E3%83%89%E3%82%BB%E3%83%BC%E3%83%AB%E3%82%B9/">ジョブチェキ(フルリモート)</a></li>
+    <li>派遣料金と賃金の平均(厚生労働省の2024年度の集計・速報、2026年3月31日公表とされる。民間の解説記事で確認):<a href="https://hr.jobseeker-navi.com/media/haken/margin/haken-margin/">jobseeker-navi.com</a>。「約36%」は税込の料金で計算した値で、税抜では29.9%とされています。</li>
+    <li>働く前の面接の禁止と職場見学:<a href="https://www.mhlw.go.jp/mobile/m/job/040104.html">厚生労働省</a>。紹介予定派遣:<a href="https://www.mhlw.go.jp/general/seido/anteikyoku/haken/05.html">厚生労働省</a></li>
+    <li>派遣の期間の決まり(原則3年):<a href="https://www.mhlw.go.jp/content/000949317.pdf">厚生労働省の資料</a></li>
+    <li>交通費の「込み」と「別」の違い(2026年):<a href="https://find-bestwork.com/chiiki/hakenchishiki/163/">find-bestwork.com</a></li>
+    <li>時給の計算例・確認項目・質問の見本・マトリクスは、本記事で整理したものです。</li>
+  </ul>
+</div>
+
+<div class="back-link">
+  <a href="index.html">&larr; バックナンバー一覧へ</a>
+</div>
+
+</body>
+</html>
