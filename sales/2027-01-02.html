@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インサイドセールス 最新トピック 2027-01-02</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* ── カバー ── */
+  .cover {
+    background: linear-gradient(135deg, #6d1b1b 0%, #a13a2c 50%, #d98a2e 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 60px 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 820px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent, transparent 28px,
+      rgba(255,255,255,0.05) 28px, rgba(255,255,255,0.05) 29px
+    );
+  }
+  .cover-emoji { font-size: 64px; display: block; margin-bottom: 16px; }
+  .cover h1 {
+    font-family: 'Klee One', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .cover .subtitle { font-size: 1.05rem; opacity: 0.85; margin-bottom: 8px; position: relative; }
+  .cover .date-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 1rem;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  /* ── カード共通 ── */
+  .card {
+    background: #fff9f0;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 820px;
+    margin-bottom: 24px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-body {
+    padding: 40px 36px 28px 64px;
+    background: repeating-linear-gradient(0deg, transparent, transparent 31px, #e0d8c8 31px, #e0d8c8 32px);
+    background-color: #fff9f0;
+  }
+  .card-tab {
+    display: inline-block;
+    background: #a13a2c;
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 16px;
+    border-radius: 0 0 6px 6px;
+    position: absolute;
+    top: 0; left: 32px;
+    letter-spacing: 0.05em;
+  }
+  .card h2 {
+    font-size: 1.22rem;
+    color: #6d1b1b;
+    margin-bottom: 16px;
+    margin-top: 4px;
+    line-height: 1.5;
+    border-left: 4px solid #c0532b;
+    padding-left: 12px;
+  }
+  p { line-height: 1.85; color: #333; font-size: 0.97rem; margin-bottom: 12px; }
+
+  /* ── 数字カード ── */
+  .num-cards { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; }
+  .num-card {
+    flex: 1; min-width: 170px;
+    background: #6d1b1b; color: white;
+    border-radius: 10px; padding: 20px 16px; text-align: center;
+  }
+  .num-card.orange { background: #a13a2c; }
+  .num-card.gold   { background: #b06b1a; }
+  .num-card.gray   { background: #6b6b6b; }
+  .num-card .big-num {
+    font-family: 'Caveat', cursive;
+    font-size: 1.7rem; font-weight: 700; line-height: 1.15;
+    color: #ffd8b0;
+  }
+  .num-card .num-label { font-size: 0.78rem; margin-top: 8px; opacity: 0.92; line-height: 1.6; }
+
+  /* ── ステップフロー ── */
+  .step-flow { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dotted #ddd;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #a13a2c;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body { flex: 1; }
+  .step-title { font-size: 0.97rem; font-weight: 700; color: #6d1b1b; margin-bottom: 4px; }
+  .step-desc  { font-size: 0.85rem; color: #555; line-height: 1.7; margin: 0; }
+
+  /* ── 対比カード(2〜3列) ── */
+  .compare-flow { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; align-items: stretch; }
+  .compare-col {
+    flex: 1; min-width: 200px;
+    background: #fdf2ea;
+    border: 1.5px solid #e8c8a8;
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .compare-col.highlight-col { background: #f6e2c8; border-color: #d98a2e; }
+  .compare-col h3 { font-size: 0.93rem; color: #6d1b1b; margin-bottom: 10px; }
+  .compare-col ol, .compare-col ul { padding-left: 18px; }
+  .compare-col li { font-size: 0.82rem; color: #555; line-height: 1.85; }
+  .cause-down {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #a13a2c;
+    margin: 10px 0 -2px;
+  }
+  .result-box {
+    background: #6d1b1b;
+    color: white;
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* ── マトリクス表 ── */
+  .matrix-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.85rem; }
+  .matrix-table th, .matrix-table td {
+    border: 1px solid #e0d0b8; padding: 10px 12px; text-align: left; vertical-align: top;
+  }
+  .matrix-table th { background: #f6e2c8; color: #6d1b1b; font-weight: 700; }
+  .matrix-table td { color: #444; line-height: 1.6; }
+  .matrix-table tr:nth-child(even) td { background: #fdf9f2; }
+  .matrix-table tr.warn td { background: #f8e6e0; }
+
+  /* ── 今日の一歩 ── */
+  .today-box {
+    background: linear-gradient(135deg, #6d1b1b, #c0532b);
+    color: white; border-radius: 8px;
+    padding: 24px 28px; margin: 16px 0; text-align: center;
+  }
+  .today-box .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+  .today-box .title { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+  .today-box .desc  { font-size: 0.92rem; opacity: 0.92; line-height: 1.8; text-align: left; }
+
+  /* ── 共通パーツ ── */
+  .highlight { background: #f6e2c8; border-radius: 4px; padding: 1px 6px; color: #6d1b1b; font-weight: 600; }
+  .callout {
+    border-radius: 6px; padding: 14px 16px; margin-top: 14px;
+  }
+  .callout.yellow { background: #fef9e7; border-left: 4px solid #d98a2e; }
+  .callout.green  { background: #eafaf1; border-left: 4px solid #27ae60; }
+  .callout.blue   { background: #e8f4fd; border-left: 4px solid #2980b9; }
+  .callout.wine   { background: #f6e9e4; border-left: 4px solid #a13a2c; }
+
+  /* ── 免責 ── */
+  .disclaimer {
+    background: #fff; border: 1px solid #ddd; border-radius: 6px;
+    padding: 16px 20px; font-size: 0.8rem; color: #777; line-height: 1.7;
+    width: 100%; max-width: 820px; margin-bottom: 16px;
+  }
+  .disclaimer strong { color: #555; }
+
+  /* ── 出典 ── */
+  .sources {
+    background: #fff9f0; border-radius: 6px; padding: 16px 24px;
+    width: 100%; max-width: 820px; margin-bottom: 24px;
+    font-size: 0.8rem; color: #666; line-height: 1.8;
+  }
+  .sources h3 { font-size: 0.85rem; color: #6d1b1b; margin-bottom: 8px; }
+  .sources a { color: #a13a2c; text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+  .sources ul { padding-left: 16px; }
+  .sources li { overflow-wrap: anywhere; }
+
+  /* ── バックリンク ── */
+  .back-link { text-align: center; margin-bottom: 20px; font-size: 0.9rem; }
+  .back-link a { color: #a13a2c; text-decoration: none; }
+  .back-link a:hover { text-decoration: underline; }
+
+  .bars { margin: 18px 0; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.85rem; color: #444; }
+  .bar-row .lbl { width: 190px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f0e6d6; border-radius: 6px; height: 22px; overflow: hidden; }
+  .bar-fill { background: #a13a2c; height: 100%; border-radius: 6px; }
+  .bar-fill.top { background: #b06b1a; }
+  .bar-row .val { width: 52px; flex-shrink: 0; font-size: 0.8rem; }
+  .arr { font-size:1.6rem; color:#a13a2c; flex:0 0 auto; text-align:center; }
+  @media (max-width: 560px) {
+    .bar-row .lbl { width: 116px; }
+    .card-body { padding: 40px 18px 24px 24px; }
+    .matrix-table { display: block; overflow-x: auto; white-space: nowrap; }
+    .compare-flow { flex-direction: column; }
+    .arr { transform: rotate(90deg); }
+    .matrix-table.wrap { display: table; white-space: normal; font-size: 0.8rem; }
+    .matrix-table.wrap th, .matrix-table.wrap td { padding: 8px 6px; }
+  }
+  .choice-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .choice { flex: 1; min-width: 150px; border: 2px dashed #d98a2e; border-radius: 10px; padding: 10px 12px; background: #fffdf8; font-size: 0.85rem; color: #444; line-height: 1.6; text-align: center; }
+  .choice b { display: block; font-family: 'Caveat', cursive; font-size: 1.5rem; color: #6d1b1b; }
+  .memo { background:#fffdf8; border:2px solid #6d1b1b; border-radius:8px; padding:16px 18px; margin:18px 0; }
+  .memo-title { text-align:center; font-weight:600; color:#6d1b1b; border-bottom:2px dashed #d98a2e; padding-bottom:8px; margin-bottom:8px; }
+  .memo-row { display:flex; gap:12px; padding:8px 0; border-bottom:1px dotted #ddd; font-size:0.86rem; line-height:1.6; color:#444; }
+  .memo-row:last-child { border-bottom:none; }
+  .memo-row b { flex:0 0 118px; color:#6d1b1b; }
+  .memo-row span { flex:1; }
+  .memo-row.opt { background:#f3f0ea; }
+  .mail { background:#fff; border:1.5px solid #e0d0b8; border-radius:8px; padding:16px 18px; margin:16px 0; font-size:0.88rem; color:#444; line-height:1.9; }
+  .matrix-table.wrap th:first-child, .matrix-table.wrap td:first-child { width: 24%; }
+  @media (max-width: 560px) { .choice-row { flex-direction: column; } .choice { min-width: 0; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <span class="cover-emoji">📞🌩️🛡️</span>
+  <h1>電話でどなられたら、<br>一人でがまんしなくていい</h1>
+  <div class="subtitle">インサイドセールス 最新トピック 2027-01-02</div>
+  <div class="date-badge">テレアポ・インサイドセールス 毎朝解説</div>
+</div>
+
+<div class="card">
+  <span class="card-tab">01 今日のテーマ</span>
+  <div class="card-body">
+<h2>🛡️ 働く人を守ることが、会社の義務になった</h2>
+<p>電話の仕事では、断られるだけでなく、強い言葉をぶつけられることもあります。客や取引先からの行きすぎた言動で、働く人がつらい思いをすることを<strong>カスハラ</strong>(=カスタマーハラスメント)と呼びます。</p>
+<div class="num-cards">
+<div class="num-card orange"><div class="big-num">2026年10月1日</div><div class="num-label">カスハラ対策が<br><strong>会社の義務</strong>になった日</div></div>
+<div class="num-card gold"><div class="big-num">規模は問わない</div><div class="num-label">人を雇う会社なら<br>小さな会社も対象</div></div>
+</div>
+<p>国の指針(=会社が何をするかを示した文書)でいう「顧客等」には、<strong>これから取引するかもしれない相手</strong>も含まれます。まだ契約していない会社への営業電話も、無関係ではありません。</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">02 見分け方</span>
+  <div class="card-body">
+<h2>🔍 「断られた」と「カスハラ」は別のもの</h2>
+<p>次の3つが<strong>すべて</strong>そろうと、職場のカスハラにあたります。</p>
+<div class="choice-row">
+<div class="choice"><b>①</b>客や取引先などの言動である</div>
+<div class="choice"><b>②</b>世の中の常識で許される範囲をこえている</div>
+<div class="choice"><b>③</b>働く環境が悪くなっている</div>
+</div>
+<table class="matrix-table wrap">
+<tr><th style="width:42%">電話での言葉</th><th>考え方</th></tr>
+<tr><td>🙂「必要ありません」<br>「もうかけないで」</td><td><strong>ふつうの断り・正当な申し入れ</strong><br>お礼を言って切り、記録する</td></tr>
+<tr><td>😠「何度もかけてきて迷惑だ」</td><td><strong>まず自分たちを見直す</strong><br>おわびして、かけない相手として登録する</td></tr>
+<tr><td>🌩️ 人格を否定する言葉、おどし</td><td><strong>カスハラの可能性が高い</strong><br>一人で続けず、上司に代わってもらう</td></tr>
+<tr><td>⏳ 説明しても、同じ要求で長く電話を切らせない</td><td><strong>カスハラの可能性がある</strong><br>会社の決まりにそって終える</td></tr>
+</table>
+<div class="callout wine">⚠️ 言い分が正しくても、伝え方がひどければカスハラになりえます。反対に、こちらの対応が相手を怒らせた原因のこともあります。<strong>最後に判断するのは、あなた一人ではなく会社です。</strong></div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">03 会社がすること</span>
+  <div class="card-body">
+<h2>🏢 会社に求められる4つの備え</h2>
+<div class="compare-flow">
+<div class="compare-col"><h3>📣 方針を伝える</h3><p style="font-size:0.85rem;margin:0;">「働く人を守る」という考えを決め、全員に知らせる</p></div>
+<div class="compare-col"><h3>🚪 相談先をつくる</h3><p style="font-size:0.85rem;margin:0;">だれに相談すればよいかを決めて、知らせる</p></div>
+</div>
+<div class="compare-flow">
+<div class="compare-col"><h3>🤝 起きたあと動く</h3><p style="font-size:0.85rem;margin:0;">事実を確かめ、つらい思いをした人を気づかう</p></div>
+<div class="compare-col"><h3>🧱 悪質なときの決まり</h3><p style="font-size:0.85rem;margin:0;">特にひどい場合にどうするかを、先に決めておく</p></div>
+</div>
+<p>対処の例には、<strong>できるだけ一人で対応させない</strong>こと、必要なら上司が代わることが挙げられています。十分に説明しても要求がくり返されるときは、<strong>一定の時間で電話を切る</strong>ことも例の一つです。</p>
+<div class="callout blue">📊 ただ、現場の決まりはまだ途中のようです。2026年9月公表の企業調査では、対応方針を作った会社が76.1%、対応をやめる基準がある会社は39.7%と紹介されています(回答した会社の数は未確認)。<strong>「方針はあるが、いつ切ってよいかは決まっていない」職場もありえます。</strong></div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">04 その場の動き方</span>
+  <div class="card-body">
+<h2>🚨 強い言葉を受けたときの5ステップ</h2>
+<div class="step-flow">
+<div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">🌬️ 一呼吸おいて、声を低くゆっくりに</div><p class="step-desc">言い返さず、相手の速さにも合わせません。</p></div></div>
+<div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">🙇 こちらに非があれば、その点だけおわびする</div><p class="step-desc">「お忙しい中、失礼しました」のように、何についてのおわびかをはっきりさせます。</p></div></div>
+<div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">👋 営業の話をやめる</div><p class="step-desc">説得は続けません。相手が「いらない」と言っているなら、そこで終わりにします。</p></div></div>
+<div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">🔁 続くなら、上司に代わるか電話を終える</div><p class="step-desc">切ってよい条件は会社の決まりに従います。</p></div></div>
+<div class="step-item"><div class="step-num">5</div><div class="step-body"><div class="step-title">📝 すぐ記録して、上司に伝える</div><p class="step-desc">「大したことない」と自分で決めず、短くても報告します。</p></div></div>
+</div>
+<div class="result-box">言い負かす必要はない。「終える・伝える」までが仕事</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">05 言い方の見本</span>
+  <div class="card-body">
+<h2>💬 落ち着いて終えるための4つの言葉</h2>
+<div class="mail">
+<strong>① 迷惑だと言われた</strong><br>「ご迷惑をおかけし、申し訳ございません。今後はお電話を差し上げないよう登録いたします。失礼いたします。」<br><br>
+<strong>② ひどい言葉が続く</strong><br>「恐れ入りますが、そのようなお言葉が続きますと、お話を続けることが難しくなります。」<br><br>
+<strong>③ 上司に代わる</strong><br>「私では判断できかねますので、責任者から改めてご連絡いたします。」<br><br>
+<strong>④ 電話を終える</strong><br>「ご説明は以上でございます。これ以上の対応はいたしかねますので、お電話を終わらせていただきます。」
+</div>
+<div class="callout yellow">💡 ③は、相手が連絡を望んでいるときだけ使います。「もうかけるな」と言われたら①です。②と④は、<strong>会社の決まりを確かめてから</strong>使いましょう。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">06 記録の残し方</span>
+  <div class="card-body">
+<h2>📝 感想より「あったこと」を書く</h2>
+<div class="memo">
+<div class="memo-title">📒 報告メモの見本(架空の例)</div>
+<div class="memo-row"><b>🕙 日時・長さ</b><span>1月6日 10時15分から約8分</span></div>
+<div class="memo-row"><b>🏢 相手</b><span>A社 総務の方(名前は聞けず)</span></div>
+<div class="memo-row"><b>🗣️ 言われた言葉</b><span>「ばかじゃないのか」と3回。そのまま書く</span></div>
+<div class="memo-row"><b>🙋 自分の対応</b><span>おわびし、今後かけないと伝えて終えた</span></div>
+<div class="memo-row"><b>🎙️ 録音</b><span>あり(会社の通話システム)</span></div>
+<div class="memo-row"><b>🙏 お願い</b><span>A社をかけない相手に登録してほしい。10分休みたい</span></div>
+</div>
+<div class="compare-flow">
+<div class="compare-col"><h3>🙅 伝わりにくい</h3><p style="font-size:0.88rem;margin:0;">「すごく怖い人でした」</p></div>
+<div class="arr">➡</div>
+<div class="compare-col highlight-col"><h3>🙆 伝わりやすい</h3><p style="font-size:0.88rem;margin:0;">「8分間で3回、どなり声で同じ言葉を言われました」</p></div>
+</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">07 自分が加害側にならない</span>
+  <div class="card-body">
+<h2>🪞 営業する側が、気をつけること</h2>
+<p>この決まりは、反対の立場でも関係します。営業する側の言動が、<strong>電話を受けた会社の人を苦しめる</strong>こともあるからです。</p>
+<div class="compare-flow">
+<div class="compare-col"><h3>🙅 やめること</h3><ul><li>「かけないで」のあとに、またかける</li><li>受付の人を責める、問いつめる</li><li>断られたあとも話し続ける</li></ul></div>
+<div class="arr">➡</div>
+<div class="compare-col highlight-col"><h3>🙆 かわりにすること</h3><ul><li>その場で登録し、チームに共有する</li><li>「教えてくださりありがとうございます」と返す</li><li>一度で引いて、電話を終える</li></ul></div>
+</div>
+<p>相手の会社から「事実を確かめたい」と協力を求められたら、応じるよう努めることも会社に求められています。</p>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">08 働き方別マトリクス</span>
+  <div class="card-body">
+<h2>🗺️ 働き方で、頼る先が変わる</h2>
+<table class="matrix-table wrap">
+<tr><th>働き方</th><th>まず相談する先</th><th>始める前に聞くこと</th></tr>
+<tr><td>🏢 <strong>社員・アルバイト</strong></td><td>上司、会社の相談窓口</td><td>「強い言葉を受けたとき、電話を切ってよい基準はありますか?」</td></tr>
+<tr><td>🤝 <strong>派遣</strong></td><td>派遣先の上司と、派遣会社の担当者の<strong>両方</strong></td><td>「派遣先の相談窓口は、私も使えますか?」</td></tr>
+<tr><td>💻 <strong>業務委託</strong></td><td>発注した会社の担当者</td><td>「対応をやめる条件と、報告の方法を決めておけますか?」</td></tr>
+</table>
+<div class="callout green">💻 会社の義務は、雇われて働く人を守ることが中心です。<strong>業務委託(=雇われずに仕事を受ける形)の人は、同じように守られるとは限りません。</strong>契約の前に、メールなど残る形で決めておくと安心です。</div>
+<p style="margin-top:16px;">🏠 在宅では、となりの人が異変に気づけません。「困ったらチャットにこの絵文字を送る」など、<strong>すぐ助けを呼べる合図</strong>を決めておきましょう。</p>
+<div class="callout blue">☎️ 社内で解決しないときは、各地の労働局や労働基準監督署にある<strong>総合労働相談コーナー</strong>に相談できます。フリーランスの人には、無料の<strong>フリーランス・トラブル110番</strong>(0120-532-110、平日11:30〜19:30)があります。</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-tab">09 今日の一歩</span>
+  <div class="card-body">
+<h2>👣 「困ったときのメモ」を1枚つくる</h2>
+<div class="today-box"><span class="emoji">✅</span><div class="title">今日からできる一歩</div><div class="desc"><strong>紙に「①だれに知らせるか ②いつ電話を終えてよいか ③終えるときの一言」の3つを書き、電話のそばに貼りましょう。</strong>わからない欄は空けたままで大丈夫です。休み明けに上司へ聞きます。仕事を探している人は、②を面接で聞く質問にできます。</div></div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>【免責事項】</strong><br>
+  報酬・採用の結果には個人差があり、市場・時期・スキルによって変わります。本記事は一般的な解説で、法律の助言ではありません。カスハラにあたるかは、場面ごとに判断が変わります。会話やメモの例は架空のものです。紹介する求人媒体・企業・ツール・相談窓口の条件は変わるため、最新情報は各公式でご確認ください。身の危険を感じるおどしを受けたときは、警察への相談も考えてください。
+</div>
+
+<div class="sources">
+  <h3>📎 参考情報・出典(基準日:2027年1月2日)</h3>
+  <p style="font-size:0.8rem;margin-bottom:6px;">以下は検索結果の要約で確認したもので、原文ページは直接開けていません。</p>
+  <ul>
+    <li>国の指針(令和8年厚生労働省告示第51号、2026年2月26日。2026年10月1日から適用):<a href="https://www.jil.go.jp/kokunai/mm/hourei/kokuji/20260226a.html">労働政策研究・研修機構</a></li>
+    <li>義務化の内容、3つの要素、正当な申し入れの扱い:<a href="https://www.mhlw.go.jp/web_magazine/series/20260820.html">厚生労働省 Webマガジン(2026年8月)</a>、<a href="https://jsite.mhlw.go.jp/mie-roudoukyoku/content/contents/002812310.pdf">厚生労働省の説明会資料(2026年9月)</a>、<a href="https://www.mhlw.go.jp/content/11901000/001595720.pdf">厚生労働省の資料</a></li>
+    <li>これから取引する可能性のある相手も「顧客等」に含む:<a href="https://www.lexology.com/library/detail.aspx?g=1a03e457-9e4a-449b-baa3-c521544150e8">lexology.com</a>(法律事務所などの解説、2026年)</li>
+    <li>一人で対応させない、一定の時間で電話を切るなどの対処の例:<a href="https://www.zeem.jp/useful/column/kashara_countermeasures_that_become/">zeem.jp</a>、<a href="https://remental.co.jp/business/kasuhara-denwa/">remental.co.jp</a>(民間の解説、2026年)</li>
+    <li>企業調査(ACAP、2026年9月25日公表。方針の作成76.1%、対応中止の基準39.7%。紹介記事で確認):<a href="https://voiceline-cloud.forcenet.jp/column/kasuhara-kijun-denwa-unyou">voiceline-cloud.forcenet.jp</a></li>
+    <li>ほかの会社からの協力の求めに応じる努力義務:<a href="https://jsite.mhlw.go.jp/yamagata-roudoukyoku/content/contents/002897215.pdf">山形労働局</a>、<a href="https://jsite.mhlw.go.jp/kyoto-roudoukyoku/content/contents/002888221.pdf">京都労働局</a></li>
+    <li>派遣で働く人の扱い(派遣先と派遣会社の両方で対応):<a href="https://hr-basis.com/law-update/haken-kasuhara-taisaku-gimuka/">hr-basis.com</a>(民間の解説、2026年)</li>
+    <li>相談先:<a href="https://www.no-harassment.mhlw.go.jp/inquiry-counter">厚生労働省 あかるい職場応援団</a>。フリーランス・トラブル110番の番号と時間は、検索で見つかった厚生労働省の案内による(2027年1月に検索)</li>
+    <li>5ステップ・言い方・報告メモ・働き方別の表は、本記事で整理したものです。</li>
+  </ul>
+</div>
+
+<div class="back-link">
+  <a href="index.html">&larr; バックナンバー一覧へ</a>
+</div>
+
+</body>
+</html>
