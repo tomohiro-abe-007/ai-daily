@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1人法人スタート 最新トピック 2027-01-02</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f0ece3;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    padding: 24px 16px 48px;
+    color: #333;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header {
+    background: linear-gradient(135deg, #2f6b4f 0%, #173826 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+  }
+  .header .meta { font-size: 0.78rem; opacity: 0.75; margin-bottom: 8px; }
+  .header h1 { font-size: 1.5rem; line-height: 1.5; margin-bottom: 10px; }
+  .header .desc { font-size: 0.88rem; opacity: 0.85; line-height: 1.65; }
+  .htag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin: 0 3px 5px 0;
+  }
+
+  .card {
+    background: #fff9f0;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 3px 4px 12px rgba(0,0,0,0.09);
+    border-left: 5px solid #2a4d7a;
+  }
+  .card.orange { border-left-color: #c8884a; }
+  .card.blue   { border-left-color: #1e5a7a; }
+  .card.red    { border-left-color: #b54040; }
+  .card.green  { border-left-color: #1e7a5a; }
+
+  .sec-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2a4d7a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  p { font-size: 0.91rem; line-height: 1.78; color: #444; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .stats-row.c3 { grid-template-columns: repeat(3, 1fr); }
+  .stats-row.c2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 540px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.09);
+  }
+  .stat.now { background: #fff3e0; box-shadow: 0 0 0 2px #c8884a inset; }
+  .stat .sl { font-size: 0.62rem; color: #888; margin-bottom: 3px; line-height: 1.4; }
+  .stat .sv { font-size: 1.05rem; font-weight: 700; color: #2a4d7a; line-height: 1.15; }
+  .stat.now .sv { color: #c8884a; }
+  .stat .su { font-size: 0.62rem; color: #666; margin-top: 2px; }
+
+  .bignum {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.1);
+    border: 2px dashed #c8884a;
+    margin: 14px 0;
+  }
+  .bignum .bl { font-size: 0.76rem; color: #888; margin-bottom: 6px; }
+  .bignum .bv { font-size: 1.7rem; font-weight: 700; color: #c8884a; line-height: 1.3; }
+  .bignum .bs { font-size: 0.76rem; color: #666; margin-top: 6px; line-height: 1.6; }
+
+  .f-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .f-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #2a4d7a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .f-num.now { background: #b54040; }
+  .f-num.later { background: #999; }
+  .f-num.opt { background: #c8884a; }
+  .f-text { font-size: 0.88rem; line-height: 1.65; padding-top: 3px; }
+  .f-arrow { color: #2a4d7a; font-size: 1.1rem; margin-left: 14px; margin-bottom: 4px; }
+
+  .check-list { list-style: none; margin: 10px 0; }
+  .check-list li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .ck { color: #4a9e6a; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .check-list .ck-bad { color: #b54040; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.08);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #e4dccd;
+    padding: 9px 10px;
+    line-height: 1.55;
+    vertical-align: top;
+  }
+  table.cmp thead th { background: #2a4d7a; color: white; font-weight: 600; text-align: center; }
+  table.cmp tbody th { background: #f5efe2; color: #5a4020; text-align: left; font-weight: 600; white-space: nowrap; }
+  table.cmp td { color: #444; text-align: left; }
+  table.cmp td.hi { background: #fff3e0; font-weight: 700; color: #c8884a; }
+  .wrap-x { overflow-x: auto; }
+
+  .prompt-box {
+    background: #f0f5ff;
+    border: 2px solid #4a6aae;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 0.84rem;
+    line-height: 1.85;
+    color: #1a2a4a;
+  }
+  .prompt-box .ph {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4a6aae;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .prompt-box .fill {
+    background: #d0e0ff;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-weight: 700;
+    color: #0a2a6e;
+  }
+
+  .info {
+    background: #e8eef8;
+    border-left: 4px solid #2a4d7a;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #16294a;
+  }
+  .warn {
+    background: #fff3e0;
+    border-left: 4px solid #e07820;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #7a4010;
+  }
+
+  .sum-list { list-style: none; margin: 10px 0; }
+  .sum-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .sum-list li:last-child { border-bottom: none; }
+  .sum-list .n { color: #2a4d7a; font-weight: 700; flex-shrink: 0; }
+
+  .hl  { background: linear-gradient(transparent 55%, #b3d9f5 55%); font-weight: 600; }
+  .hlg { background: linear-gradient(transparent 55%, #b3f5cc 55%); font-weight: 600; }
+  .hlo { background: linear-gradient(transparent 55%, #ffd9a0 55%); font-weight: 600; }
+
+  .source { font-size: 0.73rem; color: #888; margin-top: 10px; line-height: 1.7; }
+  .source a { color: #2a4d7a; word-break: break-all; }
+
+  .disclaimer {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.77rem;
+    color: #666;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    margin-top: 18px;
+  }
+  .footer a { color: #2a4d7a; }
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+  @media (max-width: 540px) { .matrix { grid-template-columns:1fr; } }
+  .mx { background:white; border-radius:10px; padding:14px 16px; box-shadow:2px 3px 8px rgba(0,0,0,0.09); border-top:4px solid #2a4d7a; }
+  .mx.k { border-top-color:#1e7a5a; } .mx.p { border-top-color:#b54040; } .mx.t { border-top-color:#c8884a; } .mx.m { border-top-color:#1e5a7a; }
+  .mx .mh { font-weight:700; font-size:0.92rem; margin-bottom:6px; }
+  .mx .mb { font-size:0.84rem; line-height:1.65; color:#444; }
+  .week { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+  .day { background:white; border-radius:8px; padding:10px 4px; text-align:center; font-size:0.76rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .day b { display:block; font-size:0.9rem; color:#2a4d7a; }
+  .day.fri { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .day.fri b { color:#c8884a; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:14px 0; }
+  .fb { flex:1 1 110px; background:white; border-radius:10px; padding:10px 8px; text-align:center; font-size:0.78rem; line-height:1.5; box-shadow:2px 3px 8px rgba(0,0,0,0.09); color:#555; }
+  .fb b { display:block; color:#2a4d7a; font-size:0.86rem; margin-bottom:2px; }
+  .fb .ic { font-size:1.4rem; }
+  .fb.me { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; }
+  .fa { align-self:center; color:#c8884a; font-weight:700; font-size:1.1rem; }
+  @media (max-width: 540px) { .fa { display:none; } }
+
+  .cal { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:14px 0; }
+  @media (max-width: 540px) { .cal { grid-template-columns:repeat(4,1fr); } }
+  .cd { background:white; border-radius:8px; padding:8px 3px; text-align:center; font-size:0.68rem; line-height:1.45; box-shadow:2px 3px 8px rgba(0,0,0,0.08); color:#666; }
+  .cd b { display:block; font-size:0.95rem; color:#2a4d7a; }
+  .cd.off { background:#eee; color:#999; }
+  .cd.off b { color:#999; }
+  .cd.last { background:#e6f4ec; box-shadow:0 0 0 2px #1e7a5a inset; color:#1e5a3a; }
+  .cd.last b { color:#1e7a5a; }
+  .cd.due { background:#fff3e0; box-shadow:0 0 0 2px #c8884a inset; color:#7a4010; }
+  .cd.due b { color:#c8884a; }
+  table.stop { width:100%; min-width:560px; border-collapse:separate; border-spacing:3px; margin:12px 0; font-size:0.74rem; }
+  table.stop th, table.stop td { padding:7px 3px; text-align:center; line-height:1.35; border-radius:6px; }
+  table.stop thead th { color:#2a4d7a; }
+  table.stop tbody th { text-align:left; color:#444; background:#f5efe2; padding-left:8px; width:26%; }
+  table.stop .ok { background:#e6f4ec; color:#1e7a5a; font-weight:700; }
+  table.stop .ng { background:#f3dcdc; color:#b54040; font-weight:700; }
+  table.stop .part { background:#fff3e0; color:#9a5a1a; font-weight:700; font-size:0.68rem; }
+
+  .hill { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; align-items:end; margin:16px 0 6px; }
+  .hb { text-align:center; font-size:0.7rem; line-height:1.45; color:#555; }
+  .hb .bar { border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:700; font-size:0.78rem; color:white; background:#1e7a5a; }
+  .hb .zero { background:#ddd; color:#777; height:28px; }
+  .hb .low { height:46px; background:#7fb79f; }
+  .hb .up { height:130px; background:linear-gradient(to bottom right, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .top { height:130px; }
+  .hb .down { height:130px; background:linear-gradient(to bottom left, transparent 49.5%, #4a9e7a 50%); color:#1e5a3a; }
+  .hb .cap { min-height:78px; border-top:3px solid #2a4d7a; padding-top:5px; }
+  .hb .cap b { display:block; color:#2a4d7a; font-size:0.74rem; }
+  @media (max-width: 540px) { table.cmp { font-size:0.78rem; } table.cmp tbody th { white-space:normal; width:27%; } table.cmp th, table.cmp td { padding:8px 7px; } }
+
+  .bars { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:end; margin:16px 0 8px; }
+  .bc { text-align:center; }
+  .bn { font-weight:700; color:#2a4d7a; font-size:1.1rem; margin-bottom:4px; }
+  .bb { background:#8fb0cc; border-radius:8px 8px 0 0; max-width:90px; margin:0 auto; }
+  .bt { border-top:3px solid #2a4d7a; padding-top:5px; font-size:0.72rem; color:#666; min-height:44px; }
+  .bt b { display:block; color:#2a4d7a; font-size:0.8rem; }
+  .bc.n .bn { color:#c8884a; } .bc.n .bb { background:#c8884a; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header" style="background: linear-gradient(135deg, #2a5d7a 0%, #12303f 100%);">
+  <div class="meta">2027-01-02(土)・1月1日からの変更点（共済の掛金の払い方）</div>
+  <h1>🏦 1人法人スタート 最新トピック 2027-01-02<br>共済の掛金、現金では払えなくなりました ── 1月から「口座振替」が原則に</h1>
+  <div class="desc">社長の退職金づくりに使う「小規模企業共済」と、取引先の倒産に備える「経営セーフティ共済」。この2つの掛金を窓口などで現金で払う方法が、2026年12月末で終わりました。すでに口座振替の人は何もしなくて大丈夫。これから入る人は、「最初の引き落としは約2か月後」を知っておきましょう。</div>
+  <div style="margin-top:10px"><span class="htag">#小規模企業共済</span><span class="htag">#経営セーフティ共済</span><span class="htag">#口座振替</span><span class="htag">#所得控除</span><span class="htag">#資金繰り</span><span class="htag">#生成AI</span></div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">🎯 ① 今日の結論</div>
+  <div class="bignum">
+    <div class="bl">2027年1月1日からの掛金の払い方</div>
+    <div class="bv">現金 → 口座振替</div>
+    <div class="bs"><b>口座振替</b>（こうざふりかえ）＝ 銀行口座からの自動引き落とし。<br>掛金や、受け取る共済金の額は、この変更では変わりません</div>
+  </div>
+  <div class="stats-row c3">
+    <div class="stat"><div class="sl">小規模企業共済の<br>引き落とし日</div><div class="sv">毎月18日</div><div class="su">休日なら次の営業日</div></div>
+    <div class="stat"><div class="sl">経営セーフティ共済の<br>引き落とし日</div><div class="sv">毎月27日</div><div class="su">休日なら次の営業日</div></div>
+    <div class="stat now"><div class="sl">新しく入った人の<br>最初の引き落とし</div><div class="sv">翌々月</div><div class="su">原則。審査で遅れることも</div></div>
+  </div>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🔍 ② まず確認：2つの共済は「だれのお金で払うか」がちがう</div>
+  <div class="wrap-x"><table class="cmp">
+    <thead><tr><th>くらべる点</th><th>👤 小規模企業共済</th><th>🏢 経営セーフティ共済</th></tr></thead>
+    <tbody>
+      <tr><th>目的</th><td>社長個人の退職金づくり</td><td>取引先の倒産に備える</td></tr>
+      <tr><th>払う人</th><td class="hi">社長個人</td><td class="hi">会社</td></tr>
+      <tr><th>毎月の掛金</th><td>1,000円〜7万円</td><td>5,000円〜20万円</td></tr>
+      <tr><th>軽くなる税金</th><td>社長の所得税・住民税<br>（全額が所得控除）</td><td>会社の法人税<br>（申告書に明細を付ければ損金）</td></tr>
+      <tr><th>新しい会社は？</th><td>設立1年目でも入れる（社員数などの条件あり）</td><td>事業を1年以上続けてから</td></tr>
+    </tbody>
+  </table></div>
+  <div class="info">📖 <b>所得控除</b>＝税金を計算する前に、もうけから差し引ける金額。<b>損金</b>（そんきん）＝法人税の計算で経費になるもの。経営セーフティ共済は、解約して戻ったお金が会社の収入になるので、税金が消えるのではなく「先に延びる」しくみです。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🧭 ③ あなたはどのタイプ？ やることが変わる</div>
+  <div class="matrix">
+    <div class="mx k"><div class="mh">😌 もう口座振替で払っている</div><div class="mb"><b>手続きはいりません。</b><br>1月の引き落とし日の前に、残高だけ確認。</div></div>
+    <div class="mx p"><div class="mh">🚨 12月まで現金で払っていた</div><div class="mb"><b>口座振替への変更がまだなら、休み明けすぐに。</b><br>納付票（払い込み用紙）はもう届かず、放っておくと「未納」になります。</div></div>
+    <div class="mx t"><div class="mh">🌱 これから入る</div><div class="mb"><b>申し込みと一緒に現金を払う方法は使えません。</b><br>最初は翌々月に、数か月分まとめて引き落とし（④へ）。</div></div>
+    <div class="mx m"><div class="mh">📈 掛金を増やしたい</div><div class="mb"><b>増やした分も口座振替。</b><br>窓口での増額時の現金払いも終わりました。早めに申し込みを。</div></div>
+  </div>
+  <div class="info">💡 例外：経営セーフティ共済は、<b>新しく入るときだけ</b>、前納（ぜんのう＝先の分をまとめて払うこと）の掛金を、中小機構の口座へ振り込む方法も案内されています。</div>
+</div>
+
+<div class="card">
+  <div class="sec-title">📆 ④ 新しく入る人：最初は「3か月分」まとめて落ちる</div>
+  <p>小規模企業共済に、2027年1月に月1万円・毎月払いで申し込んだ場合のイメージです。</p>
+  <div class="flow">
+    <div class="fb"><div class="ic">✍️</div><b>1月</b>申し込み<br>引き落としなし</div><div class="fa">→</div>
+    <div class="fb"><div class="ic">⏳</div><b>2月</b>審査など<br>引き落としなし</div><div class="fa">→</div>
+    <div class="fb me"><div class="ic">💴</div><b>3月18日(木)</b>1・2・3月分<br><b>合計3万円</b></div><div class="fa">→</div>
+    <div class="fb"><div class="ic">🔁</div><b>4月から</b>毎月18日に<br>1万円ずつ</div>
+  </div>
+  <div class="warn">⚠️ 審査の状況によっては、<b>3か月後に4か月分</b>になることもあります。月7万円なら、1回で21万〜28万円。引き落とし口座には、<b>掛金の4か月分</b>を用意しておくと安心です。</div>
+</div>
+
+<div class="card red">
+  <div class="sec-title">🎄 ⑤ ここが落とし穴：「年末のかけこみ」がむずかしくなる</div>
+  <p>社長個人の所得控除になるのは、原則として<span class="hlo">その年の12月31日までに実際に払った分</span>です。これまでは、12月に窓口で現金を払って、その年の控除に間に合わせることができました。</p>
+  <div class="wrap-x"><table class="cmp">
+    <thead><tr><th>新しく申し込む月<br>（毎月払い）</th><th>最初の引き落とし<br>（原則）</th><th>2027年分の控除</th></tr></thead>
+    <tbody>
+      <tr><th>2027年9月</th><td>11月</td><td>⭕ 間に合う見込み</td></tr>
+      <tr><th>2027年10月</th><td>12月20日(月)<br><small>18日が土曜のため</small></td><td class="hi">🔺 ぎりぎり。審査が遅れると来年に</td></tr>
+      <tr><th>2027年11月・12月</th><td>2028年1月・2月</td><td>❌ 2028年分になる</td></tr>
+    </tbody>
+  </table></div>
+  <div class="info">📝 この表は「翌々月に引き落とし」という原則を、2027年のカレンダーにあてはめたものです。今年の控除に使いたい人は、<b>夏のうち、遅くとも9月までに申し込む</b>のが目安。実際の締切は、中小機構の案内で確認してください。</div>
+</div>
+
+<div class="card orange">
+  <div class="sec-title">💧 ⑥ 残高が足りなくて、落ちなかったら？</div>
+  <div class="wrap-x"><table class="cmp">
+    <thead><tr><th>くらべる点</th><th>👤 小規模企業共済</th><th>🏢 経営セーフティ共済</th></tr></thead>
+    <tbody>
+      <tr><th>次の請求</th><td>翌々月以降で、最初の偶数月にまとめて</td><td>後の月の分と合わせて請求</td></tr>
+      <tr><th>余分なお金</th><td>──（未納の扱いは中小機構で確認）</td><td>遅れに応じた割増金が加わる</td></tr>
+      <tr><th>未納が12か月分<br>以上たまると</th><td class="hi" colspan="2">契約が解除される対象に</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn">🛑 どちらの共済も、早くやめると、払った額より少ない額しか戻らないことがあります。<b>苦しくなったら、だまって止めずに、掛金を減らす相談を。</b>経営セーフティ共済は、減額に条件があります。</div>
+</div>
+
+<div class="card green">
+  <div class="sec-title">🪜 ⑦ 休み明けにやること（現金で払っていた人）</div>
+  <div class="f-step"><div class="f-num now">1</div><div class="f-text"><b>契約の番号を探す</b> ── 共済手帳や、中小機構から届いた書類を出す</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">2</div><div class="f-text"><b>引き落とし口座を決める</b> ── 小規模企業共済は<b>社長個人</b>の口座、経営セーフティ共済は<b>会社</b>の口座</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">3</div><div class="f-text"><b>中小機構か、加入した窓口に聞く</b> ── 「口座振替に変えたい。いつから落ちますか。それまでの分はどう払いますか」</div></div>
+  <div class="f-arrow">↓</div>
+  <div class="f-step"><div class="f-num">4</div><div class="f-text"><b>引き落とし開始の月を予定表に入れる</b> ── まとめて落ちる金額も書いておく</div></div>
+  <p style="margin-top:8px">1月から引き落とすための手続きは、12月初めごろまでが目安とされていました。今からだと、始まるのは少し先になります。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🧠 ⑧ 社長のマインド：自動で出ていくお金を「見える化」する</div>
+  <p>口座振替は、払い忘れが減る一方で、<b>「いつの間にか残高が減る」</b>しくみでもあります。<b>会社の口座と個人の口座を分けて</b>、落ちる日を並べてみましょう。</p>
+  <table class="cmp">
+    <thead><tr><th>日にち</th><th>🏢 会社の口座</th><th>👤 社長個人の口座</th></tr></thead>
+    <tbody>
+      <tr><th>18日ごろ</th><td>──</td><td class="hi">小規模企業共済</td></tr>
+      <tr><th>27日ごろ</th><td class="hi">経営セーフティ共済</td><td>家賃・カードなど（人による）</td></tr>
+      <tr><th>月末</th><td>社会保険料・家賃など</td><td>──</td></tr>
+    </tbody>
+  </table>
+  <p>掛金は「節税できる最大額」ではなく、<span class="hlg">売上が少ない月でも払える額</span>から決めるのがおすすめです。</p>
+</div>
+
+<div class="card blue">
+  <div class="sec-title">🤖 ⑨ 生成AIで「引き落としカレンダー」を作る</div>
+  <div class="prompt-box">
+    <div class="ph">▶ お願い文（コピーして使える例）</div>
+    1人会社の社長です。次の自動引き落としを、2027年1〜12月の表にしてください。<br>
+    ・会社の口座：<span class="fill">経営セーフティ共済 2万円（27日）、社会保険料 8万円（月末）</span><br>
+    ・個人の口座：<span class="fill">小規模企業共済 1万円（18日、3月は3か月分で3万円）</span><br>
+    <b>①口座ごとに表を分ける ②土日祝なら次の営業日にずらす ③毎月の合計を出す ④引き落としの3営業日前を「残高チェック日」にする</b>でお願いします。<br>
+    祝日など、確かでないところには「要確認」と書いてください。
+  </div>
+  <ul class="check-list">
+    <li><span class="ck-bad">✗</span><span>口座番号や共済の契約番号は、AIに入力しない</span></li>
+    <li><span class="ck">✓</span><span>日付と合計は、カレンダーと電卓で自分でも確かめる</span></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="sec-title">📌 ⑩ まとめ</div>
+  <ul class="sum-list">
+    <li><span class="n">1.</span><span>2つの共済の掛金は、2027年1月から<b>口座振替が原則</b>。もう口座振替の人は手続き不要。</span></li>
+    <li><span class="n">2.</span><span>現金で払っていた人は、<b>変更しないと未納になる</b>。休み明けに確認を。</span></li>
+    <li><span class="n">3.</span><span>新しく入ると、最初は<b>翌々月に3か月分</b>（小規模企業共済・毎月払いの原則）。</span></li>
+    <li><span class="n">4.</span><span>今年の控除に使いたいなら、<b>年末を待たず9月までに</b>申し込む。</span></li>
+  </ul>
+  <div class="info">✅ <b>今日やること（5分）</b>：通帳かネットバンキングで、12月の明細を開く。共済の引き落としがあれば「手続き不要」。入っているのに見当たらなければ、現金払いか年払いかもしれないので、休み明けに確認するメモを残しましょう。</div>
+  <div class="source">
+    <b>出典：払い方の変更（2027年1月1日から）</b><br>
+    ・中小機構「小規模企業共済契約約款の一部改正のお知らせ」（2026年）：<a href="https://www.smrj.go.jp/kyosai/skyosai/news/2026/qsktgp00000064we.html">https://www.smrj.go.jp/kyosai/skyosai/news/2026/qsktgp00000064we.html</a><br>
+    ・中小機構「中小企業倒産防止共済契約約款の一部改正のお知らせ」（2026年11月25日更新。新規加入時の前納の振込も）：<a href="https://www.smrj.go.jp/kyosai/tkyosai/news/2026/qsktgp00000065v6.html">https://www.smrj.go.jp/kyosai/tkyosai/news/2026/qsktgp00000065v6.html</a><br>
+    ・中小機構の契約者向けFAQ（西東京商工会が掲載。納付票の終了、未納の扱い）：<a href="https://www.nisitokyo-shokokai.jp/update/.assets/%E5%B0%8F%E8%A6%8F%E6%A8%A1%E4%BC%81%E6%A5%AD%E5%85%B1%E6%B8%88_%E7%8F%BE%E9%87%91%E5%8F%8E%E7%B4%8D%E5%BB%83%E6%AD%A2%E3%83%81%E3%83%A9%E3%82%B7.pdf">https://www.nisitokyo-shokokai.jp/update/.assets/%E5%B0%8F%E8%A6%8F%E6%A8%A1%E4%BC%81%E6%A5%AD%E5%85%B1%E6%B8%88_%E7%8F%BE%E9%87%91%E5%8F%8E%E7%B4%8D%E5%BB%83%E6%AD%A2%E3%83%81%E3%83%A9%E3%82%B7.pdf</a><br>
+    ・中小機構の共済ニュース 2026年秋号（12月初旬までの手続きの目安）：<a href="https://kyosai-web.smrj.go.jp/content/shokokyosainews2026_autumn.pdf">https://kyosai-web.smrj.go.jp/content/shokokyosainews2026_autumn.pdf</a><br>
+    <b>出典：引き落とし日・最初の引き落とし・未納（2027年1月2日確認）</b><br>
+    ・中小機構「加入時に前納をしない（申込の翌々月に口座振替で納付）」：<a href="https://kyosai-web.smrj.go.jp/skyosai/entry/freelance/describe/index_04.html">https://kyosai-web.smrj.go.jp/skyosai/entry/freelance/describe/index_04.html</a><br>
+    ・中小機構FAQ 小規模企業共済「引き落としができませんでした」：<a href="https://kyosai-faq.smrj.go.jp/skyosai/index.php?action=faq&amp;cat=19&amp;id=74&amp;artlang=ja">https://kyosai-faq.smrj.go.jp/skyosai/index.php?action=faq&amp;cat=19&amp;id=74&amp;artlang=ja</a><br>
+    ・中小機構「未納掛金の請求」（小規模企業共済）：<a href="https://kyosai-web.smrj.go.jp/customer/skyosai/installment/index_08.html">https://kyosai-web.smrj.go.jp/customer/skyosai/installment/index_08.html</a><br>
+    ・中小機構FAQ 経営セーフティ共済（引き落とし日・割増金・解除）：<a href="https://kyosai-faq.smrj.go.jp/tkyosai/index.php?action=faq&amp;cat=24&amp;id=106&amp;artlang=ja">https://kyosai-faq.smrj.go.jp/tkyosai/index.php?action=faq&amp;cat=24&amp;id=106&amp;artlang=ja</a><br>
+    <b>出典：税金の扱い</b><br>
+    ・国税庁 No.1135「小規模企業共済等掛金控除」：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1135.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1135.htm</a><br>
+    ※上記のサイトへ直接接続できなかったため、検索結果に表示された記載と、過去の記事で確認した内容をもとにまとめています。最初に何か月分が落ちるかは、中小機構のFAQの中でも場合によって書き方が異なります。申し込みの前に、公式サイトか窓口で確認してください。<br>
+    ・関連記事：<a href="2026-06-20.html">小規模企業共済の基礎（6/20）</a>、<a href="2026-08-21.html">経営セーフティ共済の基礎（8/21）</a>、<a href="2026-10-11.html">掛金の増額・減額・前納（10/11）</a>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <b>免責事項</b><br>
+  本記事は一般的な情報の提供を目的としたもので、税務・法務の個別アドバイスではありません。加入の条件、払い方、所得の額など、会社や個人の状況によって結論は変わります。具体的な判断は、税理士・社会保険労務士・司法書士などの専門家や、中小機構の窓口にご相談ください。制度・金額は2026年度（令和8年度）のもので、2027年1月2日時点で確認できた情報にもとづいています。今後変わる可能性があります。計算例は説明用の架空のものです。
+</div>
+<div class="footer"><a href="index.html">← バックナンバー一覧へ</a></div>
+</div>
+</body>
+</html>
