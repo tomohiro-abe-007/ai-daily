@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>健康・栄養 最新トピック 2027-01-02</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f0e8;
+    font-family: 'Klee One', 'Hiragino Maru Gothic Pro', sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a7a5a 0%, #0d4a35 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    box-shadow: 4px 6px 20px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "📝";
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    font-size: 3.2rem;
+    opacity: 0.35;
+  }
+  .header .label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .card {
+    background: #fffdf7;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    border-left: 5px solid #1a7a5a;
+  }
+  .card h2 {
+    font-size: 1.05rem;
+    color: #1a7a5a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .card ul { padding-left: 1.4em; }
+  .card li { margin-bottom: 6px; }
+  .card.orange { border-left-color: #e07b2a; }
+  .card.orange h2 { color: #b85e10; }
+  .card.blue  { border-left-color: #1a5e8a; }
+  .card.blue  h2 { color: #0d3660; }
+  .card.purple { border-left-color: #7a5abf; }
+  .card.purple h2 { color: #5a3a9a; }
+  .card.red   { border-left-color: #c0392b; }
+  .card.red   h2 { color: #a0291e; }
+  .num-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .num-card {
+    background: linear-gradient(135deg, #1a7a5a, #2aaa7a);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+  .num-card .big { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+  .num-card .unit { font-size: 1rem; margin-left: 2px; }
+  .num-card .desc { font-size: 0.76rem; opacity: 0.88; margin-top: 6px; line-height: 1.4; }
+  .num-card.orange-bg { background: linear-gradient(135deg, #c07020, #e09040); }
+  .num-card.blue-bg  { background: linear-gradient(135deg, #1a5e8a, #2a80bf); }
+  .num-card.gray-bg  { background: linear-gradient(135deg, #555, #888); }
+  .num-card.red-bg   { background: linear-gradient(135deg, #a0322a, #c0524a); }
+  .num-card.purple-bg { background: linear-gradient(135deg, #5a3a9a, #8a68c8); }
+  .compare4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .c3-col {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .c3-col.green  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .c3-col.orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .c3-col.blue   { background: #e4eef8; border: 2px solid #1a5e8a; }
+  .c3-col.red    { background: #fbe8e6; border: 2px solid #c0392b; }
+  .c3-col.purple { background: #efe8fb; border: 2px solid #7a5abf; }
+  .c3-col h3 { font-size: 0.9rem; margin-bottom: 8px; }
+  .c3-col.green  h3 { color: #1a7a5a; }
+  .c3-col.orange h3 { color: #b85e10; }
+  .c3-col.blue   h3 { color: #0d3660; }
+  .c3-col.red    h3 { color: #a0291e; }
+  .c3-col.purple h3 { color: #5a3a9a; }
+  .c3-col ul { padding-left: 1.1em; }
+  .c3-col li { margin-bottom: 4px; }
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    justify-content: center;
+  }
+  .flow-step {
+    background: #e4f5ed;
+    border: 2px solid #1a7a5a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    min-width: 120px;
+  }
+  .flow-step.alt { background: #fef0e4; border-color: #e07b2a; }
+  .flow-step.warn2 { background: #fbe8e6; border-color: #c0392b; }
+  .flow-step.purp { background: #efe8fb; border-color: #7a5abf; }
+  .flow-arrow { font-size: 1.4rem; color: #1a7a5a; }
+  .warn {
+    background: #fff8e8;
+    border-left: 5px solid #f0a000;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+  .warn strong { color: #b87000; }
+  .ev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 14px 0;
+  }
+  .ev-table th {
+    background: #1a7a5a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .ev-table td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  .ev-table tr:nth-child(even) td { background: #f5fbf7; }
+  .ev-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .ev-high { background: #cff0df; color: #1a6e4a; }
+  .ev-mid  { background: #fff0c8; color: #8a6000; }
+  .ev-low  { background: #fce8e8; color: #a02020; }
+  .sources {
+    background: #fffdf7;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 0.8rem;
+    color: #555;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .sources h3 { color: #1a7a5a; margin-bottom: 10px; font-size: 0.9rem; }
+  .sources li { margin-bottom: 8px; line-height: 1.55; }
+  .sources a { color: #1a7a5a; overflow-wrap: anywhere; word-break: break-all; }
+  .disclaimer {
+    background: #f0ece3;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 0.78rem;
+    color: #777;
+    margin-bottom: 16px;
+    border: 1px dashed #ccc;
+  }
+  .tag {
+    display: inline-block;
+    background: #cff0df;
+    color: #1a7a5a;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .step-list { counter-reset: steps; padding-left: 0; list-style: none; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    background: #1a7a5a;
+    color: white;
+    border-radius: 50%;
+    min-width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .def-item {
+    background: #fffdf7;
+    border: 1px solid #d8e8de;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+  .def-item .dterm { font-weight: 700; color: #1a7a5a; margin-bottom: 4px; font-size: 0.86rem; }
+  .quote-box {
+    background: #f5f0e8;
+    border-left: 4px solid #7a5abf;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    color: #444;
+    font-style: italic;
+  }
+  .quote-box .who { font-style: normal; font-weight: 700; color: #5a3a9a; margin-top: 6px; font-size: 0.78rem; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mx-cell {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.85rem;
+  }
+  .mx-cell .mx-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+  .mx-cell.ok  { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .mx-cell.ok  .mx-head { color: #1a6e4a; }
+  .mx-cell.ng  { background: #fbe8e6; border: 2px solid #c0392b; }
+  .mx-cell.ng  .mx-head { color: #a0291e; }
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .subtype-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    font-size: 0.84rem;
+  }
+  .subtype-card .st-head { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+  .subtype-card .st-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #eee;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .subtype-card .st-bar-fill { height: 100%; }
+  .subtype-card.st-green { background: #e4f5ed; border: 2px solid #1a7a5a; }
+  .subtype-card.st-green .st-head { color: #1a6e4a; }
+  .subtype-card.st-orange { background: #fef0e4; border: 2px solid #e07b2a; }
+  .subtype-card.st-orange .st-head { color: #b85e10; }
+  .subtype-card.st-red { background: #fbe8e6; border: 2px solid #c0392b; }
+  .subtype-card.st-red .st-head { color: #a0291e; }
+  @media (max-width: 540px) {
+    .compare4 { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: 1fr; }
+    .subtype-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.15rem; }
+    .num-card .big { font-size: 1.7rem; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+  .bar{height:22px;border-radius:6px;margin:4px 0 2px;color:#fff;font-size:.78rem;padding:0 8px;line-height:22px;white-space:nowrap}
+  .rtm-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.82rem}
+  .rtm-row .lbl{min-width:92px}
+  .rtm-track{flex:1;position:relative;height:26px;background:#f0ece3;border-radius:6px}
+  .rtm-true{position:absolute;top:0;bottom:0;width:3px;background:#1a7a5a}
+  .rtm-dot{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);color:#fff;font-size:.62rem;line-height:18px;text-align:center}
+</style>
+<style>
+  .tl { margin:16px 0; }
+  .tl-track { display:flex; border-radius:8px; overflow:hidden; font-size:.78rem; text-align:center; color:#fff; }
+  .tl-seg { padding:10px 4px; line-height:1.4; }
+  .tl-ok { background:#2aaa7a; flex:4; }
+  .tl-mid { background:#e09040; flex:3; }
+  .tl-ng { background:#c0524a; flex:1; }
+  .tl-bed { background:#0d3660; flex:0 0 64px; }
+  .tl-scale { display:flex; justify-content:space-between; font-size:.72rem; color:#777; margin-top:4px; padding:0 2px; }
+  .result-row { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed #ddd; font-size:.88rem; }
+  .result-row:last-child { border-bottom:none; }
+  .result-row .ico { font-size:1.4rem; line-height:1.2; }
+  .verdict { display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:8px; font-weight:700; margin-left:4px; }
+  .v-no { background:#e8e8e8; color:#555; }
+  .v-mix { background:#fff0c8; color:#8a6000; }
+  .v-yes { background:#fbe8e6; color:#a0291e; }
+</style>
+<style>
+  .ci{position:relative;height:74px;margin:18px 6px 4px;border-bottom:2px solid #999}
+  .ci .zero{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #888}
+  .ci .line{position:absolute;top:38px;height:6px;border-radius:3px;background:#7a5abf}
+  .ci .pt{position:absolute;top:32px;width:18px;height:18px;border-radius:50%;background:#5a3a9a;transform:translateX(-50%)}
+  .ci .n{position:absolute;top:6px;font-size:.78rem;transform:translateX(-50%);white-space:nowrap;color:#5a3a9a;font-weight:700}
+  .ci-l{display:flex;justify-content:space-between;font-size:.76rem;color:#666;gap:8px}
+  .scroll{overflow-x:auto}
+</style>
+<style>
+  .br{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.84rem}
+  .bl{width:118px;flex-shrink:0}.bt{flex:1;height:22px;background:#ece6da;border-radius:6px;overflow:hidden}
+  .bf{height:100%;border-radius:6px}.bv{width:52px;font-weight:700;text-align:right}
+  .sc{border:1px solid #ead9c4;border-radius:10px;padding:12px 14px;margin:12px 0;background:#fffaf2}
+  .sc .sh{font-weight:700;font-size:.88rem;color:#b85e10;margin-bottom:6px}.sc p{margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="label">Health &amp; Nutrition Daily ・ 2027-01-02</div>
+  <h1>健康・栄養 最新トピック 2027-01-02 ── 「腸内細菌に合わせた食事」は1年後も効いていた? 121人が69人に減った試験で、「いなくなった人」の読み方を学ぶ</h1>
+  <div class="subtitle">おなかの不調に「腸内細菌に合わせた食事」をためし、1年後まで追いかけた研究です。個別化した食事のほうが、よい状態の人が多く残りました。でも、1年後に調べられたのは約半分。消えた人をどう考えるかで、見え方が変わります。</div>
+  <div style="margin-top:12px"><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🦠 腸内細菌</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🧬 精密栄養学</span><span class="tag" style="background:rgba(255,255,255,.2);color:#fff">🕵️ 脱落の読み方</span></div>
+</div>
+
+<div class="card">
+  <h2>📰 今日の話を一言で</h2>
+  <p>6週間の時点では、2つの食事の効き目に<strong>はっきりした差はありませんでした</strong>。12か月後は、個別化した食事の組で「改善した人」の割合が高くなりました。ただし、それは<strong>最後まで残った69人だけ</strong>の結果です。</p>
+  <div class="num-row">
+    <div class="num-card"><div class="big">121<span class="unit">人</span></div><div class="desc">もとの6週間の試験の<br>対象者</div></div>
+    <div class="num-card orange-bg"><div class="big">69<span class="unit">人</span></div><div class="desc">12か月後に<br>症状を調べられた人</div></div>
+    <div class="num-card gray-bg"><div class="big">57<span class="unit">%</span></div><div class="desc">残った人の割合<br>(69÷121、本記事の計算)</div></div>
+  </div>
+  <p style="font-size:.8rem;color:#777">出典:Gut Microbes 2026年18巻1号(2026年8月オンライン公開)。基準日 2027年1月</p>
+</div>
+
+<div class="card blue">
+  <h2>📖 まず言葉をそろえよう</h2>
+  <div class="def-grid">
+    <div class="def-item"><div class="dterm">過敏性腸症候群(IBS)</div>検査で目立った異常が見つからないのに、<strong>腹痛と、下痢や便秘がくり返す</strong>病気。</div>
+    <div class="def-item"><div class="dterm">低FODMAP食</div>おなかで発酵しやすい糖質を<strong>いったん減らし、少しずつ戻して</strong>、合わない食品をさがす食事法。</div>
+    <div class="def-item"><div class="dterm">腸内細菌にもとづく個別化食</div>便の細菌を調べ、<strong>AI(人工知能)の計算で</strong>1人ずつ食品を選ぶ方法。</div>
+    <div class="def-item"><div class="dterm">脱落</div>研究の途中で連絡がとれなくなるなどして、<strong>結果を調べられなくなる</strong>こと。</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🔬 どうやって調べた?</h2>
+  <p>トルコの4つの外来で行われた、ランダム化比較試験(くじ引きで組を分ける試験)の続きです。</p>
+  <div class="flow">
+    <div class="flow-step">1️⃣ くじ引きで<br><strong>2つの食事</strong>に分ける</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step">2️⃣ <strong>6週間</strong><br>食事を実行</div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step purp">3️⃣ 食事の指導は<br><strong>ここで終わり</strong></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-step alt">4️⃣ <strong>6か月後・12か月後</strong><br>に症状を調べる</div>
+  </div>
+  <p>どちらの食事かは、本人にわかる形でした(結果を判定する人には、組を隠しています)。IBSの症状は本人の感じ方で答えるので、<strong>「自分専用の食事だ」という期待</strong>が答えに影響した可能性があります。</p>
+</div>
+
+<div class="card purple">
+  <h2>📊 結果:6週間と12か月で、ちがう景色</h2>
+  <p><strong>① 6週間後:症状の点数の変化</strong>(0〜500点。下がるほどよい)</p>
+  <div class="matrix">
+    <div class="mx-cell ok"><div class="mx-head">🧬 個別化食</div><div style="font-size:1.7rem;font-weight:700">−112.7<span style="font-size:.85rem"> 点</span></div></div>
+    <div class="mx-cell" style="background:#fef0e4;border:2px solid #e07b2a"><div class="mx-head" style="color:#b85e10">🥗 低FODMAP食</div><div style="font-size:1.7rem;font-weight:700">−99.9<span style="font-size:.85rem"> 点</span></div></div>
+  </div>
+  <p>どちらも改善。2つの差は、<strong>偶然でも起こりうる範囲</strong>でした(P=0.29。ふつう0.05より小さいと「差がある」と判断します)。</p>
+  <p style="margin-top:18px"><strong>② 12か月後:「改善した」と判定された人の割合</strong>(残った人だけで計算)</p>
+  <div class="br"><div class="bl">🧬 個別化食</div><div class="bt"><div class="bf" style="width:62.5%;background:#1a7a5a"></div></div><div class="bv">62.5%</div></div>
+  <div class="br"><div class="bl">🥗 低FODMAP食</div><div class="bt"><div class="bf" style="width:34.5%;background:#e07b2a"></div></div><div class="bv">34.5%</div></div>
+  <p style="margin-top:8px">こちらは差がつきました(P=0.029)。著者らは、個別化食のほうが<strong>効果が長持ちした</strong>と報告しています。</p>
+</div>
+
+<div class="card red">
+  <h2>🕵️ 「いなくなった人」は、どこへ?</h2>
+  <p>人数の流れを見てみましょう。</p>
+  <div class="scroll"><table class="ev-table">
+    <tr><th>時点</th><th>🧬 個別化食</th><th>🥗 低FODMAP食</th></tr>
+    <tr><td>もとの試験</td><td>70人</td><td>51人</td></tr>
+    <tr><td>6か月後 ※</td><td>58人</td><td>41人</td></tr>
+    <tr><td><strong>12か月後</strong></td><td><strong>40人</strong>(57%)</td><td><strong>29人</strong>(57%)</td></tr>
+  </table></div>
+  <p style="font-size:.8rem;color:#777">※6か月後の人数は、12か月後の人数に、その間に抜けた人数(18人と12人)を足した本記事の計算です。割合も本記事の計算です。</p>
+  <p>残った割合は、2つの組でほぼ同じ。これはよい点です。でも、<strong>「なぜ抜けたか」まで同じとは限りません</strong>。</p>
+  <div class="compare4">
+    <div class="c3-col green"><h3>😀 よくなって抜けた</h3>「もう困っていないから、調査はいいや」</div>
+    <div class="c3-col red"><h3>😣 合わずに抜けた</h3>「効かないから、もうやめた」</div>
+    <div class="c3-col blue"><h3>📦 関係ない理由</h3>引っこし、仕事、連絡先の変更など</div>
+  </div>
+  <p>抜けた理由の多くは「連絡がとれない」でした。つまり、その人たちの調子は<strong>だれにもわかりません</strong>。</p>
+</div>
+
+<div class="card orange">
+  <h2>🧮 ためしに計算:「もし、いなくなった人が…」</h2>
+  <p>もとの70人と51人を分母にして、3つの場合をくらべます。</p>
+  <div class="sc"><div class="sh">Ⓐ 残った人だけで計算(論文の数字)</div>
+    <div class="br"><div class="bl">🧬 個別化食</div><div class="bt"><div class="bf" style="width:62.5%;background:#1a7a5a"></div></div><div class="bv">63%</div></div>
+    <div class="br"><div class="bl">🥗 低FODMAP食</div><div class="bt"><div class="bf" style="width:34.5%;background:#e07b2a"></div></div><div class="bv">34%</div></div>
+  </div>
+  <div class="sc"><div class="sh">Ⓑ いなくなった人は全員「改善なし」だったら</div>
+    <div class="br"><div class="bl">🧬 個別化食</div><div class="bt"><div class="bf" style="width:35.7%;background:#1a7a5a"></div></div><div class="bv">36%</div></div>
+    <div class="br"><div class="bl">🥗 低FODMAP食</div><div class="bt"><div class="bf" style="width:19.6%;background:#e07b2a"></div></div><div class="bv">20%</div></div>
+    <p>差は縮み、「偶然かもしれない」範囲に入ります(P=約0.07)。</p>
+  </div>
+  <div class="sc"><div class="sh">Ⓒ 個別化食で消えた人は「改善なし」、低FODMAP食で消えた人は「改善」だったら</div>
+    <div class="br"><div class="bl">🧬 個別化食</div><div class="bt"><div class="bf" style="width:35.7%;background:#1a7a5a"></div></div><div class="bv">36%</div></div>
+    <div class="br"><div class="bl">🥗 低FODMAP食</div><div class="bt"><div class="bf" style="width:62.7%;background:#e07b2a"></div></div><div class="bv">63%</div></div>
+    <p>勝ち負けが逆になります。</p>
+  </div>
+  <div class="warn"><strong>💡 ⒷとⒸは「わざと不利に置いた」たとえです。</strong>研究の結果ではなく、本記事が割合から逆算した計算です。とくにⒸは極端で、実際に起きた可能性は高くないでしょう。言いたいのは「結論がまちがい」ではなく、<strong>「約4割がわからないと、結論はこれだけゆれうる」</strong>ということです。</div>
+</div>
+
+<div class="card">
+  <h2>⚖️ 期待できる点と、慎重に見る点</h2>
+  <div class="compare4">
+    <div class="c3-col green"><h3>👍 期待できる点</h3><ul>
+      <li>くじ引きで分けた試験である</li>
+      <li>食事の研究ではめずらしく、1年後まで追った</li>
+      <li>個別化食の組は、腸内細菌の種類の豊かさが増えた状態も続いたと報告</li></ul></div>
+    <div class="c3-col orange"><h3>🤔 慎重に見る点</h3><ul>
+      <li>もとの試験は<strong>6週間の結果</strong>を見るための人数設計だった</li>
+      <li>6週間の主な結果では、差がはっきりしなかった</li>
+      <li><strong>食事プログラムの開発会社が資金を出し、細菌の分析も担当</strong>。筆頭著者はその会社の役員</li></ul></div>
+  </div>
+  <p>会社が関わると結果がうそになる、という意味ではありません。だからこそ、<strong>関係のない研究チームがもう一度たしかめる</strong>ことが大切です。著者ら自身も、今回の結果は「仮説をつくる段階」で、もっと大きな試験が必要だとしています。</p>
+  <p>また、細菌の種類が増えたことは、<strong>それだけで「症状が軽くなった原因」とは言えません</strong>。</p>
+</div>
+
+<div class="card blue">
+  <h2>🧪 では、腸内細菌の検査を受けるべき?</h2>
+  <p>腸内細菌の専門家たちが国際的に話し合ってまとめた文書(2025年)は、<strong>慎重な立場</strong>です。</p>
+  <div class="num-row">
+    <div class="num-card blue-bg"><div class="big">90<span class="unit">%</span></div><div class="desc">「ふだんの診療で広く勧めるには<br>証拠が足りない」に賛成した割合</div></div>
+    <div class="num-card purple-bg"><div class="big">80.4<span class="unit">%</span></div><div class="desc">「医師などの勧めなしに、患者が<br>直接検査を求めるのは勧めない」に賛成</div></div>
+  </div>
+  <p>研究として有望なことと、いま自分が検査を買うべきかどうかは、<strong>別の話</strong>です。</p>
+</div>
+
+<div class="card">
+  <h2>🧭 今日の持ち帰り方</h2>
+  <p>「○%が改善!」という数字を見たら、次の順にたしかめてみましょう。</p>
+  <ol class="step-list">
+    <li><div><strong>はじめは何人?</strong> ── 「参加した人」と「最後に調べた人」の両方をさがします。</div></li>
+    <li><div><strong>何人いなくなった?</strong> ── 減り方が大きいほど、結論はゆれやすくなります。「何%までなら安心」という決まった線はありません。</div></li>
+    <li><div><strong>理由は組ごとに似ている?</strong> ── 片方だけ「合わない」で抜けていたら要注意です。</div></li>
+    <li><div><strong>いなくなった人をどう数えた?</strong> ── 残った人だけの計算か、全員を入れた計算かを見ます。</div></li>
+  </ol>
+  <div class="quote-box">アプリの「続けた人の9割が満足!」も同じです。<strong>「続けなかった人は、どこへ行った?」</strong>と問いかけてみましょう。</div>
+  <div class="warn"><strong>⚠️ おなかの不調が続く人へ</strong>
+    <ul style="padding-left:1.3em;margin-top:6px">
+      <li><strong>血便、体重が減る、発熱、夜中に目がさめるほどの症状</strong>があるときは、食事をためす前に受診してください。別の病気がかくれていることがあります。</li>
+      <li>低FODMAP食は、自己流で長く続けると<strong>栄養がかたよる</strong>おそれがあります。医師や管理栄養士と進める食事法です。</li>
+      <li>子ども、妊娠中の人、やせている人、摂食障害の経験がある人は、とくに自己判断で食品を減らさないでください。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🏷️ 今日の情報のエビデンスの強さ</h2>
+  <div class="scroll"><table class="ev-table">
+    <tr><th>情報</th><th>研究の種類・規模</th><th>強さ</th></tr>
+    <tr><td>6週間で、2つの食事の効き目に明らかな差はない</td><td>ランダム化試験1件・121人・トルコのIBSの大人</td><td><span class="ev-badge ev-mid">中程度</span></td></tr>
+    <tr><td>12か月後、個別化食のほうが改善が長持ちする</td><td>同じ試験の追跡・69人・脱落が多い</td><td><span class="ev-badge ev-low">弱め(仮説の段階)</span></td></tr>
+    <tr><td>細菌の変化が、症状の改善を起こした</td><td>同時に見られただけで、因果は不明</td><td><span class="ev-badge ev-low">言い切れない</span></td></tr>
+    <tr><td>腸内細菌の検査は、まだ広く勧める段階ではない</td><td>専門家の合意文書</td><td><span class="ev-badge ev-mid">専門家の意見</span></td></tr>
+  </table></div>
+  <p style="font-size:.8rem;color:#777">※強さの表示は、研究の種類と人数をもとにした本記事の目安です。論文の公式な評価ではありません。</p>
+</div>
+
+<div class="card blue">
+  <h2>✅ 今日のまとめ</h2>
+  <ul>
+    <li>6週間では<strong>引き分けに近く</strong>、12か月後は個別化食のほうが改善した人の割合が高かった。</li>
+    <li>ただし12か月後の数字は、<strong>121人のうち残った69人</strong>のもの。</li>
+    <li>いなくなった人の置き方しだいで、<strong>差は縮んだり、逆になったりしうる</strong>。</li>
+    <li>有望だが、<strong>独立したチームによる大きな試験</strong>を待ちたい段階。</li>
+  </ul>
+</div>
+
+<div class="sources">
+  <h3>📚 出典(基準日:2027年1月)</h3>
+  <ul>
+    <li>Tunali ほか. Long-term microbiome and clinical effects of a microbiome-guided personalized diet versus low-FODMAP diet in irritable bowel syndrome: A 12-month follow-up randomized controlled trial. <em>Gut Microbes</em> 2026;18(1)(2026年8月20日オンライン公開). PMID 42623122. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13502004/">https://pmc.ncbi.nlm.nih.gov/articles/PMC13502004/</a></li>
+    <li>もとの6週間の試験:A Multicenter Randomized Controlled Trial of Microbiome-Based Artificial Intelligence-Assisted Personalized Diet vs Low-FODMAP Diet. <em>American Journal of Gastroenterology</em> 2024;119(9):1901-1912. 要旨の紹介ページ. <a href="https://falkfoundation.org/en/fgr/detail/a-multicenter-randomized-controlled-trial-of-microbiome-based-artificial-intelligence-assisted-personalized-diet-versus-low-fermentable-oligosaccharides-disaccharides-monosaccharides-and-polyols-diet-a-novel-approach-for-the-management-of-irritable-bowel">falkfoundation.org(要旨)</a></li>
+    <li>同試験の登録情報 NCT05646186. <a href="https://clinicaltrials.gov/study/NCT05646186">https://clinicaltrials.gov/study/NCT05646186</a></li>
+    <li>同試験の点数の変化・組ごとの人数を確認した報道(2024年5月). <a href="https://www.nutraingredients.com/Article/2024/05/20/Enbiosis-finds-microbiome-based-personalized-diet-more-effective-than-low-FODMAP-in-IBS/">nutraingredients.com</a> / <a href="https://www.medscape.com/viewarticle/personalized-microbiome-based-diet-shows-promise-ibs-2024a1000a7i">medscape.com</a></li>
+    <li>Porcari ほか. International consensus statement on microbiome testing in clinical practice. <em>Lancet Gastroenterology &amp; Hepatology</em> 2025;10(2):154-167. DOI: 10.1016/S2468-1253(24)00311-X. <a href="https://spiral.imperial.ac.uk/entities/publication/7d3c9f97-278a-4839-814f-a32600623367">https://spiral.imperial.ac.uk/entities/publication/7d3c9f97-278a-4839-814f-a32600623367</a></li>
+    <li>コクラン・ハンドブック 第8章(結果が欠けたときのかたより). <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08">https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08</a></li>
+  </ul>
+  <p style="margin-top:8px">※作業環境のネットワーク制限で各ページを直接開けず、要旨などの抜粋を検索結果で確認しました。論文の全文は通読していません。「改善した」と判定する基準、いなくなった人を含めた解析の有無、低FODMAP食の組に食品を戻す指導があったかは確認できませんでした。6週間の試験でも途中で抜けた人がいたとの報告があり、121人が「くじ引きをした全員」かどうかも未確認です。全員でなければ、残った割合は57%より低くなります。</p>
+  <p style="margin-top:8px">※低FODMAP食の基礎は<a href="2026-12-02.html">2026-12-02の回</a>、血糖を予測する個別化食の試験は<a href="2026-12-30.html">2026-12-30の回</a>で扱いました。</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本記事は一般的な情報であり、医療アドバイスではありません。効果・必要量・リスクは、個人の体質・年齢・持病・服薬で大きく変わります。食事を変える前には、かかりつけ医・管理栄養士・薬剤師など専門家に相談してください。特定の食事制限・検査・サプリ・断食を勧めるものではありません。
+</div>
+
+</div>
+</body>
+</html>
