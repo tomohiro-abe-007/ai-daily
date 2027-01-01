@@ -2,11 +2,13 @@
 
 ## 未解説テーマ（エバーグリーン）
 
+- 英語の「前置詞 + -ing」(on passing / for coming / without saying)とスペイン語の「前置詞 + 原形」(por aprobar / sin decir)── 01-02の on passing / por aprobar の発展、既出回との重複を要確認
+- 英語とスペイン語の「なぐさめ・はげまし」の一言(I'm sorry to hear that. / Lo siento mucho. / ¡Ánimo!)── 01-02のお祝いの逆の場面
+- いつも s が付く英語(thanks / congratulations / scissors / glasses)とスペイン語の複数形あいさつ(gracias / felicidades / buenos días)── 01-02の発展
 - スペイン語の誕生日・お祝いの願い(¡Que cumplas muchos más! / ¡Que seáis muy felices!)── 01-01の Que + 接続法の発展
 - 英語の I hope と I wish(I hope you have... / I wish I had...、「願う」の使い分け)── 01-01の発展、既出回との重複を要確認
 - スペイン語の「Que + 接続法」で伝言・指示(Que pase / Que me llame=〜するように言って)── 01-01の別の意味
 - スペインの1月6日 Reyes(公現祭)の言葉(los Reyes Magos / roscón / cabalgata / regalo)── 12-31の年末年始の続編、1月5日ごろ向き
-- 英語とスペイン語の「お祝いの一言」(Congratulations! / ¡Enhorabuena! / ¡Felicidades! の使い分け)── 12-31の feliz の発展
 - 英語の going to と will、スペイン語の voy a と未来形の使い分け ── 12-31の抱負の発展、既出回との重複を要確認
 - スペインの賃貸ルール2026年改正で契約書の読み方はどう変わる?(RDL 29/2026: 途中解約の違約金なし、修理の15日ルール、契約延長)── 12-22・12-25の更新回、最新の公式条文を要確認
 - スペイン語の「うっかりの se」(Se me ha caído / Se me ha olvidado / Se me han perdido las llaves)── 12-25の Se me ha roto の発展
