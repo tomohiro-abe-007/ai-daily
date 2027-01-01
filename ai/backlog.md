@@ -2,6 +2,8 @@
 
 ## 解説済みトピック（重複を避けるための記録）
 
+- 2027-01-02: Meta Muse Video 2 / Muse Image 2（Meta公式2026年12月16日・4〜30秒/720p/音つきと報道・Muse app/Instagram/Edits/WhatsApp/API・性能はMeta自己評価・ベンチ未公表・料金/対象地域は未採用・Let's Data Science/Android Headlines検索要約・公式で要確認）
+
 - 2026-12-31: OpenAI ChatGPT for Mac「Skydive」（2026年12月14日ごろ報道・ライブ画面で操作・17倍/26倍速はOpenAI主張・有料プラン中心・モデル名/対象は記事で差・Zapier/Mac Observer/Let's Data Science検索要約のみ・公式で要確認）
 
 - 2026-12-30: Google Gemini Helium（2026年12月18日公開とGoogle公式ブログ・検索結果で確認・Hydrogen後継・サブエージェント向け・Gemini API/AI Studio/Antigravity/Geminiアプリ・知識は2026年3月ごろ・数値/料金は未採用・本文未読・公式で要確認）
@@ -223,7 +225,7 @@
 
 - 候補: Anthropic Claude Conjectures（生物科学の仮説公開・検証助成・2026年12月・まとめ記事のみ・要一次確認）／ Meta Muse Realtime Voice（音声API・要一次確認）／ Google EmbeddingGemma for Biomedicine（要一次確認）
 
-- 候補: Meta Muse Video 2 / Muse Image 2（音声つき動画生成・2026年12月・要一次確認）／ Google DeepMind Lyria 4（※12/26解説済み・音楽生成・ステム編集・要一次確認）
+- ~~Meta Muse Video 2 / Image 2~~ ← 2027-01-02 解説済み／ 候補: Google DeepMind Lyria 4（※12/26解説済み・音楽生成・ステム編集・要一次確認）
 
 - 候補: Anthropic Claude Duet 研究プレビュー終了・150カ国以上で正式提供／Claude Tag（Slack向け）正式版（2026年12月中旬と報道・まとめ記事のみ・要一次確認）／ Google DeepMind Gemini Transcribe 1（音声認識専用・要一次確認）
 
